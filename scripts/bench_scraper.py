@@ -3574,6 +3574,7 @@ def scrape_swe_marathon():
     raw = load_and_eval(url, js, wait_ms=10000)
 
     models = []
+    folded = {}
     if raw and isinstance(raw, list):
         for item in raw:
             if not isinstance(item, dict):
@@ -3585,6 +3586,22 @@ def scrape_swe_marathon():
             name = re.sub(r'\s*NEW\s*', ' ', name)
             name = re.sub(r'\s*/\s*\S+.*$', '', name).strip()
             name = re.sub(r'\s*†\s*', '', name).strip()
+
+            # stats-97 (2026-11-29): the board now lists harness variants as
+            # 'Model [effort] [harness]' rows ('GPT-6.2 Astra [max] [Codex]',
+            # 'Gemini 4 Neon [xhigh] [Antigravity CLI]'). Fold onto the base
+            # model name — effort and harness are measurement apparatus, not
+            # model identity (MaxxBench precedent: mini-swe-agent runs are
+            # stored on plain model rows). The board carries one variant per
+            # model today; a fold collision keeps the first (rank order).
+            base = re.sub(r'\s*\[[^\]]+\]', '', name).strip()
+            if base and base != name:
+                if base in folded:
+                    print(f"    [WARN] SWE-Marathon fold collision on '{base}'"
+                          f" - keeping first, dropped '{name}'")
+                    continue
+                folded[base] = name
+                name = base
 
             try:
                 score = float(score_str)

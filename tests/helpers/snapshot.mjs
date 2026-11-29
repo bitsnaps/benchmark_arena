@@ -134,7 +134,14 @@ export function makeMirror(data = loadSnapshot()) {
 // and none may hide the other. stats-86 (2026-11-17): the cheap-tier
 // representative is now Gemini 4 Hydrogen (AA stub-retired the 3.8 Flash
 // page; Hydrogen is the flash-class Gemini 4 tier).
-export const MUST_STAY_VISIBLE = ['Gemini 3.1 Pro', 'Gemini 4 Hydrogen', 'Gemini 3.5 Flash-Lite'];
+// stats-97 (2026-11-29): 'Gemini 3.1 Pro' left the list — the Gemini 4
+// element tiers (Argon/Carbon/Hydrogen/Neon) are the current lineup and
+// 3.1 Pro (2026-02-19) was the last Pro-named generation; with no successor
+// pointer it crossed the stats-262 staleness boundary (created ≥ 9 months
+// before the newest snapshot release). A generation retirement by date
+// math, not a Pro-vs-Flash variant-class hide — mirrors the pin bumps in
+// data.store.test.js and tests/leak_detector.py.
+export const MUST_STAY_VISIBLE = ['Gemini 4 Hydrogen', 'Gemini 3.5 Flash-Lite'];
 
 // Curated regression list: these shipped as "visible old models" bugs
 // (2026-09 user report). The generic leak rules below now cover them, but

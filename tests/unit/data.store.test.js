@@ -118,7 +118,15 @@ describe('freshness filtering (older models hidden by default)', () => {
     // stub:1), so the shipped stats-65 sibling fallback chains it behind
     // Hydrogen, the flash-class Gemini 4 tier. The RULING stands: variant
     // lines stay represented — just by the current generation of each.
-    for (const name of ['Gemini 3.1 Pro', 'Gemini 4 Hydrogen', 'Gemini 3.5 Flash-Lite']) {
+    // stats-97 (2026-11-29): 'Gemini 3.1 Pro' left the list. The Gemini 4
+    // element tiers (Argon 10-13 / Carbon 11-10 / Hydrogen 11-12 / Neon
+    // 11-18) are the current lineup and 3.1 Pro (2026-02-19) was the last
+    // Pro-named generation — with no successor pointer it crossed the
+    // stats-262 staleness boundary (created ≥ 9 months before the newest
+    // snapshot release, cutoff moved when 2026-11-2x releases landed).
+    // That is a generation retirement by date math, NOT a Pro-vs-Flash
+    // variant-class hide; the red line below still guards the live tiers.
+    for (const name of ['Gemini 4 Hydrogen', 'Gemini 3.5 Flash-Lite']) {
       const row = rowOf(name);
       if (!row) continue;
       expect(d.isOlder(row), `"${name}" must stay visible`).toBe(false);

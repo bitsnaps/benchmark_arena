@@ -56,7 +56,13 @@ MUST_STAY_VISIBLE = {
     # stats-86 (2026-11-17): cheap-tier rep is now Gemini 4 Hydrogen —
     # AA stub-retired the Gemini 3.8 Flash page (deprecated:1, stub:1) and
     # the shipped stats-65 sibling fallback chains it behind Hydrogen.
-    "Gemini 3.1 Pro", "Gemini 4 Hydrogen", "Gemini 3.5 Flash-Lite",
+    # stats-97 (2026-11-29): 'Gemini 3.1 Pro' left the list — the Gemini 4
+    # element tiers are the current lineup and 3.1 Pro (2026-02-19) was the
+    # last Pro-named generation; with no successor pointer it crossed the
+    # stats-262 staleness boundary (9 months behind the newest snapshot
+    # release). A generation retirement by date math, not a variant-class
+    # hide — mirrors the data.store.test.js RED LINE pin bump.
+    "Gemini 4 Hydrogen", "Gemini 3.5 Flash-Lite",
 }
 MUST_BE_HIDDEN = {
     # 2026-09 regressions: undated old generations that shipped visible

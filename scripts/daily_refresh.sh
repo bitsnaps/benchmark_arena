@@ -6,13 +6,18 @@
 # to main. Recipe per scripts/DATA_PIPELINE.md "Running a refresh"
 # (fresh-cells path).
 #
-# stats-96 (2026-11-22): the stats-91/93 lane bakes joined the refresh. The
+# stats-96 (2026-11-22): the stats-91 lane bakes joined the refresh. The
 # merge's fresh-cells adoption rebuilds the doc from the raw scrape and does
-# NOT carry lane state (vendor_scores, MaxxBench stamps/cells, census
-# additions) — first seen 2026-11-21 when the post-stats-94 refresh dropped
-# both lanes and compare/oronly e2e went red. The bakes restore them before
-# the guard; each bake failing is a WARNING here and the guard's lane floors
-# (stats-96 4e/4f) turn it into a hard abort — nothing ships without lanes.
+# NOT carry lane state (vendor_scores, census additions) — first seen
+# 2026-11-21 when the post-stats-94 refresh dropped both lanes and
+# compare/oronly e2e went red. The bakes restore them before the guard; each
+# bake failing is a WARNING here and the guard's lane floors (stats-96 4e)
+# turn it into a hard abort — nothing ships without lanes.
+#
+# stats-98 (2026-11-29, Ibrahim approved): MaxxBench removed end to end
+# (scraper station, bake, guard lane 4e-old, UI column, doc stamps, shipped
+# cells). The old MaxxBench bake step is now the census-only bake
+# (bake_census.py); the vendor lane floor is 4e.
 #
 # Failure contract: any step failing aborts the run with a non-zero exit and
 # nothing is committed. The guard (daily_guard.py) blocks upstream-layout
@@ -36,14 +41,14 @@ if ! python3 scripts/bake_poe_available_at.py; then
   echo "[daily] WARNING: Poe bake failed - continuing with previous available_at"
 fi
 
-echo "[daily] 4/8 bake MaxxBench column + census growth (stats-93/96)"
-if ! python3 scripts/bake_maxxbench.py --apply; then
-  echo "[daily] WARNING: MaxxBench bake failed - guard floor 4e will abort"
+echo "[daily] 4/8 bake census growth (stats-93 B+C, stats-98 census-only)"
+if ! python3 scripts/bake_census.py --apply; then
+  echo "[daily] WARNING: census bake failed - continuing with shipped census"
 fi
 
 echo "[daily] 5/8 bake vendor scores, HF sha-diffed (stats-91/96 phase-2)"
 if ! python3 scripts/bake_vendor_scores.py --apply; then
-  echo "[daily] WARNING: vendor bake failed - guard floor 4f will abort"
+  echo "[daily] WARNING: vendor bake failed - guard floor 4e will abort"
 fi
 
 echo "[daily] 6/8 data sanity guard vs git HEAD"

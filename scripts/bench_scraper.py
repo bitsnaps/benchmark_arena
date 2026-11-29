@@ -95,12 +95,6 @@ BENCHMARKS = {
         "url": "https://deepswe.datacurve.ai/",
         "type": "coding",
     },
-    # stats-93: MaxxBench — unLAP's anti-memorization DeepSWE mutations;
-    # fetched as BenchLM's public markdown mirror (plain HTTP, no browser)
-    "MaxxBench": {
-        "url": "https://benchlm.ai/benchmarks/maxxbench",
-        "type": "coding",
-    },
     "VendingBench": {
         "url": "https://andonlabs.com/evals/vending-bench-2",
         "type": "agentic",
@@ -4139,75 +4133,6 @@ def scrape_llmchess():
     return models
 
 
-# ── stats-93: MaxxBench (unLAP, mirrored by BenchLM.ai) ─────────────────
-# Anti-memorization coding eval: 89 DeepSWE feature-implementation tasks with
-# MUTATED instructions/starting code (median +17 lines / +3.5%), two attempts
-# per model in the mini-swe-agent harness — pass rate over 178 attempts. The
-# companion to our DeepSWE column: same task family, changed requirements, so
-# a big DeepSWE−MaxxBench gap flags task memorization, not skill.
-# SCALE: 0-100 pass rates — no _benchmark_scale entry (identity passthrough).
-# NON-CORE: EXCLUDE_FROM_AVG in build_unified_table — 14-model coverage must
-# never tilt the Score blend; the column is context-only, exactly like its
-# DeepSWE sibling.
-# SOURCE: unLAP runs the benchmark (github.com/unlap-labs/maxxbench,
-# Apache-2.0 harness); the machine-readable board is BenchLM's public
-# markdown mirror (plain GET, "Last updated" dated). BenchLM catalog data is
-# CC BY-NC 4.0 — fine for this non-commercial, attribution-carrying project.
-# Only their SELF-RUN table ("Run by MaxxBench" column) is taken; BenchLM's
-# own 'Estimated' aggregates never touch this column. Doc stamps:
-# maxxbench_asof + maxxbench_source.
-MAXX_MD_URL = "https://benchlm.ai/md/benchmarks/maxxbench.md"
-MAXX_ASOF = None  # "Last updated" date from the mirror, stamped on the doc
-
-MAXX_ROW_RE = re.compile(
-    r"^\|\s*(\d+)\s*\|"            # rank
-    r"\s*\[([^\]]+)\]\("           # [Model]
-    r"[^)]*\)\s*\|"                # (link target)
-    r"\s*[^|]+\|"                  # creator column
-    r"\s*([\d.]+)\s*%\s*\|",       # score with % sign
-    re.M)
-
-
-def scrape_maxxbench():
-    """Scrape the MaxxBench leaderboard (BenchLM md mirror) → [(name, score)].
-
-    Names are BenchLM's display spellings, which our canonical rows match
-    exactly (all 14 verified 2026-11-20, incl. 'DeepSeek V4.1 Flash 1017'
-    and 'DeepSeek V4 Flash 0731' — our own OR-derived snapshot names)."""
-    global MAXX_ASOF
-    import urllib.request
-    req = urllib.request.Request(
-        MAXX_MD_URL,
-        headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            md = resp.read().decode("utf-8", "replace")
-    except Exception as e:
-        print(f"    fetch failed: {e}")
-        return []
-    m = re.search(r"Last updated:\s*([A-Za-z]+ \d{1,2}, \d{4})", md)
-    if m:
-        try:
-            MAXX_ASOF = time.strftime("%Y-%m-%d", time.strptime(m.group(1), "%B %d, %Y"))
-        except ValueError:
-            MAXX_ASOF = None
-    rows, seen = [], set()
-    for rank, name, score in MAXX_ROW_RE.findall(md):
-        name = name.strip()
-        try:
-            val = float(score)
-        except ValueError:
-            continue
-        if not name or name.lower() in seen or not (0.0 <= val <= 100.0):
-            continue
-        seen.add(name.lower())
-        rows.append((name, val))
-    rows.sort(key=lambda x: -x[1])
-    print(f"    Got {len(rows)} models (mirror asof {MAXX_ASOF or 'unknown'})")
-    return rows
-
-
 # ── Model Name Cleaning ───────────────────────────────────────────────────
 # Org names that get appended to model names by some benchmark sites.
 # Two lists: with-separator (e.g., "ModelName Anthropic") and without-separator
@@ -7236,8 +7161,7 @@ def build_unified_table(all_results):
     """
     all_benchmarks = list(all_results.keys())
     # Benchmarks excluded from the global average
-    EXCLUDE_FROM_AVG = {"DeepSWE", "VendingBench", "CyberGem", "EQBench CW", "LLM Chess",
-                        "MaxxBench"}
+    EXCLUDE_FROM_AVG = {"DeepSWE", "VendingBench", "CyberGem", "EQBench CW", "LLM Chess"}
     avg_benchmarks = [b for b in all_benchmarks if b not in EXCLUDE_FROM_AVG]
 
     # Collect all models with their per-benchmark scores
@@ -7689,14 +7613,6 @@ def save_results_json(all_results, closed_table, open_table, all_benchmarks, avg
     if ECI_ASOF:
         data["eci_asof"] = ECI_ASOF
         data["eci_source"] = "epoch.ai/data/eci_scores.csv (Epoch Capabilities Index, CC-BY 4.0)"
-    # stats-93: MaxxBench vintage stamp + attribution — the column mirrors
-    # unLAP's board via BenchLM's markdown mirror; its cells drift on
-    # unLAP re-runs, so the shipped doc carries the vintage it reflects.
-    if MAXX_ASOF:
-        data["maxxbench_asof"] = MAXX_ASOF
-        data["maxxbench_source"] = (
-            "benchlm.ai/benchmarks/maxxbench — MaxxBench by unLAP (anti-memorization "
-            "DeepSWE mutations, self-run), mirrored by BenchLM.ai, CC BY-NC 4.0")
     for bname, bdata in all_results.items():
         data["per_benchmark"][bname] = {
             "closed": [(n, s) for n, s in bdata["closed"][:TOP_N]],
@@ -7840,8 +7756,6 @@ def _scrape_site(site_name):
         models = scrape_design_arena()
     elif site_name == "DeepSWE":
         models = scrape_deepswe()
-    elif site_name == "MaxxBench":
-        models = scrape_maxxbench()
     elif site_name == "VendingBench":
         models = scrape_vending_bench()
     elif site_name == "SWE-Marathon":
@@ -7965,7 +7879,6 @@ def main():
         "ARC-AGI-2": f"{TMP_DIR}/bench_ARC-AGI-2.json",
         "Design Arena": f"{TMP_DIR}/bench_Design_Arena.json",
         "DeepSWE": f"{TMP_DIR}/bench_DeepSWE.json",
-        "MaxxBench": f"{TMP_DIR}/bench_MaxxBench.json",
         "VendingBench": f"{TMP_DIR}/bench_VendingBench.json",
         "SWE-Marathon": f"{TMP_DIR}/bench_SWE-Marathon.json",
         "FrontierSWE": f"{TMP_DIR}/bench_FrontierSWE.json",

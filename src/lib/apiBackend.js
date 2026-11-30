@@ -16,9 +16,7 @@
 // The probe is honest about SPA fallbacks: a GitHub Pages 404 returns
 // index.html with status 200, so the JSON body ({ok:true, service:
 // 'benchmark-arena-backend'}) is the real signal, not res.ok.
-import { HEALTH_PATH, PROXY_BASE, CANONICAL_BACKEND } from '../../shared/backend.js';
-
-const CANONICAL_HOST = new URL(CANONICAL_BACKEND).host;
+import { HEALTH_PATH, PROXY_BASE, CANONICAL_BACKEND, MIRROR_BACKEND_HOSTS, BACKEND_CAPABLE_HOSTS } from '../../shared/backend.js';
 
 // 'unknown' → 'local' (own-origin /api) | 'remote' (canonical fallback) | 'none'
 let state = 'unknown';
@@ -39,14 +37,30 @@ export function ensureProbed() {
   if (state !== 'unknown') return Promise.resolve(state);
   if (!probing) {
     probing = (async () => {
+      // Probe ONLY where a backend can actually exist (dev server, known
+      // deployments, the GH mirror). Everywhere else — vite preview (CI/e2e),
+      // unknown hosts — skip entirely: a doomed /api/health fetch would
+      // return 404 and pollute the console (e2e asserts a clean one).
+      // import.meta.env.DEV is a build-time constant: true for `vite dev`,
+      // false for every build/preview.
+      const hostname = globalThis.location?.hostname;
+      const probeAllowed = import.meta.env?.DEV
+        || BACKEND_CAPABLE_HOSTS.includes(hostname)
+        || MIRROR_BACKEND_HOSTS.includes(hostname);
+      if (!hostname || !probeAllowed) {
+        state = 'none';
+        return state;
+      }
       if (await probeOnce('')) {
         state = 'local';
         return state;
       }
-      // Same-origin has no backend — try the canonical deployment, unless
-      // this page IS the canonical deployment (then there is no plan B).
-      const onCanonical = globalThis.location?.host === CANONICAL_HOST;
-      if (!onCanonical && await probeOnce(CANONICAL_BACKEND)) {
+      // Same-origin has no backend — hosts WITHOUT their own server (today:
+      // the GitHub Pages mirror) fall back to the canonical deployment.
+      // Everywhere else stays direct: no surprise cross-origin hops, no e2e
+      // network dependency on production.
+      const onMirror = MIRROR_BACKEND_HOSTS.includes(hostname);
+      if (onMirror && await probeOnce(CANONICAL_BACKEND)) {
         state = 'remote';
         return state;
       }

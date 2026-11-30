@@ -77,7 +77,12 @@ return index.html with status 200 on 404 hosts, so `res.ok` alone lies):
 | benchmark-arena.pages.dev | `local` | https URLs → own-origin `/api/proxy` |
 | bitsnaps.github.io | `remote` | https URLs → cross-origin to canonical backend (CORS-allowed) |
 | vite dev :5173 | `local` | vite proxies `/api` → Node adapter |
-| vite preview (CI/e2e) | `none` | direct fetch — byte-for-byte pre-proxy behavior |
+| vite preview (CI/e2e) | — (no probe sent) | direct fetch — byte-for-byte pre-proxy behavior |
+
+The probe is host-gated: it only fires on `import.meta.env.DEV`, on
+`BACKEND_CAPABLE_HOSTS` (deployments + localhost dev) or on mirror hosts —
+so CI/e2e previews send zero `/api` requests (a doomed probe would 404 and
+pollute the console, which e2e asserts clean).
 
 Relay network failures are annotated `arenaProxyDown` so the UI never
 claims CORS for what is actually a backend outage.

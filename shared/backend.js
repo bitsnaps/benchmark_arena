@@ -37,6 +37,21 @@ export const ALLOWED_ORIGIN_HOSTS = [
   '127.0.0.1',
 ];
 
+// Hosts WITHOUT their own backend that may use the canonical one as their
+// relay (SPA-side probe fallback, src/lib/apiBackend.js). Deliberately NOT
+// "everywhere": on localhost previews/CI and unknown embedders the SPA
+// stays in direct mode — no surprise cross-origin hops, no e2e network
+// dependency on production.
+export const MIRROR_BACKEND_HOSTS = ['bitsnaps.github.io'];
+
+// Hosts whose own origin CAN serve /api (production deployments). Local
+// dev is covered by the import.meta.env.DEV build flag instead — putting
+// localhost here would make vite preview (CI/e2e) probe and pollute the
+// console with a doomed 404. Future custom domain: add it here.
+export const BACKEND_CAPABLE_HOSTS = [
+  'benchmark-arena.pages.dev', // canonical Cloudflare Pages deployment
+];
+
 // isAllowedOrigin('https://bitsnaps.github.io/benchmark_arena/') → true.
 // Undefined/same-origin callers (curl, same-page fetch) → false: no CORS
 // headers needed when the request never crossed an origin.

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "kinds": [
     "first-party",
     "cloud",
@@ -21319,7 +21319,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 166
+      "edge_rtt_ms": 171
     },
     {
       "id": "ollama-cloud",
@@ -23022,14 +23022,6 @@
           "ctx": 128000
         },
         {
-          "id": "~deepseek/deepseek-v4-flash-latest",
-          "name": "DeepSeek: DeepSeek V4 Flash Latest",
-          "in": 0.0453,
-          "out": 0.136,
-          "cache": 0.0014,
-          "ctx": 1048576
-        },
-        {
           "id": "deepseek/deepseek-v4.1-flash-1017:batch",
           "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
           "in": 0.035,
@@ -23038,19 +23030,19 @@
           "ctx": 1048576
         },
         {
-          "id": "qwen/qwen3.5-9b",
-          "name": "Qwen: Qwen3.5-9B",
-          "in": 0.075,
-          "out": 0.11,
-          "cache": 0.067,
-          "ctx": 262144
-        },
-        {
           "id": "cohere/command-r7b-12-2024",
           "name": "Cohere: Command R7B (12-2024)",
           "in": 0.0375,
           "out": 0.15,
           "ctx": 128000
+        },
+        {
+          "id": "qwen/qwen3.5-9b",
+          "name": "Qwen: Qwen3.5-9B",
+          "in": 0.077,
+          "out": 0.113,
+          "cache": 0.069,
+          "ctx": 262144
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731:batch",
@@ -23152,14 +23144,6 @@
           "ctx": 131072
         },
         {
-          "id": "nvidia/nemotron-3.5-lightning",
-          "name": "NVIDIA: Nemotron 3.5 Lightning",
-          "in": 0.05,
-          "out": 0.2,
-          "cache": 0.01,
-          "ctx": 262144
-        },
-        {
           "id": "openai/gpt-4.1-nano:batch",
           "name": "OpenAI: GPT-4.1 Nano (batch)",
           "in": 0.05,
@@ -23182,6 +23166,14 @@
           "out": 0.18,
           "cache": 0.018,
           "ctx": 1048576
+        },
+        {
+          "id": "nvidia/nemotron-3.5-lightning",
+          "name": "NVIDIA: Nemotron 3.5 Lightning",
+          "in": 0.07,
+          "out": 0.2,
+          "cache": 0.04,
+          "ctx": 262144
         },
         {
           "id": "mistralai/mistral-small-3.2-24b-instruct",
@@ -23319,6 +23311,14 @@
         {
           "id": "deepseek/deepseek-v4-flash-0731",
           "name": "DeepSeek: DeepSeek V4 Flash 0731",
+          "in": 0.0456,
+          "out": 0.27,
+          "cache": 0.035,
+          "ctx": 1048576
+        },
+        {
+          "id": "~deepseek/deepseek-v4-flash-latest",
+          "name": "DeepSeek: DeepSeek V4 Flash Latest",
           "in": 0.0456,
           "out": 0.27,
           "cache": 0.035,
@@ -23472,6 +23472,14 @@
           "in": 0.14,
           "out": 0.28,
           "cache": 0.0028,
+          "ctx": 1048576
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "name": "Z.ai: GLM 5.3 Flash",
+          "in": 0.105,
+          "out": 0.34,
+          "cache": 0.02,
           "ctx": 1048576
         },
         {
@@ -23678,14 +23686,6 @@
           "ctx": 1048576
         },
         {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "Z.ai: GLM 5.3 Flash",
-          "in": 0.15,
-          "out": 0.5,
-          "cache": 0.03,
-          "ctx": 1048575
-        },
-        {
           "id": "tencent/hy3",
           "name": "Tencent: Hy3",
           "in": 0.132,
@@ -23730,14 +23730,6 @@
           "in": 0.15,
           "out": 0.6,
           "ctx": 128000
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1017",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-          "in": 0.15,
-          "out": 0.6,
-          "cache": 0.003,
-          "ctx": 1048576
         },
         {
           "id": "liquid/lfm-2.5-24b-a2b",
@@ -24152,6 +24144,14 @@
           "ctx": 131072
         },
         {
+          "id": "~z-ai/glm-latest",
+          "name": "Z.ai: GLM Latest",
+          "in": 0.0698,
+          "out": 1.32,
+          "cache": 0.0703,
+          "ctx": 1048576
+        },
+        {
           "id": "google/gemini-3.5-flash-lite:batch",
           "name": "Google: Gemini 3.5 Flash Lite (batch)",
           "in": 0.15,
@@ -24206,11 +24206,11 @@
           "ctx": 1048576
         },
         {
-          "id": "~z-ai/glm-latest",
-          "name": "Z.ai: GLM Latest",
-          "in": 0.0699,
-          "out": 1.4,
-          "cache": 0.0689,
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.006,
           "ctx": 1048576
         },
         {
@@ -24467,6 +24467,14 @@
           "ctx": 131072
         },
         {
+          "id": "z-ai/glm-4.7",
+          "name": "Z.ai: GLM 4.7",
+          "in": 0.4,
+          "out": 1.75,
+          "cache": 0.08,
+          "ctx": 202752
+        },
+        {
           "id": "qwen/qwen3.8-27b:batch",
           "name": "Qwen: Qwen3.8 27B (batch)",
           "in": 0.16,
@@ -24538,7 +24546,7 @@
         {
           "id": "deepseek/deepseek-v4-pro",
           "name": "DeepSeek: DeepSeek V4 Pro 0423",
-          "in": 0.89,
+          "in": 0.8882,
           "out": 1.5069,
           "cache": 0.2,
           "ctx": 1048576
@@ -24695,14 +24703,6 @@
           "out": 2.2,
           "cache": 0.11,
           "ctx": 131072
-        },
-        {
-          "id": "z-ai/glm-4.7",
-          "name": "Z.ai: GLM 4.7",
-          "in": 0.6,
-          "out": 2.2,
-          "cache": 0.11,
-          "ctx": 204800
         },
         {
           "id": "qwen/qwen3.5-27b",
@@ -27901,7 +27901,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 503
+      "edge_rtt_ms": 218
     },
     {
       "id": "poe",
@@ -28770,7 +28770,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 317
+      "edge_rtt_ms": 425
     },
     {
       "id": "opencode-zen",
@@ -29568,7 +29568,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 334
+      "edge_rtt_ms": 340
     },
     {
       "id": "vercel-ai-gateway",

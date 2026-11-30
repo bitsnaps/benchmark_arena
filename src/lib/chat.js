@@ -41,6 +41,7 @@ export async function testConnection({ baseUrl, key, fetchImpl = globalThis.fetc
     res = await fetchImpl(url, { headers: { ...(key ? { Authorization: 'Bearer ' + key } : {}) } });
   } catch (e) {
     if (e?.name === 'AbortError') return { ok: false, aborted: true, message: 'Test cancelled.' };
+    if (e?.arenaProxyDown) return { ok: false, proxy: true, message: PROXY_DOWN_MESSAGE };
     return { ok: false, cors: true, message: CORS_MESSAGE };
   }
   if (res.status === 401 || res.status === 403) {
@@ -180,6 +181,11 @@ export function errorFromResponse(status, bodyText, url) {
 
 export const CORS_MESSAGE = 'The browser blocked the request before it reached the provider — most likely CORS (this provider does not accept calls from web pages), or the network is down. Providers that allow browser calls (OpenRouter, OpenAI, Groq and many gateways) work here; for others, use a gateway that does.';
 
+// A network error that carries arenaProxyDown came from the server-side
+// relay (src/lib/apiBackend.js) — it CANNOT be a CORS block, so the CORS
+// text would be a lie. The relay failed before/at the provider instead.
+export const PROXY_DOWN_MESSAGE = 'The request went through the arena\u2019s server-side proxy, but the proxy could not reach the provider (backend down, provider unreachable, or the provider refused the connection). Direct browser calls are not possible for this provider.';
+
 // Streams (or not) one completion. Callbacks fire as text arrives; the
 // returned promise resolves {usage, finish} or rejects with a readable Error.
 // AbortError propagates untouched so callers can tell "Stop" from failure.
@@ -199,7 +205,7 @@ export async function sendChat({ baseUrl, key, payload, signal, onDelta, fetchIm
     });
   } catch (e) {
     if (e?.name === 'AbortError') throw e;
-    throw new Error(CORS_MESSAGE);
+    throw new Error(e?.arenaProxyDown ? PROXY_DOWN_MESSAGE : CORS_MESSAGE);
   }
   if (!res.ok) throw new Error(errorFromResponse(res.status, await res.text().catch(() => ''), url));
 

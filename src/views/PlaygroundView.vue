@@ -27,6 +27,7 @@ import {
   KNOWN_ENDPOINTS,
 } from '../lib/playgroundModels.js';
 import { buildPayload, sendChat, testConnection, estimateTokens, estimateCost, fmtCost, fmtMs } from '../lib/chat.js';
+import { routedFetch } from '../lib/apiBackend.js';
 import { renderMarkdown } from '../lib/miniMarkdown.js';
 import { fmtScore, scoreColor, fmtUsd, fmtCtx } from '../lib/format.js';
 
@@ -259,7 +260,7 @@ async function runTest() {
   const s = setup.value;
   if (!s || !s.baseUrl.trim() || testState.value?.busy) return;
   testState.value = { busy: true, ok: false, msg: '' };
-  const r = await testConnection({ baseUrl: s.baseUrl, key: s.key });
+  const r = await testConnection({ baseUrl: s.baseUrl, key: s.key, fetchImpl: routedFetch });
   if (setup.value !== s) return; // modal closed while testing
   if (r.ok && Array.isArray(r.models)) {
     const send = setupWillSend.value;
@@ -501,7 +502,7 @@ async function runAssistant() {
   };
   try {
     const { usage, finish } = await sendChat({
-      baseUrl: prov.baseUrl, key: prov.key, payload, signal: controller.signal,
+      baseUrl: prov.baseUrl, key: prov.key, payload, signal: controller.signal, fetchImpl: routedFetch,
       onDelta(c) {
         if (ttft === null) ttft = performance.now() - t0;
         content += c.content || '';

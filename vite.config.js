@@ -8,6 +8,14 @@ export default defineConfig({
   // build). PUBLIC_BASE wins over both, for a future custom domain or other host.
   base: process.env.PUBLIC_BASE || (process.env.CF_PAGES ? '/' : '/benchmark_arena/'),
   plugins: [vue()],
+  // Dev-only: /api goes to the vendor-neutral Node adapter (`pnpm dev:api`,
+  // adapters/node/server.js). Zero effect on builds — every host gets /api
+  // from its own adapter in production (see docs/spec-server-proxy.md).
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8787',
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

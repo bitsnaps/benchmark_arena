@@ -31,6 +31,7 @@
 
 import { computed, onMounted, ref, watch } from 'vue';
 import { parseModelListing, buildCatalogIndex, matchListing, normalizePriceKeys, previewPricingKeys } from '../lib/myProviders.js';
+import { routedFetch } from '../lib/apiBackend.js';
 import { buildMatchedRows, buildUnlistedRows, sortMatchedRows, numSort, textSort } from '../lib/myProviderRows.js';
 import { fmtScore, fmtCtx, fmtUsd, scoreColor } from '../lib/format.js';
 import { useData } from '../stores/data.js';
@@ -120,12 +121,15 @@ async function fetchListing(p) {
   const url = modelsUrl(p.baseUrl);
   let res;
   try {
-    res = await fetch(url, {
+    res = await routedFetch(url, {
       headers: p.key ? { Authorization: 'Bearer ' + p.key } : {},
     });
-  } catch {
-    // TypeError from the browser = request never completed (CORS/network)
-    throw new Error('The browser blocked the request before it reached the provider — most likely CORS (the provider does not allow browser calls). Use Paste mode instead: run the curl yourself and paste the response here. Your key never has to enter the app.');
+  } catch (e) {
+    // TypeError from the browser = request never completed. With the relay
+    // that cannot be CORS — it is the backend or the provider being down.
+    throw new Error(e?.arenaProxyDown
+      ? 'The arena\u2019s server-side proxy could not reach the provider (backend or provider down). Try again later, or use Paste mode: run the curl yourself and paste the response here.'
+      : 'The browser blocked the request before it reached the provider — most likely CORS (the provider does not allow browser calls). Use Paste mode instead: run the curl yourself and paste the response here. Your key never has to enter the app.');
   }
   if (res.status === 401 || res.status === 403) throw new Error('Provider rejected the key (HTTP ' + res.status + '). Check the API key — or leave it empty for public listings.');
   if (res.status === 404) throw new Error('HTTP 404 at ' + url + ' — check the base URL (e.g. https://api.unorouter.com/v1).');

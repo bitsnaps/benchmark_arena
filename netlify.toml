@@ -1,0 +1,7 @@
+# Netlify adapter config — deploy-anywhere insurance (unused while the
+# arena hosts on Cloudflare Pages; harmless to Cloudflare, which ignores it).
+# The Functions v2 handler netlify/functions/server.mjs routes /api/* via
+# its own `config = { path: '/api/*' }` — no redirect rules needed.
+[build]
+  command = "npm run build"
+  publish = "dist"

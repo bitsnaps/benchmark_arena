@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "node adapters/node/server.js",
     "build": "vite build",
     "deploy": "npm run build && npx gh-pages -d dist",
     "preview": "vite preview",
@@ -14,6 +15,7 @@
     "test:all": "pnpm run test && pnpm run test:leak && pnpm run test:e2e"
   },
   "devDependencies": {
+    "@hono/node-server": "^2.1.11",
     "@vitejs/plugin-vue": "^6.0.5",
     "playwright": "^1.62.1",
     "vite": "^6.3.5",
@@ -21,6 +23,7 @@
   },
   "dependencies": {
     "buefy": "^3.1.0",
+    "hono": "^4.13.23",
     "vue": "^3.5.34",
     "vue-router": "^4.6.4"
   },

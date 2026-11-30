@@ -34,6 +34,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { parseModelListing, buildCatalogIndex, matchListing } from '../lib/myProviders.js';
+import { routedFetch } from '../lib/apiBackend.js';
 import { buildMergedRows, numSort, textSort } from '../lib/myProviderRows.js';
 import { fmtScore, fmtCtx, fmtUsd, scoreColor } from '../lib/format.js';
 import { useData } from '../stores/data.js';
@@ -152,11 +153,13 @@ async function refreshClicked() {
   try {
     let res;
     try {
-      res = await fetch(modelsUrl(p.baseUrl), {
+      res = await routedFetch(modelsUrl(p.baseUrl), {
         headers: p.key ? { Authorization: 'Bearer ' + p.key } : {},
       });
-    } catch {
-      throw new Error('The browser blocked the request before it reached the provider — most likely CORS. Use the Refresh button on the Providers page and paste a fresh listing instead.');
+    } catch (e) {
+      throw new Error(e?.arenaProxyDown
+        ? 'The arena\u2019s server-side proxy could not reach the provider (backend or provider down). Try again later, or use the Refresh button on the Providers page and paste a fresh listing instead.'
+        : 'The browser blocked the request before it reached the provider — most likely CORS. Use the Refresh button on the Providers page and paste a fresh listing instead.');
     }
     if (res.status === 401 || res.status === 403) throw new Error('Provider rejected the key (HTTP ' + res.status + ').');
     if (!res.ok) throw new Error('Provider returned HTTP ' + res.status + '.');

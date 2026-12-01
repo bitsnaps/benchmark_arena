@@ -114,6 +114,32 @@ describe('estimates and errors', () => {
     expect(errorFromResponse(404, '', 'https://x/v1/chat/completions')).toMatch(/404 at https:\/\/x/);
     expect(errorFromResponse(500, '<html><b>oops</b></html>', 'u')).toBe('Provider returned HTTP 500 — oops.');
   });
+  it('explains NVIDIA NIM org-permission 403s as not a key problem', () => {
+    const m = errorFromResponse(403, '{"status":403,"title":"Forbidden","detail":"Authorization failed"}',
+      'https://integrate.api.nvidia.com/v1/chat/completions');
+    expect(m).toMatch(/refused the request \(HTTP 403\)/);
+    expect(m).toMatch(/Public API Endpoints/);
+    expect(m).not.toMatch(/Check the API key/);
+  });
+  it('explains provider geo-block 403s as not a key problem', () => {
+    const m = errorFromResponse(403,
+      '{"error":{"code":"unsupported_country_region_territory","message":"Country, region, or territory not supported","param":null}}',
+      'https://api.openai.com/v1/chat/completions');
+    expect(m).toMatch(/geo-blocks your region/);
+  });
+  it('explains Anthropic region 403s as not a key problem', () => {
+    const m = errorFromResponse(403, '{ "error": { "type": "forbidden", "message": "Request not allowed" } }',
+      'https://api.anthropic.com/v1/chat/completions');
+    expect(m).toMatch(/region is unsupported/);
+  });
+  it('still blames the key when the 403 matches no known signature', () => {
+    expect(errorFromResponse(403, '{"error":{"message":"Forbidden"}}', 'https://api.groq.com/openai/v1/chat/completions'))
+      .toMatch(/rejected the key/);
+    // NVIDIA hint requires an NVIDIA URL — a generic gateway saying
+    // "Authorization failed" for a real bad key keeps the key advice
+    expect(errorFromResponse(403, '{"detail":"Authorization failed"}', 'https://my-gateway.example/v1/chat/completions'))
+      .toMatch(/rejected the key/);
+  });
 });
 
 const sseResponse = (events) => new Response(new ReadableStream({

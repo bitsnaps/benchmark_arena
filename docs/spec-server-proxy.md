@@ -87,6 +87,18 @@ pollute the console, which e2e asserts clean).
 Relay network failures are annotated `arenaProxyDown` so the UI never
 claims CORS for what is actually a backend outage.
 
+### Provider 403s are provider policy, not relay artifacts (2026-12-01 probe)
+
+Probed all 20 catalog endpoints twice (direct datacenter egress, and via
+the live CF relay) with a dummy key: **every provider answered identically
+on both paths** — no provider treats Cloudflare-relayed requests differently.
+Known 401/403 signatures that are NOT key problems get dedicated hints in
+`errorFromResponse` (src/lib/chat.js): OpenAI geo-fence
+(`unsupported_country_region_territory`), Anthropic region fence
+(`Request not allowed`), and NVIDIA NIM's org-permission fence
+(`{"detail":"Authorization failed"}` — the NGC org needs the "Public API
+Endpoints" permission; /models is public and passes while chat 403s).
+
 ## Runbooks
 
 - **Dev:** `pnpm dev:api` (:8787) + `pnpm dev` (:5173, proxies /api).

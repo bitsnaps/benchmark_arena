@@ -165,6 +165,19 @@ export function fmtMs(ms) {
   return ms >= 1000 ? (ms / 1000).toFixed(ms >= 10000 ? 1 : 2) + ' s' : Math.round(ms) + ' ms';
 }
 
+// Signatures (probed 2026-12-01, direct AND via the server-side relay —
+// identical responses, so these are provider-side policies, not relay
+// artifacts) where a 401/403 is NOT a key problem. Say so instead of
+// sending the user key-hunting.
+const NOT_A_KEY_HINTS = [
+  { re: /country, region, or territory not supported/i,
+    hint: 'This provider geo-blocks your region (and the region the arena proxy exits from) — the key is not the problem.' },
+  { re: /request not allowed/i, urlRe: /anthropic/i,
+    hint: 'Anthropic returns this when the request\u2019s region is unsupported (direct and via the arena\u2019s proxy alike) — the key is not the problem.' },
+  { re: /authorization failed/i, urlRe: /nvidia/i,
+    hint: 'NVIDIA NIM returns this when the NGC org behind your key lacks the \u201cPublic API Endpoints\u201d permission — enable it on the org page at build.nvidia.com. The model list works while chat 403s, and the key itself is fine.' },
+];
+
 export function errorFromResponse(status, bodyText, url) {
   let detail = '';
   try {
@@ -172,7 +185,11 @@ export function errorFromResponse(status, bodyText, url) {
     detail = j?.error?.message || j?.message || (typeof j?.error === 'string' ? j.error : '') || j?.detail || '';
   } catch { detail = String(bodyText || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240); }
   const tail = detail ? ' — ' + String(detail).slice(0, 300) : '';
-  if (status === 401 || status === 403) return `The provider rejected the key (HTTP ${status})${tail}. Check the API key on the provider's My Providers card.`;
+  if (status === 401 || status === 403) {
+    const hit = NOT_A_KEY_HINTS.find((h) => h.re.test(detail) && (!h.urlRe || h.urlRe.test(String(url))));
+    if (hit) return `The provider refused the request (HTTP ${status})${tail}. ${hit.hint}`;
+    return `The provider rejected the key (HTTP ${status})${tail}. Check the API key on the provider's My Providers card.`;
+  }
   if (status === 404) return `HTTP 404 at ${url}${tail}. The provider may not serve /chat/completions at this base URL, or the model id is wrong.`;
   if (status === 429) return `Rate limited or out of credit (HTTP 429)${tail}.`;
   if (status === 400 || status === 422) return `The provider refused the request (HTTP ${status})${tail}. Try lowering max tokens or resetting temperature.`;

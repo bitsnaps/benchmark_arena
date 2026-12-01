@@ -462,6 +462,59 @@ const FIXBASE = 'https://api.fixlab.test/v1';
     await page.locator('[data-test="pg-edit-save"]').click();
     await page.locator('.pg-msg.assistant .md', { hasText: 'Edited in place.' }).waitFor({ timeout: 5000 });
     ok('assistant reply edited in place');
+
+    // ── 7f. copy both roles + edit a user turn (regenerate vs keep) ──
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    const userBubble = page.locator('.pg-msg.user .pg-bubble').first();
+    const userText0 = (await userBubble.innerText()).trim();
+    await page.locator('.pg-msg.user').first().hover();
+    await page.locator('.pg-msg.user').first().locator('.pg-act[title="Copy"], .pg-act[title="Copied"]').click();
+    const clipUser = await page.evaluate(() => navigator.clipboard.readText());
+    if (clipUser === userText0) ok('copy works on a user message (raw text to clipboard)');
+    else fail('user copy: clipboard was ' + JSON.stringify(clipUser));
+    const botText0 = (await page.locator('.pg-msg.assistant .md').first().innerText()).trim();
+    await page.locator('.pg-msg.assistant').first().hover();
+    await page.locator('.pg-msg.assistant').first().locator('.pg-act[title="Copy"], .pg-act[title="Copied"]').click();
+    const clipBot = await page.evaluate(() => navigator.clipboard.readText());
+    if (clipBot === botText0) ok('copy works on an assistant reply');
+    else fail('assistant copy: clipboard was ' + JSON.stringify(clipBot));
+
+    // editing a turn that HAS replies offers both save choices (Ibrahim)
+    await page.locator('.pg-msg.user').first().hover();
+    await page.locator('.pg-msg.user').first().locator('.pg-act[title="Edit message"]').click();
+    const userEditBox = page.locator('.pg-msg.user [data-test="pg-edit-box"] textarea');
+    await userEditBox.waitFor({ timeout: 5000 });
+    await userEditBox.fill('Edited opener.');
+    const regenBtn = page.locator('.pg-msg.user [data-test="pg-edit-regen"]');
+    if (await regenBtn.count() === 1 && /Save as-is/.test(await page.locator('.pg-msg.user [data-test="pg-edit-save"]').innerText())) {
+      ok('editing a turn with replies offers Save & regenerate vs Save as-is');
+    } else fail('user edit box should offer both save choices when replies follow');
+    // “Save as-is”: text rewritten, EVERY following reply stays untouched
+    const msgsBeforeSave = await page.locator('.pg-msg').count();
+    await page.locator('.pg-msg.user [data-test="pg-edit-save"]').click();
+    await page.locator('.pg-msg.user .pg-bubble', { hasText: 'Edited opener.' }).waitFor({ timeout: 5000 });
+    if ((await page.locator('.pg-msg').count()) === msgsBeforeSave
+      && (await page.locator('.pg-msg.assistant .md', { hasText: 'Edited in place.' }).count()) === 1) ok('Save as-is rewrites the turn and keeps every existing reply');
+    else fail(`Save as-is changed the thread shape: before=${msgsBeforeSave} after=${await page.locator('.pg-msg').count()}`);
+    // “Save & regenerate”: replies dropped, re-streamed from the edited turn
+    await page.locator('.pg-msg.user').first().hover();
+    await page.locator('.pg-msg.user').first().locator('.pg-act[title="Edit message"]').click();
+    await userEditBox.fill('Edited opener 2.');
+    await regenBtn.click();
+    await page.locator('.pg-msg.assistant').last().locator('.pg-meta').waitFor({ timeout: 15000 });
+    if ((await page.locator('.pg-msg').count()) === 2
+      && /Edited opener 2\./.test(await page.locator('.pg-msg.user .pg-bubble').last().innerText())) ok('Save & regenerate drops the old reply and reruns from the edited turn');
+    else fail('Save & regenerate did not truncate + rerun');
+    // a trailing user turn (its reply deleted) can be run without re-typing
+    await page.locator('.pg-msg.assistant').last().hover();
+    await page.locator('.pg-msg.assistant').last().locator('.pg-act[title^="Delete this message"]').click();
+    const runBtn = page.locator('[data-test="pg-run-trailing"]');
+    await runBtn.waitFor({ timeout: 5000 });
+    await runBtn.click();
+    await page.locator('.pg-msg.assistant').last().locator('.pg-meta').waitFor({ timeout: 15000 });
+    if ((await page.locator('.pg-msg').count()) === 2) ok('trailing user turn offers Run and reruns the reply');
+    else fail('Run on trailing turn produced an unexpected thread');
+
     await page.locator('.pg-msg.user').first().hover();
     await page.locator('.pg-msg.user').first().locator('.pg-act[title^="Delete this message"]').click();
     await page.locator('.pg-starter').first().waitFor({ timeout: 5000 });

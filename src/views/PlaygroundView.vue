@@ -426,14 +426,23 @@ function clearAllHistory() {
   nextTick(() => composerEl.value?.focus());
 }
 
-// ── Message edit / delete ────────────────────────────────────────────
-// User messages: “Edit” reloads the composer and truncates the turn, so
-// sending re-runs it (existing behavior). Assistant messages: edit in
-// place. Delete always removes the message AND everything after it —
-// a user turn without its reply would be an orphan.
+// ── Message copy / edit / delete ─────────────────────────────────────
+// Copy works on BOTH roles (raw content, check-mark feedback). Assistant
+// messages: edit in place. User messages: edit in place too — and when
+// replies follow the edited turn, saving asks (Ibrahim):
+//   • “Save & regenerate” — drop the replies, rerun from the edited turn;
+//   • “Save as-is” — rewrite only the text, keep everything that follows.
+// A user turn at the END of the thread (no reply after it) gets a Run
+// affordance so “Save as-is” never dead-ends. Delete always removes the
+// message AND everything after it — a user turn without its reply would
+// be an orphan.
 const editingId = ref('');
 const editingText = ref('');
-function startEditAssistant(m) { editingId.value = m.id; editingText.value = m.content; }
+const editingHasFollows = computed(() => {
+  const i = messages.value.findIndex(m => m.id === editingId.value);
+  return i >= 0 && i < messages.value.length - 1;
+});
+function startEdit(m) { editingId.value = m.id; editingText.value = m.content; }
 function cancelEdit() { editingId.value = ''; editingText.value = ''; }
 function saveEditAssistant() {
   const id = editingId.value;
@@ -441,10 +450,41 @@ function saveEditAssistant() {
   updateMessage(id, { content: editingText.value, error: null, stopped: false });
   cancelEdit();
 }
+async function saveEditUser(m, regenerate) {
+  if (busy.value) return;
+  if (!messages.value.some(x => x.id === m.id)) return cancelEdit();
+  // Regenerating truncates BEFORE the rerun — never do that when the
+  // provider still needs setup (runAssistant would open the modal instead
+  // of streaming, and the replies would already be gone). Keep the edit
+  // box as-is; the user retries after setup.
+  if (regenerate && selected.value && !selectedProvider.value) return openSetup(selected.value);
+  const content = editingText.value;
+  if (regenerate) {
+    // Keep the edited turn, drop everything AFTER it, rerun. truncateFrom
+    // removes the id itself too, so it must point at the first FOLLOWER.
+    const i = messages.value.findIndex(x => x.id === m.id);
+    const nextId = messages.value[i + 1]?.id;
+    updateMessage(m.id, { content });
+    if (nextId) truncateFrom(nextId);
+    cancelEdit();
+    stickToBottom(true);
+    await runAssistant();
+  } else {
+    updateMessage(m.id, { content });
+    cancelEdit();
+  }
+}
 function delMsg(m) {
   if (busy.value) return;
   truncateFrom(m.id);
   if (editingId.value) cancelEdit();
+}
+const isLastMsg = (m) => messages.value.length > 0 && messages.value[messages.value.length - 1].id === m.id;
+async function runTrailing() {
+  if (busy.value || !selected.value) return;
+  if (needsSetup.value) return openSetup(selected.value);
+  stickToBottom(true);
+  await runAssistant();
 }
 
 const STARTERS = [
@@ -542,13 +582,6 @@ function regenerate(id) {
   if (busy.value) return;
   truncateFrom(id);
   runAssistant();
-}
-
-function editUser(m) {
-  if (busy.value) return;
-  draft.value = m.content;
-  truncateFrom(m.id);
-  nextTick(() => { composerEl.value?.focus(); autosize(); });
 }
 
 const copiedId = ref(null);
@@ -773,10 +806,28 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
 
           <div v-for="m in messages" :key="m.id" class="pg-msg" :class="m.role" :data-role="m.role">
             <template v-if="m.role === 'user'">
-              <div class="pg-bubble user">{{ m.content }}</div>
-              <div class="pg-actions">
-                <button type="button" class="pg-act" title="Edit and resend" :disabled="busy" @click="editUser(m)"><i class="fas fa-pen" aria-hidden="true"></i><span class="sr-only">Edit</span></button>
+              <template v-if="editingId === m.id">
+                <div class="pg-edit" data-test="pg-edit-box">
+                  <textarea v-model="editingText" class="textarea is-small" rows="3" aria-label="Edit your message"></textarea>
+                  <p v-if="editingHasFollows" class="pg-edit-note" data-test="pg-edit-note">
+                    Replies follow this turn — “Save &amp; regenerate” drops them and reruns from here; “Save as-is” keeps them unchanged.
+                  </p>
+                  <div class="pg-edit-actions">
+                    <template v-if="editingHasFollows">
+                      <b-button size="is-small" type="is-primary" data-test="pg-edit-regen" @click="saveEditUser(m, true)">Save &amp; regenerate</b-button>
+                      <b-button size="is-small" type="is-ghost" data-test="pg-edit-save" @click="saveEditUser(m, false)">Save as-is</b-button>
+                    </template>
+                    <b-button v-else size="is-small" type="is-primary" data-test="pg-edit-save" @click="saveEditUser(m, false)">Save</b-button>
+                    <b-button size="is-small" type="is-ghost" @click="cancelEdit">Cancel</b-button>
+                  </div>
+                </div>
+              </template>
+              <div v-else class="pg-bubble user">{{ m.content }}</div>
+              <div v-if="editingId !== m.id" class="pg-actions">
+                <button v-if="m.content" type="button" class="pg-act" data-test="pg-copy" :title="copiedId === m.id ? 'Copied' : 'Copy'" @click="copy(m)"><i class="fas" :class="copiedId === m.id ? 'fa-check' : 'fa-copy'" aria-hidden="true"></i><span class="sr-only">Copy</span></button>
+                <button type="button" class="pg-act" title="Edit message" :disabled="busy" @click="startEdit(m)"><i class="fas fa-pen" aria-hidden="true"></i><span class="sr-only">Edit</span></button>
                 <button type="button" class="pg-act" title="Delete this message and everything after it" :disabled="busy" @click="delMsg(m)"><i class="fas fa-trash-can" aria-hidden="true"></i><span class="sr-only">Delete</span></button>
+                <button v-if="isLastMsg(m) && m.content" type="button" class="pg-act" data-test="pg-run-trailing" title="Run this message — no reply follows it yet" :disabled="busy || !selected" @click="runTrailing"><i class="fas fa-rotate-right" aria-hidden="true"></i><span class="sr-only">Run</span></button>
               </div>
             </template>
             <template v-else>
@@ -813,8 +864,8 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
                   <span v-if="m.meta.cost != null" :title="costTitle(m)">≈ {{ fmtCost(m.meta.cost) }}</span>
                 </template>
                 <span class="pg-actions inline">
-                  <button v-if="m.content" type="button" class="pg-act" :title="copiedId === m.id ? 'Copied' : 'Copy'" @click="copy(m)"><i class="fas" :class="copiedId === m.id ? 'fa-check' : 'fa-copy'" aria-hidden="true"></i><span class="sr-only">Copy</span></button>
-                  <button v-if="m.content" type="button" class="pg-act" title="Edit reply" :disabled="busy" @click="startEditAssistant(m)"><i class="fas fa-pen" aria-hidden="true"></i><span class="sr-only">Edit reply</span></button>
+                  <button v-if="m.content" type="button" class="pg-act" data-test="pg-copy" :title="copiedId === m.id ? 'Copied' : 'Copy'" @click="copy(m)"><i class="fas" :class="copiedId === m.id ? 'fa-check' : 'fa-copy'" aria-hidden="true"></i><span class="sr-only">Copy</span></button>
+                  <button v-if="m.content" type="button" class="pg-act" title="Edit reply" :disabled="busy" @click="startEdit(m)"><i class="fas fa-pen" aria-hidden="true"></i><span class="sr-only">Edit reply</span></button>
                   <button type="button" class="pg-act" title="Delete this message and everything after it" :disabled="busy" @click="delMsg(m)"><i class="fas fa-trash-can" aria-hidden="true"></i><span class="sr-only">Delete</span></button>
                   <button v-if="m.id === lastAssistantId" type="button" class="pg-act" :title="m.error ? 'Retry' : 'Regenerate'" :disabled="busy || !selected" data-test="pg-regen" @click="regenerate(m.id)"><i class="fas fa-rotate-right" aria-hidden="true"></i><span class="sr-only">{{ m.error ? 'Retry' : 'Regenerate' }}</span></button>
                 </span>
@@ -992,7 +1043,8 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
 .pg-prov-n { color: var(--faint); font-size: .74rem; flex: none; }
 .pg-rail-toggle { font-size: .95rem; }
 .pg-edit { display: flex; flex-direction: column; gap: .4rem; max-width: min(46rem, 92%); }
-.pg-edit-actions { display: flex; gap: .4rem; justify-content: flex-end; }
+.pg-edit-actions { display: flex; gap: .4rem; justify-content: flex-end; flex-wrap: wrap; }
+.pg-edit-note { color: var(--faint); font-size: .74rem; line-height: 1.45; margin: 0; }
 .pg-backdrop { display: none; }
 
 /* Rail entry point — one button, opens the picker modal */
@@ -1154,6 +1206,8 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
   .pg-rail .input, .pg-rail .textarea, .pg-input { font-size: 1rem; }
   /* Kill the double-tap-zoom pause on the controls users tap in bursts. */
   .pg-sel-row, .pg-act, .pg-starter, .pg-hist-open, .pg-rail-toggle, .pg-pick-btn { touch-action: manipulation; }
+  /* Touch has no hover — keep the per-message actions reachable. */
+  .pg-log .pg-actions { opacity: 1; }
   /* The picker modal stacks: providers above models, both scrollers. */
   .pg-sel-grid { grid-template-columns: 1fr; }
   .pg-sel-list { max-height: 30vh; }

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "kinds": [
     "first-party",
     "cloud",
@@ -1620,22 +1620,6 @@
           "name": "Google: Gemini 2.5 Pro"
         },
         {
-          "id": "gemini/gemini-4-argon",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1048576,
-          "name": "Google: Gemini 4 Argon"
-        },
-        {
-          "id": "gemini/gemini-4-carbon",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1048576,
-          "name": "Google: Gemini 4 Carbon"
-        },
-        {
           "id": "gemini-3.1-pro-preview",
           "in": 2.0,
           "out": 12.0,
@@ -1722,6 +1706,22 @@
           "out": 20.0,
           "cache": 0.125,
           "ctx": 8192
+        },
+        {
+          "id": "gemini/gemini-4-argon",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1048576,
+          "name": "Google: Gemini 4 Argon"
+        },
+        {
+          "id": "gemini/gemini-4-carbon",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1048576,
+          "name": "Google: Gemini 4 Carbon"
         }
       ]
     },
@@ -11196,6 +11196,7 @@
           "id": "vertex_ai/gemini-2.0-flash-lite",
           "in": 0.075,
           "out": 0.3,
+          "cache": 0.0187,
           "ctx": null
         },
         {
@@ -11267,6 +11268,7 @@
           "id": "vertex_ai/gemini-2.0-flash",
           "in": 0.15,
           "out": 0.6,
+          "cache": 0.0375,
           "ctx": null
         },
         {
@@ -11722,22 +11724,6 @@
           "ctx": 1000000
         },
         {
-          "id": "vertex_ai/gemini-4-argon",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1048576,
-          "name": "Google: Gemini 4 Argon"
-        },
-        {
-          "id": "vertex_ai/gemini-4-carbon",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1048576,
-          "name": "Google: Gemini 4 Carbon"
-        },
-        {
           "id": "vertex_ai/deep-research-preview-04-2026",
           "in": 2.0,
           "out": 12.0,
@@ -11865,11 +11851,27 @@
           "ctx": 1000000
         },
         {
+          "id": "vertex_ai/gemini-4-argon",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1048576,
+          "name": "Google: Gemini 4 Argon"
+        },
+        {
           "id": "vertex_ai/gemini-4-argon-cyber-permissive",
           "in": 4.0,
           "out": 20.0,
           "cache": 0.2,
           "ctx": 1048576
+        },
+        {
+          "id": "vertex_ai/gemini-4-carbon",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1048576,
+          "name": "Google: Gemini 4 Carbon"
         },
         {
           "id": "vertex_ai/gemini-4-carbon-cyber-permissive",
@@ -12043,6 +12045,13 @@
           "out": 0.22,
           "cache": 0.01,
           "ctx": 262144
+        },
+        {
+          "id": "azure_ai/MAI-Code-2-Flash",
+          "in": 0.05,
+          "out": 0.25,
+          "cache": 0.005,
+          "ctx": null
         },
         {
           "id": "azure_ai/mistral-nemo",
@@ -12317,6 +12326,7 @@
           "id": "azure_ai/mistral-large-4-latest",
           "in": 0.7,
           "out": 2.1,
+          "cache": 0.07,
           "ctx": 1048576
         },
         {
@@ -12591,6 +12601,14 @@
           "name": "OpenAI: GPT-6.1 Sol"
         },
         {
+          "id": "azure_ai/gpt-6.2-sol",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-6.2 Sol"
+        },
+        {
           "id": "azure_ai/cohere-command-a",
           "in": 2.5,
           "out": 10.0,
@@ -12789,6 +12807,14 @@
           "out": 40.0,
           "cache": 0.4,
           "ctx": 1000000
+        },
+        {
+          "id": "azure_ai/gpt-6.2-astra",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.4,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-6.2 Astra"
         },
         {
           "id": "azure_ai/claude-fable-5",
@@ -15019,6 +15045,14 @@
           "out": 0.5,
           "cache": 0.03,
           "ctx": 1048576
+        },
+        {
+          "id": "fireworks_ai/accounts/fireworks/models/inkling-2-mini",
+          "in": 0.15,
+          "out": 0.5,
+          "cache": 0.015,
+          "ctx": 1040000,
+          "name": "Thinking Machines: Inkling 2 Mini"
         },
         {
           "id": "fireworks_ai/accounts/fireworks/models/ultramarine-1-flash-us",
@@ -19506,13 +19540,6 @@
           "name": "Anthropic: Claude Sonnet 5"
         },
         {
-          "id": "replicate/google/gemini-4-carbon",
-          "in": 2.0,
-          "out": 10.0,
-          "ctx": 1048576,
-          "name": "Google: Gemini 4 Carbon"
-        },
-        {
           "id": "replicate/openai/gpt-5.6-sol",
           "in": 2.0,
           "out": 10.0,
@@ -19602,6 +19629,13 @@
           "out": 20.0,
           "ctx": null,
           "name": "Anthropic: Claude Opus 5.5"
+        },
+        {
+          "id": "replicate/google/gemini-4-carbon",
+          "in": 4.0,
+          "out": 20.0,
+          "ctx": 1048576,
+          "name": "Google: Gemini 4 Carbon"
         },
         {
           "id": "replicate/anthropic/claude-opus-4.6",
@@ -20510,6 +20544,13 @@
           "ctx": 131072
         },
         {
+          "id": "nebius/deepseek-ai/DeepSeek-V4.1-Flash-1017-fast",
+          "in": 0.6,
+          "out": 2.4,
+          "cache": 0.012,
+          "ctx": 1048576
+        },
+        {
           "id": "nebius/deepseek-ai/DeepSeek-R1",
           "in": 0.8,
           "out": 2.4,
@@ -21235,7 +21276,7 @@
         },
         {
           "id": "nvidia/nemotron-3.5-content-safety",
-          "name": "NVIDIA: Nemotron 3.5 Content Safety",
+          "name": "nvidia/nemotron-3.5-content-safety",
           "in": null,
           "out": null,
           "ctx": null
@@ -21319,7 +21360,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 171
+      "edge_rtt_ms": 167
     },
     {
       "id": "ollama-cloud",
@@ -22899,14 +22940,6 @@
           "ctx": 131072
         },
         {
-          "id": "inclusionai/ling-3.0-tiny",
-          "name": "inclusionAI: Ling 3.0 Tiny",
-          "in": 0.015,
-          "out": 0.045,
-          "cache": 0.003,
-          "ctx": 262144
-        },
-        {
           "id": "inclusionai/ling-3.0-flash",
           "name": "inclusionAI: Ling 3.0 Flash",
           "in": 0.021,
@@ -22938,20 +22971,20 @@
           "ctx": 1048575
         },
         {
-          "id": "~z-ai/glm-flash-latest",
-          "name": "Z.ai: GLM Flash Latest",
+          "id": "z-ai/glm-5.3-flash",
+          "name": "Z.ai: GLM 5.3 Flash",
           "in": 0.0356,
           "out": 0.0815,
           "cache": 0.03,
           "ctx": 1048576
         },
         {
-          "id": "nex-agi/nex-n2.5-mini",
-          "name": "Nex AGI: Nex-N2.5-Mini",
-          "in": 0.025,
-          "out": 0.1,
-          "cache": 0.0025,
-          "ctx": 262144
+          "id": "~z-ai/glm-flash-latest",
+          "name": "Z.ai: GLM Flash Latest",
+          "in": 0.0356,
+          "out": 0.0815,
+          "cache": 0.03,
+          "ctx": 1048576
         },
         {
           "id": "meta-llama/llama-3.1-8b-instruct",
@@ -23006,14 +23039,6 @@
           "ctx": 128000
         },
         {
-          "id": "tencent/hy4-flash",
-          "name": "Tencent: Hy4 flash",
-          "in": 0.035,
-          "out": 0.1405,
-          "cache": 0.0015,
-          "ctx": 1048576
-        },
-        {
           "id": "inference-net/schematron-v2-turbo",
           "name": "Inference.net: Schematron V2 Turbo",
           "in": 0.03,
@@ -23035,14 +23060,6 @@
           "in": 0.0375,
           "out": 0.15,
           "ctx": 128000
-        },
-        {
-          "id": "qwen/qwen3.5-9b",
-          "name": "Qwen: Qwen3.5-9B",
-          "in": 0.077,
-          "out": 0.113,
-          "cache": 0.069,
-          "ctx": 262144
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731:batch",
@@ -23106,6 +23123,30 @@
           "ctx": 262144
         },
         {
+          "id": "qwen/qwen3.5-9b",
+          "name": "Qwen: Qwen3.5-9B",
+          "in": 0.085,
+          "out": 0.125,
+          "cache": 0.0765,
+          "ctx": 262144
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+          "in": 0.02,
+          "out": 0.2,
+          "cache": 0.001,
+          "ctx": 1048576
+        },
+        {
+          "id": "~deepseek/deepseek-flash-latest",
+          "name": "DeepSeek: DeepSeek Flash Latest",
+          "in": 0.02,
+          "out": 0.2,
+          "cache": 0.001,
+          "ctx": 1048576
+        },
+        {
           "id": "tencent/hy-mt2-1.8b",
           "name": "Tencent: Hy-MT2-1.8B",
           "in": 0.044,
@@ -23119,13 +23160,6 @@
           "out": 0.2,
           "cache": 0.0025,
           "ctx": 400000
-        },
-        {
-          "id": "google/gemma-3-27b-it",
-          "name": "Google: Gemma 3 27B",
-          "in": 0.08,
-          "out": 0.16,
-          "ctx": 131072
         },
         {
           "id": "inclusionai/ling-3.0-flash-vl",
@@ -23196,14 +23230,6 @@
           "in": 0.08,
           "out": 0.2,
           "cache": 0.02,
-          "ctx": 262144
-        },
-        {
-          "id": "google/gemma-4-26b-a4b-it",
-          "name": "Google: Gemma 4 26B A4B ",
-          "in": 0.0675,
-          "out": 0.225,
-          "cache": 0.0375,
           "ctx": 262144
         },
         {
@@ -23325,14 +23351,6 @@
           "ctx": 1048576
         },
         {
-          "id": "nex-agi/nex-n2.5-pro",
-          "name": "Nex AGI: Nex-N2.5-Pro",
-          "in": 0.075,
-          "out": 0.25,
-          "cache": 0.015,
-          "ctx": 262144
-        },
-        {
           "id": "qwen/qwen3.5-flash-02-23",
           "name": "Qwen: Qwen3.5-Flash",
           "in": 0.065,
@@ -23340,11 +23358,27 @@
           "ctx": 1000000
         },
         {
+          "id": "google/gemma-4-26b-a4b-it",
+          "name": "Google: Gemma 4 26B A4B ",
+          "in": 0.0765,
+          "out": 0.255,
+          "cache": 0.0425,
+          "ctx": 262144
+        },
+        {
           "id": "qwen/qwen3-coder-30b-a3b-instruct",
           "name": "Qwen: Qwen3 Coder 30B A3B Instruct",
           "in": 0.07,
           "out": 0.28,
           "ctx": 262144
+        },
+        {
+          "id": "tencent/hy4-flash",
+          "name": "Tencent: Hy4 flash",
+          "in": 0.07,
+          "out": 0.281,
+          "cache": 0.003,
+          "ctx": 1048576
         },
         {
           "id": "meta-llama/llama-guard-4-12b",
@@ -23444,13 +23478,6 @@
           "ctx": 32768
         },
         {
-          "id": "nvidia/nemotron-3.5-content-safety",
-          "name": "NVIDIA: Nemotron 3.5 Content Safety",
-          "in": 0.2,
-          "out": 0.2,
-          "ctx": 131072
-        },
-        {
           "id": "qwen/qwen3-30b-a3b-instruct-2507",
           "name": "Qwen: Qwen3 30B A3B Instruct 2507",
           "in": 0.1,
@@ -23472,14 +23499,6 @@
           "in": 0.14,
           "out": 0.28,
           "cache": 0.0028,
-          "ctx": 1048576
-        },
-        {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "Z.ai: GLM 5.3 Flash",
-          "in": 0.105,
-          "out": 0.34,
-          "cache": 0.02,
           "ctx": 1048576
         },
         {
@@ -23536,20 +23555,12 @@
           "ctx": 1047576
         },
         {
-          "id": "nex-agi/nex-n2.6",
-          "name": "Nex AGI: Nex-N2.6",
-          "in": 0.12,
-          "out": 0.4,
-          "cache": 0.024,
-          "ctx": 262144
-        },
-        {
-          "id": "~deepseek/deepseek-flash-latest",
-          "name": "DeepSeek: DeepSeek Flash Latest",
-          "in": 0.036,
-          "out": 0.5,
-          "cache": 0.01,
-          "ctx": 1048576
+          "id": "google/gemma-3-27b-it",
+          "name": "Google: Gemma 3 27B",
+          "in": 0.08,
+          "out": 0.45,
+          "cache": 0.04,
+          "ctx": 131072
         },
         {
           "id": "particle-ai/particle-1",
@@ -23590,14 +23601,6 @@
           "out": 0.45,
           "cache": 0.015,
           "ctx": 256000
-        },
-        {
-          "id": "nvidia/nemotron-3.5-super-vl",
-          "name": "NVIDIA: Nemotron 3.5 Super VL",
-          "in": 0.15,
-          "out": 0.45,
-          "cache": 0.02,
-          "ctx": 1048576
         },
         {
           "id": "openai/gpt-6-luna",
@@ -23644,6 +23647,14 @@
           "in": 0.051,
           "out": 0.567,
           "cache": 0.018,
+          "ctx": 1048576
+        },
+        {
+          "id": "nvidia/nemotron-3.5-super-vl",
+          "name": "NVIDIA: Nemotron 3.5 Super VL",
+          "in": 0.15,
+          "out": 0.47,
+          "cache": 0.02,
           "ctx": 1048576
         },
         {
@@ -24036,6 +24047,14 @@
           "ctx": 163840
         },
         {
+          "id": "reflection/beam-1.0-501b-a23b",
+          "name": "Reflection: Beam 1.0 501B A23B",
+          "in": 0.25,
+          "out": 1.0,
+          "cache": 0.05,
+          "ctx": 1048576
+        },
+        {
           "id": "deepseek/deepseek-v3.1-terminus",
           "name": "DeepSeek: DeepSeek V3.1 Terminus",
           "in": 0.27,
@@ -24065,14 +24084,6 @@
           "ctx": 262144
         },
         {
-          "id": "reflection/beam-1.0-501b-a23b",
-          "name": "Reflection: Beam 1.0 501B A23B",
-          "in": 0.3,
-          "out": 1.0,
-          "cache": 0.04,
-          "ctx": 1048576
-        },
-        {
           "id": "z-ai/glm-4.5-air",
           "name": "Z.ai: GLM 4.5 Air",
           "in": 0.2,
@@ -24086,14 +24097,6 @@
           "in": 0.435,
           "out": 0.87,
           "cache": 0.0036,
-          "ctx": 1048576
-        },
-        {
-          "id": "z-ai/glm-5.2:batch",
-          "name": "Z.ai: GLM 5.2 (batch)",
-          "in": 0.322,
-          "out": 0.989,
-          "cache": 0.109,
           "ctx": 1048576
         },
         {
@@ -24206,12 +24209,12 @@
           "ctx": 1048576
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1017",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.006,
-          "ctx": 1048576
+          "id": "inclusionai/ling-3.2-air",
+          "name": "inclusionAI: Ling 3.2 Air",
+          "in": 0.5,
+          "out": 1.0,
+          "cache": 0.05,
+          "ctx": 262144
         },
         {
           "id": "meta/muse-glimmer-30b",
@@ -24547,7 +24550,7 @@
           "id": "deepseek/deepseek-v4-pro",
           "name": "DeepSeek: DeepSeek V4 Pro 0423",
           "in": 0.8882,
-          "out": 1.5069,
+          "out": 1.5082,
           "cache": 0.2,
           "ctx": 1048576
         },
@@ -24674,20 +24677,6 @@
           "out": 2.1,
           "cache": 0.07,
           "ctx": 1048576
-        },
-        {
-          "id": "moondream/moondream3-preview",
-          "name": "Moondream: Moondream 3 Preview",
-          "in": 0.3,
-          "out": 2.5,
-          "ctx": 32000
-        },
-        {
-          "id": "moondream/moondream3.1-9b-a2b",
-          "name": "Moondream: Moondream 3.1",
-          "in": 0.3,
-          "out": 2.5,
-          "ctx": 32000
         },
         {
           "id": "morph/morph-v3-large",
@@ -24824,14 +24813,6 @@
           "ctx": 262144
         },
         {
-          "id": "moonshotai/kimi-k2.7-code",
-          "name": "MoonshotAI: Kimi K2.7 Code",
-          "in": 0.6,
-          "out": 3.0,
-          "cache": 0.12,
-          "ctx": 262144
-        },
-        {
           "id": "tngtech/deepseek-r1t2-chimera",
           "name": "TNG: DeepSeek R1T2 Chimera",
           "in": 1.0,
@@ -24840,12 +24821,20 @@
           "ctx": 131072
         },
         {
+          "id": "stepfun/step-5",
+          "name": "StepFun: Step 5",
+          "in": 1.0,
+          "out": 2.7,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
           "id": "stepfun/step-5-preview",
           "name": "StepFun: Step 5 Preview",
           "in": 1.0,
           "out": 2.7,
           "cache": 0.1,
-          "ctx": 1000000
+          "ctx": 262144
         },
         {
           "id": "x-ai/grok-4.20",
@@ -24910,12 +24899,28 @@
           "ctx": 262144
         },
         {
+          "id": "moonshotai/kimi-k2.7-code",
+          "name": "MoonshotAI: Kimi K2.7 Code",
+          "in": 0.63,
+          "out": 3.5,
+          "cache": 0.15,
+          "ctx": 262144
+        },
+        {
           "id": "z-ai/glm-5",
           "name": "Z.ai: GLM 5",
           "in": 1.0,
           "out": 3.2,
           "cache": 0.2,
           "ctx": 202752
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "name": "DeepSeek: DeepSeek V4 Pro 0813",
+          "in": 0.111,
+          "out": 4.3,
+          "cache": 0.097,
+          "ctx": 1048576
         },
         {
           "id": "google/gemini-3.6-flash",
@@ -25010,14 +25015,6 @@
           "out": 3.94,
           "cache": 0.113,
           "ctx": 1024000
-        },
-        {
-          "id": "deepseek/deepseek-v4-pro-0813",
-          "name": "DeepSeek: DeepSeek V4 Pro 0813",
-          "in": 0.0999,
-          "out": 5.0,
-          "cache": 0.0999,
-          "ctx": 1048576
         },
         {
           "id": "~deepseek/deepseek-pro-latest",
@@ -25130,6 +25127,14 @@
           "out": 4.4,
           "cache": 0.26,
           "ctx": 202752
+        },
+        {
+          "id": "z-ai/glm-5.2",
+          "name": "Z.ai: GLM 5.2",
+          "in": 0.007,
+          "out": 5.8,
+          "cache": 0.006,
+          "ctx": 1048576
         },
         {
           "id": "qwen/qwen3.7-max",
@@ -25291,14 +25296,6 @@
           "ctx": 1040000
         },
         {
-          "id": "z-ai/glm-5.2",
-          "name": "Z.ai: GLM 5.2",
-          "in": 0.007,
-          "out": 6.8,
-          "cache": 0.006,
-          "ctx": 1048576
-        },
-        {
           "id": "z-ai/glm-5.3-prime",
           "name": "Z.ai: GLM 5.3 Prime",
           "in": 1.68,
@@ -25440,6 +25437,14 @@
           "ctx": 500000
         },
         {
+          "id": "~moonshotai/kimi-pro-latest",
+          "name": "MoonshotAI: Kimi Pro Latest",
+          "in": 0.2403,
+          "out": 8.1523,
+          "cache": 0.2,
+          "ctx": 1048576
+        },
+        {
           "id": "openai/gpt-5.4:batch",
           "name": "OpenAI: GPT-5.4 (batch)",
           "in": 1.25,
@@ -25462,14 +25467,6 @@
           "out": 6.0,
           "cache": 0.75,
           "ctx": 262144
-        },
-        {
-          "id": "anthropic/claude-sonnet-4.5:batch",
-          "name": "Anthropic: Claude Sonnet 4.5 (batch)",
-          "in": 1.5,
-          "out": 7.5,
-          "cache": 0.15,
-          "ctx": 1000000
         },
         {
           "id": "anthropic/claude-sonnet-4.6:batch",
@@ -25512,6 +25509,14 @@
         {
           "id": "~google/gemini-flash-latest",
           "name": "Google: Gemini Flash Latest",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
+          "id": "~google/gemini-hydrogen-latest",
+          "name": "Google: Gemini Hydrogen Latest",
           "in": 1.5,
           "out": 7.5,
           "cache": 0.075,
@@ -25736,6 +25741,14 @@
           "out": 10.0,
           "cache": 0.1,
           "ctx": 1000000
+        },
+        {
+          "id": "~google/gemini-carbon-latest",
+          "name": "Google: Gemini Carbon Latest",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1048576
         },
         {
           "id": "~google/gemini-pro-latest",
@@ -26027,6 +26040,14 @@
           "in": 3.0,
           "out": 15.0,
           "ctx": 200000
+        },
+        {
+          "id": "~google/gemini-neon-latest",
+          "name": "Google: Gemini Neon Latest",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.15,
+          "ctx": 1048576
         },
         {
           "id": "openai/gpt-4-turbo:batch",
@@ -27297,13 +27318,6 @@
           "ctx": 1048576
         },
         {
-          "id": "google/gemini-4-carbon",
-          "name": "Google: Gemini 4 Carbon",
-          "in": 2.0,
-          "out": 10.0,
-          "ctx": 1048576
-        },
-        {
           "id": "kimi/kimi-k3.1-pro",
           "name": "MoonshotAI: Kimi K3.1 Pro",
           "in": 2.0,
@@ -27484,6 +27498,13 @@
           "in": 4.0,
           "out": 20.0,
           "ctx": 1000000
+        },
+        {
+          "id": "google/gemini-4-carbon",
+          "name": "Google: Gemini 4 Carbon",
+          "in": 4.0,
+          "out": 20.0,
+          "ctx": 1048576
         },
         {
           "id": "openai/gpt-5.6-sol",
@@ -27901,7 +27922,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 218
+      "edge_rtt_ms": 210
     },
     {
       "id": "poe",
@@ -28644,13 +28665,6 @@
           "ctx": 400000
         },
         {
-          "id": "deepreasoning",
-          "name": "deepreasoning",
-          "in": 5.0505,
-          "out": 10.101,
-          "ctx": 100000
-        },
-        {
           "id": "claude-sonnet-4.5",
           "name": "Anthropic: Claude Sonnet 4.5",
           "in": 2.5758,
@@ -28770,7 +28784,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 425
+      "edge_rtt_ms": 315
     },
     {
       "id": "opencode-zen",
@@ -29568,7 +29582,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 340
+      "edge_rtt_ms": 360
     },
     {
       "id": "vercel-ai-gateway",
@@ -30554,14 +30568,6 @@
           "name": "Google: Gemini 4 Argon"
         },
         {
-          "id": "github_copilot/gemini-4-carbon",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 200000,
-          "name": "Google: Gemini 4 Carbon"
-        },
-        {
           "id": "github_copilot/gpt-5.4",
           "in": 2.5,
           "out": 15.0,
@@ -30600,6 +30606,14 @@
           "cache": 0.2,
           "ctx": 200000,
           "name": "Anthropic: Claude Opus 5.5"
+        },
+        {
+          "id": "github_copilot/gemini-4-carbon",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 200000,
+          "name": "Google: Gemini 4 Carbon"
         },
         {
           "id": "github_copilot/claude-opus-4.8",

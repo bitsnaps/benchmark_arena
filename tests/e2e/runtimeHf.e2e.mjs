@@ -154,7 +154,7 @@ const HF_PAYLOAD = {
   await page.evaluate(() => window.localStorage.removeItem('bl_runtime_hf_v1'));
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.panel-lab .autocomplete input.input', { timeout: 15000 });
-  await typeQuery('nex-agi/Nex-N2.6');
+  await typeQuery('Qwen/Qwen3-Next-80B-A3B-Instruct');
   await hfOption().first().click();
   const dupTag = page.locator('.tag-lab.rose:has-text("already on the board")');
   found = false;

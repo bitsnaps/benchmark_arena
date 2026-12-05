@@ -35,7 +35,13 @@ const ok = (m) => { passed++; console.log(`  ✓ ${m}`); };
 const fail = (m) => { failed++; console.error(`  ✗ ${m}`); };
 
 const run = async () => {
-  const browser = await chromium.launch();
+  // stats-84 gate hardening (2026-12-05): this sandbox's /dev/shm is the
+  // 64MB Docker default; the providers page is the suite's heaviest DOM and
+  // its renderer could blow past shm under gate load ("Target crashed" at
+  // the .pm-table wait — 3 consecutive full-gate runs, always mid-spec).
+  // --disable-dev-shm-usage moves renderer shm to /tmp; data is unchanged
+  // and standalone runs were already green on identical data.
+  const browser = await chromium.launch({ args: ['--disable-dev-shm-usage'] });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   // CI-box hardening: goto can exceed the 30s default when the gate's  // preview server + chromium contend for CPU (stats-36 gate flakes)
   page.setDefaultNavigationTimeout(60000);

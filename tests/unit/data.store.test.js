@@ -215,17 +215,22 @@ describe('CL-weighted global score (stats-35 harmonized blend, 2026-09)', () => 
     expect(ranked).toEqual(expected);
   });
 
-  it('REGRESSION (stats-35): MiniMax M2.7 can no longer outrank MiniMax M3', () => {
+  it('REGRESSION (stats-35): MiniMax M2.7 can no longer outrank the current M flagship', () => {
     const m27 = rowOf('MiniMax M2.7');
-    const m3 = rowOf('MiniMax-M3');
-    expect(m3, 'MiniMax-M3 present').toBeTruthy();
+    expect(m27, 'MiniMax M2.7 present').toBeTruthy();
     if (!m27) return;
-    // the structural fix: M3 joins M2.7's product line via the letter-rule
-    // parser, so M2.7 leaves the default ranking (superseded by M3)
-    expect(d.isOlder(m27), 'M2.7 superseded by M3').toBe(true);
-    expect(d.supersededBy(m27)).toBe('MiniMax-M3');
-    // and on shared benchmarks M3 dominates head-to-head (raw cells)
-    expect(d.isOlder(m3)).toBe(false);
+    // the structural fix: the M-series joins one product line via the
+    // letter-rule parser, so M2.7 leaves the default ranking (superseded by
+    // the current flagship — MiniMax-M3 at stats-35 time; MiniMax-M4 since
+    // its 2026-12-03 release re-pointed the chains)
+    expect(d.isOlder(m27), 'M2.7 superseded by the current M flagship').toBe(true);
+    const succ = String(d.supersededBy(m27) || '');
+    expect(succ, 'successor is a newer M-series row').toMatch(/^MiniMax-M\d/);
+    // and the successor itself must rank (not superseded/stale) — true for
+    // M3 in stats-35's era and for MiniMax-M4 today
+    const succRow = rowOf(succ);
+    expect(succRow, `successor "${succ}" present`).toBeTruthy();
+    expect(d.isOlder(succRow), 'successor is not itself superseded').toBe(false);
   });
 
   it('REGRESSION (stats-35): undated escapees are now dated and stale-hidden', () => {

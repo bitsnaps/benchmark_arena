@@ -63,9 +63,13 @@ export async function testConnection({ baseUrl, key, fetchImpl = globalThis.fetc
   } catch {
     return { ok: true, status: 200, message: 'Connected — the endpoint answered, but the model list was not readable JSON.' };
   }
+  // A public list can answer 200 without any key (OpenCode Zen does), so
+  // "Connected" alone would green-light a setup that then 429s on chat.
+  // Say the request went out keyless — chat would go out the same way.
+  const keyless = key ? '' : ' (no API key was sent — chat will go out without one)';
   return {
     ok: true, status: 200, models: ids, count: ids.length,
-    message: `Connected — ${ids.length} model${ids.length === 1 ? '' : 's'} listed.`,
+    message: `Connected — ${ids.length} model${ids.length === 1 ? '' : 's'} listed${keyless}.`,
   };
 }
 
@@ -178,6 +182,19 @@ const NOT_A_KEY_HINTS = [
     hint: 'NVIDIA NIM returns this when the NGC org behind your key lacks the \u201cPublic API Endpoints\u201d permission — enable it on the org page at build.nvidia.com. The model list works while chat 403s, and the key itself is fine.' },
 ];
 
+// 429 signatures (probed 2026-12-07, direct AND via the relay — identical
+// responses) where the limit is not the user's usage. OpenCode Zen answers
+// FreeUsageLimitError to EVERY request it cannot entitle: no API key at
+// all (its model list is public, so the setup Test passes without one), or
+// a key whose plan does not cover API use of the free models. A WRONG key
+// gets a plain 401 "Invalid credential" instead — so this message means
+// "no entitlement", not "bad key", and nothing the user does with the key
+// field of a free plan fixes it.
+const RATE_LIMIT_HINTS = [
+  { re: /free usage limit|FreeUsageLimitError/i, urlRe: /opencode/i,
+    hint: 'OpenCode Zen sends this exact error to every request it cannot entitle — including one with NO API key attached (its model list is public, so the Test button passes without one), and to free-plan keys using free models from outside OpenCode\u2019s own apps. Check a Zen API key is saved on the provider\u2019s My Providers card; free models are free inside OpenCode (CLI with your OpenCode account), and using them from other clients needs OpenCode Go (https://opencode.ai/go).' },
+];
+
 export function errorFromResponse(status, bodyText, url) {
   let detail = '';
   try {
@@ -191,7 +208,11 @@ export function errorFromResponse(status, bodyText, url) {
     return `The provider rejected the key (HTTP ${status})${tail}. Check the API key on the provider's My Providers card.`;
   }
   if (status === 404) return `HTTP 404 at ${url}${tail}. The provider may not serve /chat/completions at this base URL, or the model id is wrong.`;
-  if (status === 429) return `Rate limited or out of credit (HTTP 429)${tail}.`;
+  if (status === 429) {
+    const hit = RATE_LIMIT_HINTS.find((h) => h.re.test(detail) && (!h.urlRe || h.urlRe.test(String(url))));
+    if (hit) return `Rate limited or out of credit (HTTP 429)${tail}. ${hit.hint}`;
+    return `Rate limited or out of credit (HTTP 429)${tail}.`;
+  }
   if (status === 400 || status === 422) return `The provider refused the request (HTTP ${status})${tail}. Try lowering max tokens or resetting temperature.`;
   return `Provider returned HTTP ${status}${tail}.`;
 }

@@ -99,6 +99,33 @@ Known 401/403 signatures that are NOT key problems get dedicated hints in
 (`{"detail":"Authorization failed"}` — the NGC org needs the "Public API
 Endpoints" permission; /models is public and passes while chat 403s).
 
+### OpenCode Zen's "Free usage limit" 429 is an entitlement response, not a usage meter (2026-12-07 probe)
+
+Ibrahim saw the Zen 429 instantly on a fresh day with free model
+`big-pickle` while the CLI worked fine. Probed both Zen endpoints
+(`/inference/openai/v1` — the documented one, and legacy `/zen/v1`) with a
+matrix of auth headers, User-Agents, and paths (direct + CF relay):
+
+- **No auth, or `x-api-key` (ignored), or `Bearer public` (the CLI's
+  keyless free-mode sentinel) → 429 `FreeUsageLimitError`** — the exact
+  message users see. It is the response for requests the gateway cannot
+  entitle, metered per IP; shared datacenter egress (CF relay included)
+  finds the anonymous bucket already drained.
+- **A malformed/unknown Bearer key → plain 401 `Invalid credential`** on
+  every path, every User-Agent (node, `opencode/stable/x/y`, browser).
+  So the relay forwards auth faithfully and UA plays no role in auth.
+- CLI source (anomalyco/opencode): the opencode provider speaks Bearer on
+  the OpenAI-compatible base, authenticates Console/inference as the
+  signed-in member (OAuth) or `OPENCODE_API_KEY`, and only falls back to
+  `apiKey: "public"` (free models, no account) when neither exists.
+
+Fixes: a 429 hint in `errorFromResponse` explains the entitlement
+semantics (key saved? free models are for OpenCode apps; API use needs
+Go), `testConnection` now discloses when the probe went out without a key
+(Zen's public list would otherwise green-light a keyless setup), and
+`KNOWN_ENDPOINTS` prefills the catalog `opencode-zen` group with the
+documented base URL.
+
 ## Runbooks
 
 - **Dev:** `pnpm dev:api` (:8787) + `pnpm dev` (:5173, proxies /api).

@@ -48,6 +48,15 @@ describe('testConnection', () => {
     const r = await testConnection({ baseUrl: 'gw.test', fetchImpl });
     expect(r.models).toEqual(['a', 'b', 'c']);
   });
+  it('discloses when the probe went out without a key (public lists answer 200 anyway)', async () => {
+    const fetchImpl = async () => new Response(JSON.stringify({ data: [{ id: 'a' }] }), { status: 200 });
+    const keyless = await testConnection({ baseUrl: 'gw.test', key: '', fetchImpl });
+    expect(keyless.ok).toBe(true);
+    expect(keyless.message).toMatch(/no API key was sent/);
+    const keyed = await testConnection({ baseUrl: 'gw.test', key: 'sk-1', fetchImpl });
+    expect(keyed.message).toMatch(/Connected — 1 model/);
+    expect(keyed.message).not.toMatch(/no API key/);
+  });
   it('reports a rejected key, a missing list, and CORS honestly', async () => {
     const key401 = await testConnection({ baseUrl: 'gw.test', fetchImpl: async () => new Response('{}', { status: 401 }) });
     expect(key401.ok).toBe(false);
@@ -139,6 +148,24 @@ describe('estimates and errors', () => {
     // "Authorization failed" for a real bad key keeps the key advice
     expect(errorFromResponse(403, '{"detail":"Authorization failed"}', 'https://my-gateway.example/v1/chat/completions'))
       .toMatch(/rejected the key/);
+  });
+  it('explains OpenCode Zen free-limit 429s as a missing entitlement, not usage', () => {
+    const m = errorFromResponse(429,
+      '{"error":{"type":"FreeUsageLimitError","message":"Free usage limit reached. Free models work in OpenCode (https://opencode.ai); subscribe to OpenCode Go to keep going: https://opencode.ai/go"}}',
+      'https://opencode.ai/inference/openai/v1/chat/completions');
+    expect(m).toMatch(/Rate limited or out of credit \(HTTP 429\)/);
+    expect(m).toMatch(/no API key attached/i);
+    expect(m).toMatch(/OpenCode Go/);
+  });
+  it('keeps generic 429s and non-OpenCode URLs free of the Zen hint', () => {
+    const generic = errorFromResponse(429, '{"error":{"message":"Rate limit exceeded. Please try again later."}}',
+      'https://openrouter.ai/api/v1/chat/completions');
+    expect(generic).toMatch(/Rate limited or out of credit/);
+    expect(generic).not.toMatch(/OpenCode Go/);
+    // The Zen hint requires an OpenCode URL — another gateway echoing the
+    // same free-limit copy keeps the plain message
+    expect(errorFromResponse(429, '{"error":{"type":"FreeUsageLimitError","message":"Free usage limit reached."}}',
+      'https://my-gateway.example/v1/chat/completions')).not.toMatch(/OpenCode Go/);
   });
 });
 

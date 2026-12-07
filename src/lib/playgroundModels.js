@@ -74,6 +74,7 @@ export const KNOWN_ENDPOINTS = Object.freeze({
   'anthropic': 'https://api.anthropic.com/v1', // OpenAI SDK compatibility layer
   'google-ai-studio': 'https://generativelanguage.googleapis.com/v1beta/openai',
   'openrouter': 'https://openrouter.ai/api/v1',
+  'opencode-zen': 'https://opencode.ai/inference/openai/v1', // documented Zen gateway; legacy https://opencode.ai/zen/v1 answers identically
   'groq': 'https://api.groq.com/openai/v1',
   'cerebras': 'https://api.cerebras.ai/v1',
   'mistral': 'https://api.mistral.ai/v1',

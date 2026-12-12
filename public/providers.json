@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "kinds": [
     "first-party",
     "cloud",
@@ -1029,8 +1029,7 @@
           "in": 2.0,
           "out": 8.0,
           "cache": 0.5,
-          "ctx": 200000,
-          "name": "OpenAI: o3"
+          "ctx": 200000
         },
         {
           "id": "o3-2025-04-16",
@@ -1352,6 +1351,14 @@
           "out": 40.0,
           "cache": 0.4,
           "ctx": 922000
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.4,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-6.3 Astra"
         },
         {
           "id": "gpt-6-astra",
@@ -3074,6 +3081,14 @@
           "cache": 0.26,
           "ctx": 1000000,
           "name": "Z.ai: GLM 5.3"
+        },
+        {
+          "id": "zai/glm-5.4",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1000000,
+          "name": "Z.ai: GLM 5.4"
         },
         {
           "id": "zai/glm-5-code",
@@ -10411,8 +10426,7 @@
           "in": 2.0,
           "out": 8.0,
           "cache": 0.5,
-          "ctx": 200000,
-          "name": "OpenAI: o3"
+          "ctx": 200000
         },
         {
           "id": "azure/o3-2025-04-16",
@@ -10434,8 +10448,7 @@
           "in": 2.2,
           "out": 8.8,
           "cache": 0.55,
-          "ctx": 200000,
-          "name": "OpenAI: o3"
+          "ctx": 200000
         },
         {
           "id": "azure/eu/o3-2025-04-16",
@@ -10464,8 +10477,7 @@
           "in": 2.2,
           "out": 8.8,
           "cache": 0.55,
-          "ctx": 200000,
-          "name": "OpenAI: o3"
+          "ctx": 200000
         },
         {
           "id": "azure/us/o3-2025-04-16",
@@ -21814,7 +21826,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 171
+      "edge_rtt_ms": 169
     },
     {
       "id": "cloudflare-workers-ai",
@@ -23729,7 +23741,7 @@
           "name": "Thinking Machines: Inkling 2 Mini (TEE)",
           "in": 0.0241,
           "out": 0.0965,
-          "cache": 0.007,
+          "cache": 0.0114,
           "ctx": 262144
         },
         {
@@ -23755,6 +23767,14 @@
           "ctx": 131072
         },
         {
+          "id": "google/gemma-4-26b-a4b-it:tee",
+          "name": "Google: Gemma 4 26B A4B  (TEE)",
+          "in": 0.032,
+          "out": 0.117,
+          "cache": 0.0086,
+          "ctx": 262144
+        },
+        {
           "id": "mistralai/ministral-8b-2512:batch",
           "name": "Mistral: Ministral 3 8B 2512 (batch)",
           "in": 0.075,
@@ -23768,14 +23788,6 @@
           "in": 0.05,
           "out": 0.1,
           "ctx": 131072
-        },
-        {
-          "id": "google/gemma-4-26b-a4b-it",
-          "name": "Google: Gemma 4 26B A4B ",
-          "in": 0.0329,
-          "out": 0.1206,
-          "cache": 0.0092,
-          "ctx": 262144
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -23884,11 +23896,11 @@
           "ctx": 16384
         },
         {
-          "id": "google/gemma-4-26b-a4b-it:tee",
-          "name": "Google: Gemma 4 26B A4B  (TEE)",
-          "in": 0.0433,
-          "out": 0.159,
-          "cache": 0.0117,
+          "id": "qwen/qwen3.5-9b",
+          "name": "Qwen: Qwen3.5-9B",
+          "in": 0.083,
+          "out": 0.122,
+          "cache": 0.075,
           "ctx": 262144
         },
         {
@@ -23923,27 +23935,11 @@
           "ctx": 262144
         },
         {
-          "id": "qwen/qwen3.5-9b",
-          "name": "Qwen: Qwen3.5-9B",
-          "in": 0.085,
-          "out": 0.125,
-          "cache": 0.0765,
-          "ctx": 262144
-        },
-        {
           "id": "tencent/hy-mt2-1.8b",
           "name": "Tencent: Hy-MT2-1.8B",
           "in": 0.044,
           "out": 0.177,
           "ctx": 8192
-        },
-        {
-          "id": "openai/gpt-5-nano:batch",
-          "name": "OpenAI: GPT-5 Nano (batch)",
-          "in": 0.025,
-          "out": 0.2,
-          "cache": 0.0025,
-          "ctx": 400000
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731",
@@ -23969,20 +23965,20 @@
           "ctx": 131072
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash",
-          "name": "DeepSeek: DeepSeek V4.1 Flash",
-          "in": 0.0498,
-          "out": 0.1992,
-          "cache": 0.001,
-          "ctx": 1048576
-        },
-        {
           "id": "deepseek/deepseek-v4-flash",
           "name": "DeepSeek: DeepSeek V4 Flash 0423",
           "in": 0.09,
           "out": 0.18,
           "cache": 0.018,
           "ctx": 1048576
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it",
+          "name": "Google: Gemma 4 26B A4B ",
+          "in": 0.0675,
+          "out": 0.2025,
+          "cache": 0.0338,
+          "ctx": 262144
         },
         {
           "id": "mistralai/mistral-small-3.2-24b-instruct",
@@ -24108,6 +24104,14 @@
           "in": 0.1,
           "out": 0.2,
           "ctx": 65536
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "name": "Z.ai: GLM 5.3 Flash",
+          "in": 0.074,
+          "out": 0.24,
+          "cache": 0.02,
+          "ctx": 1048576
         },
         {
           "id": "~deepseek/deepseek-v4-flash-latest",
@@ -24245,14 +24249,6 @@
           "ctx": 1048576
         },
         {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "Z.ai: GLM 5.3 Flash",
-          "in": 0.105,
-          "out": 0.34,
-          "cache": 0.02,
-          "ctx": 1048576
-        },
-        {
           "id": "openai/gpt-oss-120b",
           "name": "OpenAI: gpt-oss-120b",
           "in": 0.09,
@@ -24272,7 +24268,7 @@
           "name": "OpenAI: GPT-5 Nano",
           "in": 0.05,
           "out": 0.4,
-          "cache": 0.005,
+          "cache": 0.01,
           "ctx": 400000
         },
         {
@@ -24298,14 +24294,6 @@
           "ctx": 131072
         },
         {
-          "id": "qwen/qwen3.8-flash",
-          "name": "Qwen: Qwen3.8 Flash",
-          "in": 0.113,
-          "out": 0.382,
-          "cache": 0.014,
-          "ctx": 1000000
-        },
-        {
           "id": "bytedance-seed/seed-2.0-mini",
           "name": "ByteDance Seed: Seed-2.0-Mini",
           "in": 0.1,
@@ -24329,20 +24317,20 @@
           "ctx": 1047576
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek: DeepSeek V4.1 Flash",
+          "in": 0.05,
+          "out": 0.48,
+          "cache": 0.018,
+          "ctx": 1048576
+        },
+        {
           "id": "openai/gpt-oss-safeguard-20b",
           "name": "OpenAI: gpt-oss-safeguard-20b",
           "in": 0.17,
           "out": 0.36,
           "cache": 0.09,
           "ctx": 131072
-        },
-        {
-          "id": "~deepseek/deepseek-pro-latest",
-          "name": "DeepSeek: DeepSeek Pro Latest",
-          "in": 0.1386,
-          "out": 0.4158,
-          "cache": 0.0044,
-          "ctx": 1048576
         },
         {
           "id": "particle-ai/particle-1",
@@ -24455,6 +24443,14 @@
           "ctx": 40960
         },
         {
+          "id": "qwen/qwen3.8-flash",
+          "name": "Qwen: Qwen3.8 Flash",
+          "in": 0.15,
+          "out": 0.47,
+          "cache": 0.016,
+          "ctx": 1000000
+        },
+        {
           "id": "qwen/qwen3.8-omni-flash",
           "name": "Qwen: Qwen3.8 Omni Flash",
           "in": 0.15,
@@ -24467,22 +24463,6 @@
           "name": "Qwen: Qwen3 235B A22B Instruct 2507",
           "in": 0.09,
           "out": 0.55,
-          "ctx": 262144
-        },
-        {
-          "id": "thinkingmachines/inkling-2-small",
-          "name": "Thinking Machines: Inkling 2 Small",
-          "in": 0.15,
-          "out": 0.5,
-          "cache": 0.03,
-          "ctx": 1048576
-        },
-        {
-          "id": "tencent/hy3",
-          "name": "Tencent: Hy3",
-          "in": 0.132,
-          "out": 0.528,
-          "cache": 0.033,
           "ctx": 262144
         },
         {
@@ -24663,6 +24643,14 @@
           "ctx": 262144
         },
         {
+          "id": "qwen/qwen3.6-35b-a3b",
+          "name": "Qwen: Qwen3.6 35B A3B",
+          "in": 0.116,
+          "out": 0.872,
+          "cache": 0.105,
+          "ctx": 262144
+        },
+        {
           "id": "kt/midm-k-3.0-pro",
           "name": "KT: Mi:dm K 3.0 Pro",
           "in": 0.2,
@@ -24701,14 +24689,6 @@
           "ctx": 262144
         },
         {
-          "id": "qwen/qwen3.6-35b-a3b",
-          "name": "Qwen: Qwen3.6 35B A3B",
-          "in": 0.12,
-          "out": 0.9,
-          "cache": 0.108,
-          "ctx": 262144
-        },
-        {
           "id": "qwen/qwen-plus",
           "name": "Qwen: Qwen-Plus",
           "in": 0.26,
@@ -24738,14 +24718,6 @@
           "out": 0.88,
           "cache": 0.0448,
           "ctx": 524288
-        },
-        {
-          "id": "openai/gpt-5-mini:batch",
-          "name": "OpenAI: GPT-5 Mini (batch)",
-          "in": 0.125,
-          "out": 1.0,
-          "cache": 0.0125,
-          "ctx": 400000
         },
         {
           "id": "qwen/qwen3.5-35b-a3b",
@@ -24847,14 +24819,6 @@
           "ctx": 163840
         },
         {
-          "id": "qwen/qwen3.8-27b:tee",
-          "name": "Qwen: Qwen3.8 27B (TEE)",
-          "in": 0.034,
-          "out": 1.25,
-          "cache": 0.0163,
-          "ctx": 262144
-        },
-        {
           "id": "google/gemma-2-27b-it",
           "name": "Google: Gemma 2 27B",
           "in": 0.65,
@@ -24878,6 +24842,14 @@
           "ctx": 1048576
         },
         {
+          "id": "thinkingmachines/inkling-2-small",
+          "name": "Thinking Machines: Inkling 2 Small",
+          "in": 0.3,
+          "out": 1.0,
+          "cache": 0.03,
+          "ctx": 1048576
+        },
+        {
           "id": "z-ai/glm-4.5-air",
           "name": "Z.ai: GLM 4.5 Air",
           "in": 0.2,
@@ -24892,6 +24864,14 @@
           "out": 0.87,
           "cache": 0.0036,
           "ctx": 1048576
+        },
+        {
+          "id": "qwen/qwen3.8-27b:tee",
+          "name": "Qwen: Qwen3.8 27B (TEE)",
+          "in": 0.06,
+          "out": 1.25,
+          "cache": 0.0163,
+          "ctx": 262144
         },
         {
           "id": "qwen/qwen3.6-flash",
@@ -24939,6 +24919,14 @@
           "out": 0.79,
           "cache": 0.295,
           "ctx": 131072
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen: Qwen3.8 27B",
+          "in": 0.04,
+          "out": 1.35,
+          "cache": 0.018,
+          "ctx": 262144
         },
         {
           "id": "google/gemini-3.5-flash-lite:batch",
@@ -25140,7 +25128,7 @@
           "name": "Qwen: Qwen3.5-27B (TEE)",
           "in": 0.18,
           "out": 1.5,
-          "cache": 0.018,
+          "cache": 0.045,
           "ctx": 262144
         },
         {
@@ -25197,6 +25185,14 @@
           "ctx": 1000000
         },
         {
+          "id": "deepseek/deepseek-v4-pro",
+          "name": "DeepSeek: DeepSeek V4 Pro 0423",
+          "in": 0.3703,
+          "out": 1.5791,
+          "cache": 0.24,
+          "ctx": 1048576
+        },
+        {
           "id": "mistralai/mistral-large-2512",
           "name": "Mistral: Mistral Large 3 2512",
           "in": 0.5,
@@ -25227,28 +25223,12 @@
           "ctx": 127072
         },
         {
-          "id": "qwen/qwen3.8-27b",
-          "name": "Qwen: Qwen3.8 27B",
-          "in": 0.06,
-          "out": 1.96,
-          "cache": 0.059,
-          "ctx": 262144
-        },
-        {
           "id": "radixark/daisyrose-27b",
           "name": "RadixArk: DaisyRose 27B",
           "in": 0.15,
           "out": 1.875,
           "cache": 0.0375,
           "ctx": 262144
-        },
-        {
-          "id": "deepseek/deepseek-v4-pro",
-          "name": "DeepSeek: DeepSeek V4 Pro 0423",
-          "in": 0.5021,
-          "out": 1.5721,
-          "cache": 0.23,
-          "ctx": 1048576
         },
         {
           "id": "aion-labs/aion-3.0-mini",
@@ -25305,6 +25285,14 @@
           "ctx": 262144
         },
         {
+          "id": "~deepseek/deepseek-pro-latest",
+          "name": "DeepSeek: DeepSeek Pro Latest",
+          "in": 0.5491,
+          "out": 1.6474,
+          "cache": 0.0175,
+          "ctx": 1048576
+        },
+        {
           "id": "bytedance-seed/seed-2.0-lite",
           "name": "ByteDance Seed: Seed-2.0-Lite",
           "in": 0.25,
@@ -25340,7 +25328,7 @@
           "name": "OpenAI: GPT-5 Mini",
           "in": 0.25,
           "out": 2.0,
-          "cache": 0.025,
+          "cache": 0.03,
           "ctx": 400000
         },
         {
@@ -25641,7 +25629,7 @@
           "name": "Z.ai: GLM 5.1 (TEE)",
           "in": 0.94,
           "out": 2.95,
-          "cache": 0.141,
+          "cache": 0.1701,
           "ctx": 202752
         },
         {
@@ -25689,6 +25677,14 @@
           "in": 1.0,
           "out": 3.0,
           "ctx": 256000
+        },
+        {
+          "id": "moonshotai/kimi-k2.6",
+          "name": "MoonshotAI: Kimi K2.6",
+          "in": 0.65,
+          "out": 3.41,
+          "cache": 0.15,
+          "ctx": 262144
         },
         {
           "id": "moonshotai/kimi-k2.7-code",
@@ -25761,26 +25757,11 @@
           "ctx": 1048576
         },
         {
-          "id": "moonshotai/kimi-k2.6",
-          "name": "MoonshotAI: Kimi K2.6",
-          "in": 0.95,
-          "out": 4.0,
-          "cache": 0.16,
-          "ctx": 262144
-        },
-        {
           "id": "openai/gpt-4.1:batch",
           "name": "OpenAI: GPT-4.1 (batch)",
           "in": 1.0,
           "out": 4.0,
           "ctx": 1047576
-        },
-        {
-          "id": "openai/o3:batch",
-          "name": "OpenAI: o3 (batch)",
-          "in": 1.0,
-          "out": 4.0,
-          "ctx": 200000
         },
         {
           "id": "baidu/ernie-light-dt-1.0-intl",
@@ -25873,14 +25854,6 @@
         {
           "id": "openai/gpt-5.1:batch",
           "name": "OpenAI: GPT-5.1 (batch)",
-          "in": 0.625,
-          "out": 5.0,
-          "cache": 0.0625,
-          "ctx": 400000
-        },
-        {
-          "id": "openai/gpt-5:batch",
-          "name": "OpenAI: GPT-5 (batch)",
           "in": 0.625,
           "out": 5.0,
           "cache": 0.0625,
@@ -26023,19 +25996,19 @@
           "ctx": 1050000
         },
         {
+          "id": "thinkingmachines/inkling",
+          "name": "Thinking Machines: Inkling",
+          "in": 1.2,
+          "out": 5.0,
+          "cache": 0.27,
+          "ctx": 1048576
+        },
+        {
           "id": "openai/gpt-4o:batch",
           "name": "OpenAI: GPT-4o (batch)",
           "in": 1.25,
           "out": 5.0,
           "ctx": 128000
-        },
-        {
-          "id": "thinkingmachines/inkling",
-          "name": "Thinking Machines: Inkling",
-          "in": 1.25,
-          "out": 5.0625,
-          "cache": 0.2125,
-          "ctx": 524288
         },
         {
           "id": "x-ai/grok-4.6:batch",
@@ -26181,10 +26154,10 @@
         {
           "id": "~moonshotai/kimi-pro-latest",
           "name": "MoonshotAI: Kimi Pro Latest",
-          "in": 0.253,
-          "out": 8.1,
-          "cache": 0.18,
-          "ctx": 770000
+          "in": 0.2403,
+          "out": 8.1523,
+          "cache": 0.2,
+          "ctx": 1048576
         },
         {
           "id": "openai/gpt-5.4:batch",
@@ -26278,14 +26251,6 @@
           "out": 8.0,
           "cache": 0.5,
           "ctx": 1047576
-        },
-        {
-          "id": "openai/o3",
-          "name": "OpenAI: o3",
-          "in": 2.0,
-          "out": 8.0,
-          "cache": 0.5,
-          "ctx": 200000
         },
         {
           "id": "perplexity/sonar-deep-research",
@@ -26766,14 +26731,6 @@
           "ctx": 128000
         },
         {
-          "id": "openai/gpt-5-image",
-          "name": "OpenAI: GPT-5 Image",
-          "in": 10.0,
-          "out": 10.0,
-          "cache": 1.25,
-          "ctx": 400000
-        },
-        {
           "id": "openai/gpt-5.4-image-2",
           "name": "OpenAI: GPT-5.4 Image 2",
           "in": 8.0,
@@ -26832,6 +26789,14 @@
         {
           "id": "openai/gpt-6.2-astra:batch",
           "name": "OpenAI: GPT-6.2 Astra (batch)",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1050000
+        },
+        {
+          "id": "openai/gpt-6.3-astra:batch",
+          "name": "OpenAI: GPT-6.3 Astra (batch)",
           "in": 4.0,
           "out": 20.0,
           "cache": 0.2,
@@ -27022,6 +26987,14 @@
           "ctx": 1050000
         },
         {
+          "id": "openai/gpt-6.3-astra",
+          "name": "OpenAI: GPT-6.3 Astra",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.4,
+          "ctx": 1050000
+        },
+        {
           "id": "~anthropic/claude-fable-latest",
           "name": "Anthropic: Claude Fable Latest",
           "in": 8.0,
@@ -27086,13 +27059,6 @@
           "ctx": 1050000
         },
         {
-          "id": "openai/gpt-5-pro:batch",
-          "name": "OpenAI: GPT-5 Pro (batch)",
-          "in": 7.5,
-          "out": 60.0,
-          "ctx": 400000
-        },
-        {
           "id": "openai/gpt-5.6-cyber",
           "name": "OpenAI: GPT-5.6 Cyber",
           "in": 12.5,
@@ -27116,13 +27082,6 @@
           "ctx": 400000
         },
         {
-          "id": "openai/o3-pro",
-          "name": "OpenAI: o3 Pro",
-          "in": 20.0,
-          "out": 80.0,
-          "ctx": 200000
-        },
-        {
           "id": "openai/gpt-5.4-pro:batch",
           "name": "OpenAI: GPT-5.4 Pro (batch)",
           "in": 15.0,
@@ -27135,13 +27094,6 @@
           "in": 15.0,
           "out": 90.0,
           "ctx": 1050000
-        },
-        {
-          "id": "openai/gpt-5-pro",
-          "name": "OpenAI: GPT-5 Pro",
-          "in": 15.0,
-          "out": 120.0,
-          "ctx": 400000
         },
         {
           "id": "openai/gpt-5.2-pro",
@@ -28597,6 +28549,13 @@
           "ctx": null
         },
         {
+          "id": "oc-minimax-m4-economy",
+          "name": "oc-minimax-m4-economy",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
           "id": "orcarouter/free",
           "name": "Free Models Router",
           "in": null,
@@ -28660,7 +28619,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 237
+      "edge_rtt_ms": 371
     },
     {
       "id": "opencode-zen",
@@ -28980,13 +28939,6 @@
           "ctx": null
         },
         {
-          "id": "gpt-5-nano",
-          "name": "GPT-5 Nano",
-          "in": null,
-          "out": null,
-          "ctx": null
-        },
-        {
           "id": "gpt-5.1",
           "name": "GPT-5.1",
           "in": null,
@@ -29155,6 +29107,13 @@
           "ctx": null
         },
         {
+          "id": "gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
           "id": "gpt-image-2.5-sunburst",
           "name": "GPT Image 2.5 Sunburst",
           "in": null,
@@ -29234,6 +29193,13 @@
         {
           "id": "grok-voice-transcribe-2.0",
           "name": "Grok Voice Transcribe 2.0",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
+          "id": "grok-voice-tts-1.0",
+          "name": "Grok Voice TTS 1.0",
           "in": null,
           "out": null,
           "ctx": null
@@ -29458,6 +29424,13 @@
           "ctx": null
         },
         {
+          "id": "seedream-5.5",
+          "name": "Seedream 5.5",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
           "id": "subq-savant-1.4-free",
           "name": "SubQ Savant 1.4 Free",
           "in": null,
@@ -29509,7 +29482,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 460
+      "edge_rtt_ms": 336
     },
     {
       "id": "poe",
@@ -30322,7 +30295,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 275
+      "edge_rtt_ms": 310
     },
     {
       "id": "vercel-ai-gateway",
@@ -30743,8 +30716,7 @@
           "in": 2.0,
           "out": 8.0,
           "cache": 0.5,
-          "ctx": 200000,
-          "name": "OpenAI: o3"
+          "ctx": 200000
         },
         {
           "id": "vercel_ai_gateway/perplexity/sonar-reasoning-pro",

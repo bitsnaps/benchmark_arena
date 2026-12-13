@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12 03:03",
+  "timestamp": "2026-12-13 03:02",
   "benchmarks": [
     "Artificial Analysis",
     "BenchLM.ai",
@@ -118,7 +118,7 @@
         ],
         [
           "Nex N3-Flash-Preview max",
-          28.999999999999996
+          30.0
         ],
         [
           "JoyAI-VL-Preview",
@@ -239,6 +239,10 @@
           93.3
         ],
         [
+          "GPT-6.3 Astra",
+          93.1
+        ],
+        [
           "Gemini 4 Neon",
           92.5
         ],
@@ -323,10 +327,6 @@
           70.2
         ],
         [
-          "Muse Ember 1.1",
-          69.7
-        ],
-        [
           "Hy4",
           69.5
         ],
@@ -337,11 +337,11 @@
       ],
       "open": [
         [
-          "DeepSeek V4.1 Flash 1017",
+          "Qwen4 Max",
           70.7
         ],
         [
-          "Qwen4 Max",
+          "DeepSeek V4.1 Flash 1017",
           70.7
         ],
         [
@@ -362,11 +362,11 @@
         ],
         [
           "GLM-5.4",
-          63.3
+          63.6
         ],
         [
           "GLM-5.3",
-          63.0
+          63.3
         ],
         [
           "MiMo-V2.6-Pro",
@@ -397,6 +397,10 @@
           57.8
         ],
         [
+          "Qwen4-35B-A3B",
+          57.2
+        ],
+        [
           "Mistral Large 4",
           55.8
         ],
@@ -411,10 +415,6 @@
         [
           "Qwen3.8-27B",
           53.7
-        ],
-        [
-          "Qwen4-35B-A3B",
-          53.2
         ],
         [
           "MiniMax M3",
@@ -821,206 +821,206 @@
     "Design Arena": {
       "closed": [
         [
-          "Claude Fable 5.2",
-          100.0
-        ],
-        [
           "Muse Wonder Full",
           100.0
         ],
         [
+          "Claude Fable 5.2",
+          99.8489425981873
+        ],
+        [
           "GPT-6.2 Sol",
-          99.84871406959152
+          99.69788519637463
         ],
         [
           "GPT-6 Astra (xhigh)",
-          98.33585476550681
+          98.18731117824774
         ],
         [
           "Muse Wonder (max)",
-          97.73071104387292
+          97.73413897280967
         ],
         [
           "GPT-6.2 Astra",
-          97.12556732223904
+          96.97885196374622
         ],
         [
           "Claude Opus 5.5",
-          96.67170953101362
+          96.67673716012085
         ],
         [
           "Inkling 2 Small",
-          95.91527987897126
+          95.77039274924472
         ],
         [
           "Gemini 4 Neon",
-          95.61270801815431
+          95.61933534743203
         ],
         [
           "Gemini 4 Carbon",
-          95.31013615733737
-        ],
-        [
-          "Claude Sonnet 5.5",
-          93.04084720121028
-        ],
-        [
-          "GPT-6.1 Sol",
-          92.73827534039334
+          95.31722054380664
         ],
         [
           "Muse Ember 1.1",
-          92.73827534039334
+          93.202416918429
+        ],
+        [
+          "Claude Sonnet 5.5",
+          92.90030211480362
+        ],
+        [
+          "GPT-6.1 Sol",
+          92.44712990936556
         ],
         [
           "Muse Ember",
-          91.83055975794251
+          91.6918429003021
         ],
         [
           "Muse Spark 1.3 Max",
-          91.52798789712556
+          91.54078549848943
         ],
         [
           "Muse Spark 1.3 Max #190",
-          91.52798789712556
+          91.54078549848943
         ],
         [
           "GPT-5.6 Sol (xhigh)",
-          89.56127080181543
+          89.57703927492447
         ],
         [
           "Claude Fable 5.1",
-          88.19969742813917
+          88.21752265861026
         ],
         [
           "Gemini 4 Argon",
-          87.89712556732225
+          87.7643504531722
         ],
         [
           "Amazon Ergo",
-          87.44326777609682
+          87.46223564954683
         ],
         [
           "Gemini 4 Hydrogen",
-          87.44326777609682
+          87.31117824773413
         ],
         [
           "Claude Opus 5",
-          86.08169440242057
+          86.10271903323263
         ],
         [
           "Muse Spark 1.2",
-          84.56883509833585
+          84.59214501510573
         ],
         [
           "Ling-3.1-flash",
-          84.11497730711044
+          84.13897280966768
         ],
         [
           "GPT-6.1 Terra",
-          83.96369137670196
+          83.98791540785498
         ]
       ],
       "open": [
         [
           "Qwen4-Max",
-          94.40242057488653
+          94.41087613293051
         ],
         [
           "MiniMax-M4",
-          92.73827534039334
+          92.59818731117825
         ],
         [
           "Kimi K3",
-          92.13313161875945
+          92.14501510574019
         ],
         [
           "Kimi K3.1 Pro",
-          91.52798789712556
+          91.54078549848943
         ],
         [
           "MiMo-V2.6-Pro",
-          86.08169440242057
+          86.10271903323263
         ],
         [
           "DeepSeek-V4.1-Flash",
-          85.02269288956127
+          85.04531722054381
         ],
         [
           "MiniMax M3.1 Flash",
-          83.05597579425114
+          82.93051359516616
         ],
         [
           "Mistral Large 4 (OSS)",
-          82.60211800302571
-        ],
-        [
-          "Qwen3.8 Max",
-          81.84568835098335
+          82.4773413897281
         ],
         [
           "GLM-5.4",
-          81.69440242057489
+          81.87311178247734
+        ],
+        [
+          "Qwen3.8 Max",
+          81.72205438066466
         ],
         [
           "GLM-5.3",
-          81.24054462934947
+          81.2688821752266
         ],
         [
           "GLM 5.2",
-          79.87897125567322
+          79.90936555891238
         ],
         [
           "GLM-5.3-Flash",
-          78.81996974281392
-        ],
-        [
-          "Kimi K2.6",
-          77.91225416036308
+          78.70090634441088
         ],
         [
           "MiMo-V2.5-Pro",
-          77.91225416036308
+          77.94561933534743
+        ],
+        [
+          "Kimi K2.6",
+          77.79456193353475
         ],
         [
           "GLM 5.1",
-          77.60968229954615
+          77.64350453172206
         ],
         [
           "Mistral Large 4 (Oct Preview)",
-          76.85325264750378
-        ],
-        [
-          "MiMo-V2.5",
-          76.39939485627836
+          76.8882175226586
         ],
         [
           "GLM 5 Turbo",
-          76.2481089258699
+          76.28398791540786
+        ],
+        [
+          "MiMo-V2.5",
+          76.28398791540786
         ],
         [
           "Qwen4-35B-A3B",
-          75.34039334341907
+          75.22658610271903
         ],
         [
           "Kimi K2.7 Code",
-          74.88653555219365
+          74.92447129909365
         ],
         [
           "GLM 5",
-          73.97881996974282
+          73.86706948640483
         ],
         [
           "MiniMax M3",
-          73.5249621785174
+          73.56495468277946
         ],
         [
           "DeepSeek-V4-Pro",
-          73.07110438729198
+          72.9607250755287
         ],
         [
           "Kimi K2.5 (Thinking)",
-          72.46596066565809
+          72.35649546827794
         ]
       ]
     },
@@ -2232,7 +2232,7 @@
       "BenchLM.ai": 93.3,
       "SimpleBench.com": 94.9,
       "ARC-AGI-2": 93.8,
-      "Design Arena": 100.0,
+      "Design Arena": 99.8,
       "DeepSWE": null,
       "VendingBench": 57.2,
       "SWE-Marathon": 90.7,
@@ -2245,11 +2245,10 @@
     },
     {
       "name": "GPT-6.3 Astra",
-      "num_benchmarks": 1,
-      "cl": 12.5,
-      "unranked": true,
+      "num_benchmarks": 2,
+      "cl": 25.0,
       "Artificial Analysis": 64.0,
-      "BenchLM.ai": null,
+      "BenchLM.ai": 93.1,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
       "Design Arena": null,
@@ -2362,7 +2361,7 @@
       "BenchLM.ai": 85.5,
       "SimpleBench.com": 69.9,
       "ARC-AGI-2": 85.8,
-      "Design Arena": 99.8,
+      "Design Arena": 99.7,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": 85.6,
@@ -2399,7 +2398,7 @@
       "BenchLM.ai": 77.5,
       "SimpleBench.com": 75.9,
       "ARC-AGI-2": 83.9,
-      "Design Arena": 93.0,
+      "Design Arena": 92.9,
       "DeepSWE": null,
       "VendingBench": 66.3,
       "SWE-Marathon": 77.4,
@@ -2418,7 +2417,7 @@
       "BenchLM.ai": 79.1,
       "SimpleBench.com": 91.7,
       "ARC-AGI-2": 92.5,
-      "Design Arena": 87.4,
+      "Design Arena": 87.3,
       "DeepSWE": null,
       "VendingBench": 86.4,
       "SWE-Marathon": 57.8,
@@ -2456,7 +2455,7 @@
       "BenchLM.ai": 79.4,
       "SimpleBench.com": 91.7,
       "ARC-AGI-2": 91.3,
-      "Design Arena": 87.9,
+      "Design Arena": 87.8,
       "DeepSWE": null,
       "VendingBench": 81.4,
       "SWE-Marathon": 59.8,
@@ -2509,10 +2508,10 @@
       "num_benchmarks": 5,
       "cl": 62.5,
       "Artificial Analysis": 41.0,
-      "BenchLM.ai": 69.7,
+      "BenchLM.ai": 67.3,
       "SimpleBench.com": 72.7,
       "ARC-AGI-2": null,
-      "Design Arena": 92.7,
+      "Design Arena": 93.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2549,7 +2548,7 @@
       "BenchLM.ai": 71.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 87.4,
+      "Design Arena": 87.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2604,7 +2603,7 @@
       "BenchLM.ai": 69.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 77.6,
+      "Design Arena": 77.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2640,7 +2639,7 @@
       "BenchLM.ai": 65.8,
       "SimpleBench.com": 50.0,
       "ARC-AGI-2": 81.7,
-      "Design Arena": 95.9,
+      "Design Arena": 95.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2692,7 +2691,7 @@
       "num_benchmarks": 1,
       "cl": 12.5,
       "unranked": true,
-      "Artificial Analysis": 29.0,
+      "Artificial Analysis": 30.3,
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
@@ -2786,7 +2785,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 72.2,
+      "Design Arena": 72.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2821,7 +2820,7 @@
       "BenchLM.ai": 56.4,
       "SimpleBench.com": null,
       "ARC-AGI-2": 49.3,
-      "Design Arena": 81.4,
+      "Design Arena": 81.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -2876,7 +2875,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": 23.5,
-      "Design Arena": 71.0,
+      "Design Arena": 70.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3074,7 +3073,7 @@
       "BenchLM.ai": 45.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 60.5,
+      "Design Arena": 60.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3182,7 +3181,7 @@
       "BenchLM.ai": 83.8,
       "SimpleBench.com": 83.6,
       "ARC-AGI-2": 95.0,
-      "Design Arena": 98.3,
+      "Design Arena": 98.2,
       "DeepSWE": 74.0,
       "VendingBench": 92.1,
       "SWE-Marathon": 71.2,
@@ -3201,7 +3200,7 @@
       "BenchLM.ai": 81.0,
       "SimpleBench.com": 82.9,
       "ARC-AGI-2": 94.2,
-      "Design Arena": 92.7,
+      "Design Arena": 92.4,
       "DeepSWE": null,
       "VendingBench": 76.4,
       "SWE-Marathon": 70.2,
@@ -3220,7 +3219,7 @@
       "BenchLM.ai": 91.3,
       "SimpleBench.com": 77.3,
       "ARC-AGI-2": 95.8,
-      "Design Arena": 97.1,
+      "Design Arena": 97.0,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": 100.0,
@@ -3315,7 +3314,7 @@
       "BenchLM.ai": 66.4,
       "SimpleBench.com": 48.9,
       "ARC-AGI-2": 82.5,
-      "Design Arena": 72.9,
+      "Design Arena": 72.8,
       "DeepSWE": null,
       "VendingBench": 43.6,
       "SWE-Marathon": null,
@@ -3353,7 +3352,7 @@
       "BenchLM.ai": 61.3,
       "SimpleBench.com": 79.6,
       "ARC-AGI-2": 77.1,
-      "Design Arena": 71.6,
+      "Design Arena": 71.5,
       "DeepSWE": null,
       "VendingBench": 5.4,
       "SWE-Marathon": null,
@@ -3372,7 +3371,7 @@
       "BenchLM.ai": 67.9,
       "SimpleBench.com": 82.4,
       "ARC-AGI-2": 89.2,
-      "Design Arena": 82.5,
+      "Design Arena": 82.3,
       "DeepSWE": 74.0,
       "VendingBench": 30.2,
       "SWE-Marathon": null,
@@ -3391,7 +3390,7 @@
       "BenchLM.ai": 65.3,
       "SimpleBench.com": 75.9,
       "ARC-AGI-2": 67.1,
-      "Design Arena": 80.5,
+      "Design Arena": 80.4,
       "DeepSWE": 67.0,
       "VendingBench": 53.7,
       "SWE-Marathon": null,
@@ -3410,7 +3409,7 @@
       "BenchLM.ai": 54.2,
       "SimpleBench.com": 62.0,
       "ARC-AGI-2": 37.6,
-      "Design Arena": 73.2,
+      "Design Arena": 73.3,
       "DeepSWE": null,
       "VendingBench": 29.5,
       "SWE-Marathon": null,
@@ -3429,7 +3428,7 @@
       "BenchLM.ai": 59.6,
       "SimpleBench.com": 67.6,
       "ARC-AGI-2": 69.2,
-      "Design Arena": 80.5,
+      "Design Arena": 80.4,
       "DeepSWE": null,
       "VendingBench": 47.6,
       "SWE-Marathon": null,
@@ -3448,7 +3447,7 @@
       "BenchLM.ai": 66.4,
       "SimpleBench.com": 64.8,
       "ARC-AGI-2": 72.1,
-      "Design Arena": 75.2,
+      "Design Arena": 75.1,
       "DeepSWE": 59.0,
       "VendingBench": 34.4,
       "SWE-Marathon": null,
@@ -3486,7 +3485,7 @@
       "BenchLM.ai": 46.8,
       "SimpleBench.com": 54.3,
       "ARC-AGI-2": 13.6,
-      "Design Arena": 64.3,
+      "Design Arena": 64.2,
       "DeepSWE": null,
       "VendingBench": 22.8,
       "SWE-Marathon": null,
@@ -3524,7 +3523,7 @@
       "BenchLM.ai": 55.5,
       "SimpleBench.com": 56.7,
       "ARC-AGI-2": 9.9,
-      "Design Arena": 61.7,
+      "Design Arena": 61.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3542,7 +3541,7 @@
       "BenchLM.ai": 52.2,
       "SimpleBench.com": 53.2,
       "ARC-AGI-2": 17.6,
-      "Design Arena": 62.0,
+      "Design Arena": 62.1,
       "DeepSWE": null,
       "VendingBench": 8.7,
       "SWE-Marathon": null,
@@ -3561,7 +3560,7 @@
       "BenchLM.ai": 69.3,
       "SimpleBench.com": 69.0,
       "ARC-AGI-2": 85.0,
-      "Design Arena": 76.1,
+      "Design Arena": 76.0,
       "DeepSWE": 67.0,
       "VendingBench": 44.7,
       "SWE-Marathon": null,
@@ -3599,7 +3598,7 @@
       "BenchLM.ai": 44.5,
       "SimpleBench.com": 41.2,
       "ARC-AGI-2": 2.5,
-      "Design Arena": 45.2,
+      "Design Arena": 45.3,
       "DeepSWE": null,
       "VendingBench": 3.3,
       "SWE-Marathon": null,
@@ -3617,7 +3616,7 @@
       "BenchLM.ai": 45.1,
       "SimpleBench.com": 62.4,
       "ARC-AGI-2": 4.9,
-      "Design Arena": 59.6,
+      "Design Arena": 59.5,
       "DeepSWE": null,
       "VendingBench": 3.4,
       "SWE-Marathon": null,
@@ -3635,7 +3634,7 @@
       "BenchLM.ai": 52.6,
       "SimpleBench.com": 61.1,
       "ARC-AGI-2": 33.6,
-      "Design Arena": 65.1,
+      "Design Arena": 65.0,
       "DeepSWE": null,
       "VendingBench": 21.6,
       "SWE-Marathon": null,
@@ -3654,7 +3653,7 @@
       "BenchLM.ai": 60.3,
       "SimpleBench.com": 76.4,
       "ARC-AGI-2": 31.1,
-      "Design Arena": 73.5,
+      "Design Arena": 73.4,
       "DeepSWE": null,
       "VendingBench": 32.5,
       "SWE-Marathon": null,
@@ -3673,7 +3672,7 @@
       "BenchLM.ai": 59.8,
       "SimpleBench.com": 76.7,
       "ARC-AGI-2": 72.1,
-      "Design Arena": 77.2,
+      "Design Arena": 77.0,
       "DeepSWE": 36.0,
       "VendingBench": 32.0,
       "SWE-Marathon": null,
@@ -3692,7 +3691,7 @@
       "BenchLM.ai": 66.6,
       "SimpleBench.com": null,
       "ARC-AGI-2": 84.6,
-      "Design Arena": 83.4,
+      "Design Arena": 83.2,
       "DeepSWE": 65.0,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3711,7 +3710,7 @@
       "BenchLM.ai": 60.5,
       "SimpleBench.com": 70.0,
       "ARC-AGI-2": 52.6,
-      "Design Arena": 78.2,
+      "Design Arena": 78.1,
       "DeepSWE": null,
       "VendingBench": 23.1,
       "SWE-Marathon": null,
@@ -3749,7 +3748,7 @@
       "BenchLM.ai": 55.8,
       "SimpleBench.com": 53.1,
       "ARC-AGI-2": 6.5,
-      "Design Arena": 39.3,
+      "Design Arena": 39.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3767,7 +3766,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 46.4,
       "ARC-AGI-2": 0.9,
-      "Design Arena": 63.2,
+      "Design Arena": 63.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3786,7 +3785,7 @@
       "BenchLM.ai": 44.0,
       "SimpleBench.com": 60.0,
       "ARC-AGI-2": null,
-      "Design Arena": 62.5,
+      "Design Arena": 62.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3823,7 +3822,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 58.8,
       "ARC-AGI-2": 8.6,
-      "Design Arena": 60.8,
+      "Design Arena": 60.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3861,7 +3860,7 @@
       "BenchLM.ai": 53.9,
       "SimpleBench.com": null,
       "ARC-AGI-2": 60.4,
-      "Design Arena": 78.5,
+      "Design Arena": 78.4,
       "DeepSWE": null,
       "VendingBench": 42.8,
       "SWE-Marathon": null,
@@ -3880,7 +3879,7 @@
       "BenchLM.ai": 38.2,
       "SimpleBench.com": 27.0,
       "ARC-AGI-2": 0.4,
-      "Design Arena": 40.2,
+      "Design Arena": 40.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3898,7 +3897,7 @@
       "BenchLM.ai": 59.8,
       "SimpleBench.com": null,
       "ARC-AGI-2": 52.9,
-      "Design Arena": 62.0,
+      "Design Arena": 61.9,
       "DeepSWE": null,
       "VendingBench": 21.3,
       "SWE-Marathon": null,
@@ -3917,7 +3916,7 @@
       "BenchLM.ai": 63.1,
       "SimpleBench.com": null,
       "ARC-AGI-2": 74.0,
-      "Design Arena": 68.1,
+      "Design Arena": 68.0,
       "DeepSWE": null,
       "VendingBench": 36.5,
       "SWE-Marathon": null,
@@ -3955,7 +3954,7 @@
       "BenchLM.ai": 40.8,
       "SimpleBench.com": null,
       "ARC-AGI-2": 0.4,
-      "Design Arena": 25.9,
+      "Design Arena": 25.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -3993,7 +3992,7 @@
       "BenchLM.ai": 46.2,
       "SimpleBench.com": 56.0,
       "ARC-AGI-2": null,
-      "Design Arena": 50.4,
+      "Design Arena": 50.3,
       "DeepSWE": null,
       "VendingBench": 6.6,
       "SWE-Marathon": null,
@@ -4048,7 +4047,7 @@
       "BenchLM.ai": 59.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 78.5,
+      "Design Arena": 78.4,
       "DeepSWE": null,
       "VendingBench": 38.7,
       "SWE-Marathon": null,
@@ -4198,7 +4197,7 @@
       "BenchLM.ai": 31.4,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 15.3,
+      "Design Arena": 15.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4346,7 +4345,7 @@
       "BenchLM.ai": 42.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 47.5,
+      "Design Arena": 47.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4365,7 +4364,7 @@
       "BenchLM.ai": 45.6,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 51.6,
+      "Design Arena": 51.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4384,7 +4383,7 @@
       "BenchLM.ai": 45.6,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 64.6,
+      "Design Arena": 64.5,
       "DeepSWE": null,
       "VendingBench": 0.2,
       "SWE-Marathon": null,
@@ -4402,7 +4401,7 @@
       "BenchLM.ai": 36.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 37.1,
+      "Design Arena": 37.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4420,7 +4419,7 @@
       "BenchLM.ai": 36.8,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 54.3,
+      "Design Arena": 54.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4475,7 +4474,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 38.7,
       "ARC-AGI-2": 6.1,
-      "Design Arena": 32.7,
+      "Design Arena": 32.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4548,7 +4547,7 @@
       "BenchLM.ai": 32.9,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 35.4,
+      "Design Arena": 35.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4566,7 +4565,7 @@
       "BenchLM.ai": 22.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 30.7,
+      "Design Arena": 30.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4620,7 +4619,7 @@
       "BenchLM.ai": 43.6,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 59.3,
+      "Design Arena": 59.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4655,7 +4654,7 @@
       "BenchLM.ai": 57.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 58.1,
+      "Design Arena": 58.2,
       "DeepSWE": null,
       "VendingBench": 35.3,
       "SWE-Marathon": null,
@@ -4708,7 +4707,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 52.2,
+      "Design Arena": 52.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4744,7 +4743,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 36.1,
       "ARC-AGI-2": null,
-      "Design Arena": 44.5,
+      "Design Arena": 44.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4780,7 +4779,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 70.0,
+      "Design Arena": 70.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4798,7 +4797,7 @@
       "BenchLM.ai": 40.1,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 36.2,
+      "Design Arena": 36.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4832,7 +4831,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 41.5,
+      "Design Arena": 41.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4868,7 +4867,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": 61.8,
-      "Design Arena": 72.0,
+      "Design Arena": 72.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4885,7 +4884,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 46.3,
+      "Design Arena": 46.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4903,7 +4902,7 @@
       "BenchLM.ai": 58.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 78.2,
+      "Design Arena": 78.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -4957,7 +4956,7 @@
       "BenchLM.ai": 44.9,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 63.5,
+      "Design Arena": 63.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5010,7 +5009,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 57.0,
+      "Design Arena": 56.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5046,7 +5045,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 55.4,
+      "Design Arena": 55.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5459,7 +5458,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 11.2,
+      "Design Arena": 11.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5568,7 +5567,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 64.3,
+      "Design Arena": 64.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5604,7 +5603,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 79.0,
+      "Design Arena": 78.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5622,7 +5621,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 38.3,
+      "Design Arena": 38.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5791,7 +5790,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 59.2,
+      "Design Arena": 59.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5979,7 +5978,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 53.6,
+      "Design Arena": 53.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -5997,7 +5996,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 49.0,
+      "Design Arena": 48.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -6015,7 +6014,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 50.4,
+      "Design Arena": 50.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -6125,7 +6124,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 68.5,
+      "Design Arena": 68.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -6364,7 +6363,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 48.7,
+      "Design Arena": 48.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -7295,7 +7294,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 34.2,
+      "Design Arena": 34.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -7367,7 +7366,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 72.3,
+      "Design Arena": 72.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8264,7 +8263,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 58.1,
+      "Design Arena": 58.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8282,7 +8281,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 44.6,
+      "Design Arena": 44.7,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8320,7 +8319,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 92.7,
+      "Design Arena": 92.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": 54.5,
@@ -8352,10 +8351,10 @@
       "num_benchmarks": 4,
       "cl": 50.0,
       "Artificial Analysis": 42.0,
-      "BenchLM.ai": 63.3,
+      "BenchLM.ai": 63.6,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 81.7,
+      "Design Arena": 81.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8411,7 +8410,7 @@
       "BenchLM.ai": 67.3,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 83.1,
+      "Design Arena": 82.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8429,7 +8428,7 @@
       "BenchLM.ai": 57.8,
       "SimpleBench.com": null,
       "ARC-AGI-2": 65.8,
-      "Design Arena": 78.8,
+      "Design Arena": 78.7,
       "DeepSWE": 63.0,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8499,10 +8498,10 @@
       "num_benchmarks": 4,
       "cl": 50.0,
       "Artificial Analysis": 25.0,
-      "BenchLM.ai": 53.2,
+      "BenchLM.ai": 57.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 75.3,
+      "Design Arena": 75.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8521,7 +8520,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 64.4,
+      "Design Arena": 64.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8592,7 +8591,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 64.0,
+      "Design Arena": 63.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8610,7 +8609,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": 1.9,
-      "Design Arena": 58.7,
+      "Design Arena": 58.6,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -8862,10 +8861,10 @@
       "num_benchmarks": 5,
       "cl": 62.5,
       "Artificial Analysis": null,
-      "BenchLM.ai": 63.0,
+      "BenchLM.ai": 63.3,
       "SimpleBench.com": 66.2,
       "ARC-AGI-2": null,
-      "Design Arena": 81.2,
+      "Design Arena": 81.3,
       "DeepSWE": 69.0,
       "VendingBench": 48.5,
       "SWE-Marathon": null,
@@ -8884,7 +8883,7 @@
       "BenchLM.ai": 45.5,
       "SimpleBench.com": 53.2,
       "ARC-AGI-2": 4.9,
-      "Design Arena": 74.0,
+      "Design Arena": 73.9,
       "DeepSWE": null,
       "VendingBench": 26.3,
       "SWE-Marathon": null,
@@ -8903,7 +8902,7 @@
       "BenchLM.ai": 44.5,
       "SimpleBench.com": 46.8,
       "ARC-AGI-2": 11.8,
-      "Design Arena": 72.5,
+      "Design Arena": 72.4,
       "DeepSWE": null,
       "VendingBench": 7.1,
       "SWE-Marathon": null,
@@ -8922,7 +8921,7 @@
       "BenchLM.ai": 51.9,
       "SimpleBench.com": 45.8,
       "ARC-AGI-2": null,
-      "Design Arena": 73.5,
+      "Design Arena": 73.6,
       "DeepSWE": null,
       "VendingBench": 12.8,
       "SWE-Marathon": null,
@@ -8941,7 +8940,7 @@
       "BenchLM.ai": 40.7,
       "SimpleBench.com": null,
       "ARC-AGI-2": 4.0,
-      "Design Arena": 61.3,
+      "Design Arena": 61.2,
       "DeepSWE": null,
       "VendingBench": 6.1,
       "SWE-Marathon": null,
@@ -8960,7 +8959,7 @@
       "BenchLM.ai": 61.0,
       "SimpleBench.com": 50.9,
       "ARC-AGI-2": null,
-      "Design Arena": 73.1,
+      "Design Arena": 73.0,
       "DeepSWE": 63.0,
       "VendingBench": 19.5,
       "SWE-Marathon": null,
@@ -9016,7 +9015,7 @@
       "BenchLM.ai": 43.9,
       "SimpleBench.com": 47.7,
       "ARC-AGI-2": null,
-      "Design Arena": 69.4,
+      "Design Arena": 69.3,
       "DeepSWE": null,
       "VendingBench": 14.1,
       "SWE-Marathon": null,
@@ -9054,7 +9053,7 @@
       "BenchLM.ai": 34.1,
       "SimpleBench.com": 26.3,
       "ARC-AGI-2": null,
-      "Design Arena": 41.5,
+      "Design Arena": 41.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9090,7 +9089,7 @@
       "BenchLM.ai": 39.3,
       "SimpleBench.com": null,
       "ARC-AGI-2": 4.9,
-      "Design Arena": 67.9,
+      "Design Arena": 67.8,
       "DeepSWE": null,
       "VendingBench": 0.0,
       "SWE-Marathon": null,
@@ -9108,7 +9107,7 @@
       "BenchLM.ai": 34.7,
       "SimpleBench.com": 20.4,
       "ARC-AGI-2": null,
-      "Design Arena": 58.1,
+      "Design Arena": 58.0,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9126,7 +9125,7 @@
       "BenchLM.ai": 48.5,
       "SimpleBench.com": 41.7,
       "ARC-AGI-2": null,
-      "Design Arena": 57.8,
+      "Design Arena": 57.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9182,7 +9181,7 @@
       "BenchLM.ai": 40.4,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 62.9,
+      "Design Arena": 62.8,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9201,7 +9200,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 61.1,
       "ARC-AGI-2": null,
-      "Design Arena": 67.6,
+      "Design Arena": 67.7,
       "DeepSWE": 53.0,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9220,7 +9219,7 @@
       "BenchLM.ai": 39.0,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 61.4,
+      "Design Arena": 61.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9274,7 +9273,7 @@
       "BenchLM.ai": 37.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 63.5,
+      "Design Arena": 63.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9292,7 +9291,7 @@
       "BenchLM.ai": 54.3,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 77.9,
+      "Design Arena": 77.8,
       "DeepSWE": null,
       "VendingBench": 36.8,
       "SWE-Marathon": null,
@@ -9329,7 +9328,7 @@
       "BenchLM.ai": 31.1,
       "SimpleBench.com": 27.7,
       "ARC-AGI-2": null,
-      "Design Arena": 18.2,
+      "Design Arena": 18.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9347,7 +9346,7 @@
       "BenchLM.ai": 33.8,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 4.5,
+      "Design Arena": 4.7,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9366,7 +9365,7 @@
       "BenchLM.ai": 39.0,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 60.2,
+      "Design Arena": 60.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9384,7 +9383,7 @@
       "BenchLM.ai": 48.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 76.4,
+      "Design Arena": 76.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9402,7 +9401,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": 34.7,
       "ARC-AGI-2": null,
-      "Design Arena": 65.4,
+      "Design Arena": 65.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9475,7 +9474,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": 1.3,
-      "Design Arena": 42.1,
+      "Design Arena": 42.0,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9493,7 +9492,7 @@
       "BenchLM.ai": 49.9,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 72.3,
+      "Design Arena": 72.4,
       "DeepSWE": null,
       "VendingBench": 30.4,
       "SWE-Marathon": null,
@@ -9512,7 +9511,7 @@
       "BenchLM.ai": 65.3,
       "SimpleBench.com": 60.2,
       "ARC-AGI-2": null,
-      "Design Arena": 81.8,
+      "Design Arena": 81.7,
       "DeepSWE": 57.0,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9566,7 +9565,7 @@
       "BenchLM.ai": 37.5,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 52.8,
+      "Design Arena": 52.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9601,7 +9600,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": 1.1,
-      "Design Arena": 57.3,
+      "Design Arena": 57.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9618,7 +9617,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 62.3,
+      "Design Arena": 62.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9656,7 +9655,7 @@
       "BenchLM.ai": 45.2,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 76.2,
+      "Design Arena": 76.3,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9762,7 +9761,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 22.2,
+      "Design Arena": 22.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9817,7 +9816,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 31.6,
+      "Design Arena": 31.7,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9854,7 +9853,7 @@
       "BenchLM.ai": 34.4,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 53.1,
+      "Design Arena": 53.0,
       "DeepSWE": null,
       "VendingBench": 0.4,
       "SWE-Marathon": null,
@@ -9871,7 +9870,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 41.3,
+      "Design Arena": 41.2,
       "DeepSWE": null,
       "VendingBench": 0.0,
       "SWE-Marathon": null,
@@ -9889,7 +9888,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 27.4,
+      "Design Arena": 27.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9908,7 +9907,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 58.1,
+      "Design Arena": 58.0,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -9999,7 +9998,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 64.0,
+      "Design Arena": 63.9,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -10037,7 +10036,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 54.5,
+      "Design Arena": 54.4,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -10586,7 +10585,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 51.3,
+      "Design Arena": 51.2,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -10642,7 +10641,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 49.0,
+      "Design Arena": 49.1,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -11074,7 +11073,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 82.6,
+      "Design Arena": 82.5,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -12276,7 +12275,7 @@
       "BenchLM.ai": null,
       "SimpleBench.com": null,
       "ARC-AGI-2": null,
-      "Design Arena": 54.6,
+      "Design Arena": 54.7,
       "DeepSWE": null,
       "VendingBench": null,
       "SWE-Marathon": null,
@@ -12554,7 +12553,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 10.812,
+      "aa_ttft_seconds": 10.569,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 33.1,
@@ -12625,7 +12624,7 @@
         "cache_read": 0.4
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.315,
+      "aa_ttft_seconds": 2.33,
       "modalities_source": "openrouter"
     },
     "Gemini 4 Neon": {
@@ -12691,7 +12690,7 @@
         "cache_read": 0.15
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 14.074,
+      "aa_ttft_seconds": 13.915,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 20.9,
@@ -12763,7 +12762,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 23.422,
+      "aa_ttft_seconds": 22.186,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 21.0,
@@ -12834,7 +12833,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 347.081,
+      "aa_ttft_seconds": 350.856,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 26.0,
@@ -12905,7 +12904,7 @@
         "cache_read": 0.1
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 48.503,
+      "aa_ttft_seconds": 46.732,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 7.7,
@@ -12976,7 +12975,7 @@
         "cache_read": 0.1
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 4.225,
+      "aa_ttft_seconds": 4.031,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 18.4,
@@ -13057,7 +13056,7 @@
         "cache_read": 0.075
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 5.835,
+      "aa_ttft_seconds": 5.777,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 16.8,
@@ -13137,7 +13136,7 @@
         "cache_read": 0.05
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.915,
+      "aa_ttft_seconds": 2.87,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 13.4,
@@ -13209,7 +13208,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 11.032,
+      "aa_ttft_seconds": 10.416,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 12.8,
@@ -13285,7 +13284,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 12.818,
+      "aa_ttft_seconds": 12.305,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 0.6,
@@ -13364,7 +13363,7 @@
         "cache_read": 0.1
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.713,
+      "aa_ttft_seconds": 1.711,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -6.1
@@ -13431,7 +13430,7 @@
         "cache_read": 0.01
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 17.763,
+      "aa_ttft_seconds": 17.131,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -0.0,
@@ -13513,7 +13512,7 @@
         "cache_read": 0.5
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 8.258,
+      "aa_ttft_seconds": 8.666,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 2.0,
@@ -13599,7 +13598,7 @@
         "cache_read": 0.042
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.452,
+      "aa_ttft_seconds": 2.456,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 6.0
@@ -13664,7 +13663,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 3.723,
+      "aa_ttft_seconds": 3.674,
       "modalities_source": "openrouter"
     },
     "Inkling 2 Small": {
@@ -13736,7 +13735,7 @@
         "cache_read": 0.03
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.354,
+      "aa_ttft_seconds": 1.278,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -0.1,
@@ -13808,7 +13807,7 @@
         "cache_read": 0.01
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 13.591,
+      "aa_ttft_seconds": 13.053,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -0.1,
@@ -13968,7 +13967,7 @@
         "cache_read": 0.003
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 3.921,
+      "aa_ttft_seconds": 3.883,
       "modalities_source": "openrouter"
     },
     "Ling-3.2-air": {
@@ -14096,7 +14095,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.886,
+      "aa_ttft_seconds": 1.897,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -9.2,
@@ -14169,7 +14168,7 @@
         "cache_read": 0.03
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 4.823,
+      "aa_ttft_seconds": 4.691,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1455.1,
@@ -14427,7 +14426,7 @@
         "cache_read": 0.02
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.733,
+      "aa_ttft_seconds": 0.693,
       "modalities_source": "openrouter"
     },
     "Command A+": {
@@ -14487,7 +14486,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.972,
+      "aa_ttft_seconds": 0.963,
       "modalities_source": "openrouter",
       "available_at": [
         {
@@ -18330,7 +18329,7 @@
         "cache_read": 0.08
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.757,
+      "aa_ttft_seconds": 2.72,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -11.4,
@@ -19582,7 +19581,7 @@
         "cache_read": 0.175
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 47.208,
+      "aa_ttft_seconds": 44.797,
       "modalities_source": "openrouter",
       "archive_links": {
         "aa": "https://artificialanalysis.ai/models/gpt-5-3-codex"
@@ -19763,7 +19762,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.296,
+      "aa_ttft_seconds": 1.293,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1338.8,
@@ -21099,7 +21098,7 @@
         "cache_read": 0.5
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.729,
+      "aa_ttft_seconds": 1.703,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1473.3
@@ -21910,7 +21909,7 @@
         "cache_read": 0.2
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 4.165,
+      "aa_ttft_seconds": 4.206,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 5.3,
@@ -21987,7 +21986,7 @@
         "cache_read": 0.05
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.731,
+      "aa_ttft_seconds": 1.718,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 11.0
@@ -22123,7 +22122,7 @@
         "cache_read": 0.26
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 3.08,
+      "aa_ttft_seconds": 2.972,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -0.0,
@@ -22139,7 +22138,7 @@
       "provider": "DeepSeek",
       "created": "2026-10-17",
       "context_length": 1048576,
-      "max_output_tokens": 943718,
+      "max_output_tokens": 393216,
       "modality": "text+image->text",
       "input_modalities": [
         "text",
@@ -22154,9 +22153,9 @@
       "active_params_b": null,
       "params_source": "huggingface",
       "pricing_usd_per_1m": {
-        "input": 0.045,
-        "output": 0.25,
-        "cache_read": 0.0025
+        "input": 0.15,
+        "output": 0.6,
+        "cache_read": 0.003
       },
       "reasoning": {
         "mandatory": false,
@@ -22204,7 +22203,7 @@
         "cache_read": 0.006
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.928,
+      "aa_ttft_seconds": 0.913,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -0.3,
@@ -22286,7 +22285,7 @@
         "cache_read": 0.0036
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 5.137,
+      "aa_ttft_seconds": 5.4,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": 0.2,
@@ -22369,7 +22368,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.727,
+      "aa_ttft_seconds": 1.686,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -5.4
@@ -22443,7 +22442,7 @@
         "cache_read": 0.03
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.637,
+      "aa_ttft_seconds": 2.543,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -5.1,
@@ -22566,7 +22565,7 @@
         "cache_read": 0.0028
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 3.509,
+      "aa_ttft_seconds": 3.434,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -1.9,
@@ -22641,7 +22640,7 @@
         "cache_read": 0.07
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 4.96,
+      "aa_ttft_seconds": 4.412,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -8.6,
@@ -22724,7 +22723,7 @@
         "cache_read": 0.003
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.904,
+      "aa_ttft_seconds": 2.656,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -1.4,
@@ -22797,7 +22796,7 @@
         "cache_read": 0.01
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.939,
+      "aa_ttft_seconds": 1.915,
       "modalities_source": "openrouter"
     },
     "DeepSeek V4 Pro 0813": {
@@ -22867,7 +22866,7 @@
         "cache_read": 0.044
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.393,
+      "aa_ttft_seconds": 2.377,
       "modalities_source": "openrouter",
       "eci_ci": [
         154.15,
@@ -22950,7 +22949,7 @@
         "cache_read": 0.06
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.439,
+      "aa_ttft_seconds": 2.437,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -28.2,
@@ -23028,7 +23027,7 @@
         "cache_read": 0.04
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.857,
+      "aa_ttft_seconds": 0.852,
       "modalities_source": "openrouter"
     },
     "Nemotron 3 Ultra 550B A55B Reasoning": {
@@ -23222,7 +23221,7 @@
         "cache_read": 0.035
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.978,
+      "aa_ttft_seconds": 0.949,
       "modalities_source": "openrouter"
     },
     "Mistral Medium 3.5": {
@@ -23285,7 +23284,7 @@
         "cache_read": 0.15
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 7.712,
+      "aa_ttft_seconds": 7.632,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -15.8,
@@ -23435,7 +23434,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.972,
+      "aa_ttft_seconds": 0.963,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1451.8,
@@ -23567,7 +23566,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.3,
+      "aa_ttft_seconds": 2.189,
       "modalities_source": "openrouter",
       "available_at": [
         {
@@ -23650,7 +23649,7 @@
         "cache_read": 0.05
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.191,
+      "aa_ttft_seconds": 1.186,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1438.2,
@@ -23808,9 +23807,9 @@
       "active_params_b": null,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.192,
-        "output": 15.9,
-        "cache_read": 0.182
+        "input": 1.5,
+        "output": 7.5,
+        "cache_read": 0.15
       },
       "reasoning": {
         "mandatory": false,
@@ -23946,9 +23945,9 @@
       "active_params_b": null,
       "params_source": "huggingface",
       "pricing_usd_per_1m": {
-        "input": 0.007,
-        "output": 5.8,
-        "cache_read": 0.006
+        "input": 0.62,
+        "output": 2.42,
+        "cache_read": 0.14
       },
       "reasoning": {
         "mandatory": false,
@@ -24690,9 +24689,9 @@
       "active_params_b": 49.0,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.3703,
-        "output": 1.5791,
-        "cache_read": 0.24
+        "input": 0.89,
+        "output": 1.5069,
+        "cache_read": 0.2
       },
       "reasoning": {
         "mandatory": false,
@@ -24929,9 +24928,9 @@
       "active_params_b": null,
       "params_source": "huggingface",
       "pricing_usd_per_1m": {
-        "input": 0.4,
-        "output": 1.75,
-        "cache_read": 0.08
+        "input": 0.6,
+        "output": 2.2,
+        "cache_read": 0.11
       },
       "reasoning": {
         "mandatory": false,
@@ -25321,7 +25320,7 @@
         "cache_read": 0.11
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.285,
+      "aa_ttft_seconds": 1.267,
       "modalities_source": "openrouter",
       "arena_source": "overall",
       "arena_raw": -22.0,
@@ -25362,7 +25361,7 @@
       "provider": "Qwen",
       "created": "2026-08-14",
       "context_length": 262144,
-      "max_output_tokens": 65536,
+      "max_output_tokens": 235929,
       "modality": "text+image+video->text",
       "input_modalities": [
         "text",
@@ -25378,9 +25377,9 @@
       "active_params_b": null,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.04,
-        "output": 1.35,
-        "cache_read": 0.018
+        "input": 0.06,
+        "output": 1.96,
+        "cache_read": 0.059
       },
       "reasoning": {
         "mandatory": false,
@@ -26175,9 +26174,9 @@
       "active_params_b": null,
       "params_source": "huggingface",
       "pricing_usd_per_1m": {
-        "input": 0.63,
-        "output": 3.5,
-        "cache_read": 0.15
+        "input": 0.8892,
+        "output": 4.3,
+        "cache_read": 0.2099
       },
       "reasoning": {
         "mandatory": true,
@@ -26216,7 +26215,7 @@
         "cache_read": 0.19
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 6.135,
+      "aa_ttft_seconds": 6.136,
       "modalities_source": "openrouter",
       "archive_links": {
         "aa": "https://artificialanalysis.ai/models/kimi-k2-7-code"
@@ -26361,7 +26360,7 @@
         "cache_read": 0.24
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.069,
+      "aa_ttft_seconds": 1.062,
       "modalities_source": "openrouter",
       "alias_note": "LLM Chess lists this model under its HF name llama-4-maverick-17b-128e-instruct",
       "archive_links": {
@@ -26447,7 +26446,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.083,
+      "aa_ttft_seconds": 1.086,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 974.8,
@@ -26721,7 +26720,7 @@
       "provider": "Qwen",
       "created": "2026-08-14",
       "context_length": 262144,
-      "max_output_tokens": 65536,
+      "max_output_tokens": 235929,
       "modality": "text+image+video->text",
       "input_modalities": [
         "text",
@@ -26737,9 +26736,9 @@
       "active_params_b": null,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.04,
-        "output": 1.35,
-        "cache_read": 0.018
+        "input": 0.06,
+        "output": 1.96,
+        "cache_read": 0.059
       },
       "reasoning": {
         "mandatory": false,
@@ -27488,7 +27487,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.649,
+      "aa_ttft_seconds": 1.631,
       "modalities_source": "openrouter",
       "arena_source": "text-calibrated",
       "arena_raw": 1256.2,
@@ -29034,8 +29033,8 @@
       "or_name": "Qwen: Qwen3 VL 235B A22B Instruct",
       "provider": "Qwen",
       "created": "2025-09-23",
-      "context_length": 131072,
-      "max_output_tokens": 32768,
+      "context_length": 262144,
+      "max_output_tokens": 16384,
       "modality": "text+image->text",
       "input_modalities": [
         "text",
@@ -29050,9 +29049,9 @@
       "active_params_b": 22.0,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.21,
-        "output": 1.9,
-        "cache_read": 0.1
+        "input": 0.2,
+        "output": 0.88,
+        "cache_read": 0.11
       },
       "reasoning": null,
       "supported_parameters": [
@@ -29227,9 +29226,9 @@
       "active_params_b": 3.0,
       "params_source": "openrouter",
       "pricing_usd_per_1m": {
-        "input": 0.116,
-        "output": 0.872,
-        "cache_read": 0.105
+        "input": 0.12,
+        "output": 0.9,
+        "cache_read": 0.108
       },
       "reasoning": {
         "mandatory": false,
@@ -29444,7 +29443,6 @@
       "total_params_b": null,
       "active_params_b": null,
       "params_source": null,
-      "pricing_usd_per_1m": null,
       "reasoning": null,
       "supported_parameters": [],
       "hugging_face_id": null,
@@ -29452,7 +29450,8 @@
       "description": null,
       "superseded_by": null,
       "match": "no-catalog",
-      "modalities_source": "artificialanalysis"
+      "modalities_source": "artificialanalysis",
+      "or_catalog_retired": true
     },
     "Claude Opus 5.5 , Default Fallback": {
       "or_id": null,
@@ -29548,18 +29547,18 @@
       "arena_source": "overall",
       "arena_raw": 2.5,
       "or_catalog_retired": true,
+      "eci_ci": [
+        157.86,
+        162.95
+      ],
+      "eci_vintage": "2026-12-08",
       "pricing_aa_usd_per_1m": {
         "input": 0.07,
         "output": 0.35,
         "cache_read": 0.002
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 12.866,
-      "eci_ci": [
-        157.86,
-        162.95
-      ],
-      "eci_vintage": "2026-12-08"
+      "aa_ttft_seconds": 13.196
     },
     "amazon-ergo-1.0": {
       "or_id": null,
@@ -29602,7 +29601,6 @@
       "total_params_b": null,
       "active_params_b": null,
       "params_source": null,
-      "pricing_usd_per_1m": null,
       "reasoning": null,
       "supported_parameters": [],
       "hugging_face_id": null,
@@ -29610,7 +29608,8 @@
       "description": null,
       "superseded_by": null,
       "match": "no-catalog",
-      "modalities_source": "artificialanalysis"
+      "modalities_source": "artificialanalysis",
+      "or_catalog_retired": true
     },
     "ERNIE-5.5-Flash-Preview": {
       "or_id": "baidu/ernie-5.5-flash-preview:free",
@@ -29663,7 +29662,7 @@
         "cache_read": 0.028
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 5.796
+      "aa_ttft_seconds": 5.675
     },
     "Nex N3-Flash-Preview": {
       "or_id": null,
@@ -29683,7 +29682,6 @@
       "total_params_b": null,
       "active_params_b": null,
       "params_source": null,
-      "pricing_usd_per_1m": null,
       "reasoning": null,
       "supported_parameters": [],
       "hugging_face_id": null,
@@ -29691,7 +29689,8 @@
       "description": null,
       "superseded_by": null,
       "match": "no-catalog",
-      "modalities_source": "artificialanalysis"
+      "modalities_source": "artificialanalysis",
+      "or_catalog_retired": true
     },
     "JoyAI-VL-Preview": {
       "or_id": null,
@@ -29757,7 +29756,7 @@
         "cache_read": 0.01
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 3.468
+      "aa_ttft_seconds": 3.567
     },
     "Nanbeige4.3-33B": {
       "or_id": null,
@@ -29886,7 +29885,7 @@
         "cache_read": 0.04
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.699
+      "aa_ttft_seconds": 0.698
     },
     "K2 Horizon 375B A23B": {
       "or_id": null,
@@ -29921,7 +29920,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 5.183
+      "aa_ttft_seconds": 5.023
     },
     "Nanbeige4.3-3B": {
       "or_id": null,
@@ -29985,7 +29984,7 @@
         "cache_read": 0.03
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.046
+      "aa_ttft_seconds": 2.026
     },
     "K2 Horizon 7B": {
       "or_id": null,
@@ -30076,7 +30075,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 4.409
+      "aa_ttft_seconds": 4.396
     },
     "A.X-K2": {
       "or_id": null,
@@ -30167,7 +30166,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 0.577
+      "aa_ttft_seconds": 0.573
     },
     "LFM3-VL-2B": {
       "or_id": null,
@@ -30204,7 +30203,7 @@
         "cache_read": 0.02
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 1.227
+      "aa_ttft_seconds": 1.187
     },
     "Claude Sonnet 4": {
       "or_id": "anthropic/claude-sonnet-4",
@@ -31671,7 +31670,7 @@
         "cache_read": 0.02
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.814
+      "aa_ttft_seconds": 2.846
     },
     "Mercury 3": {
       "or_id": "inception/mercury-3",
@@ -31758,7 +31757,7 @@
         "cache_read": 0.015
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 5.128
+      "aa_ttft_seconds": 5.089
     },
     "Step 3.5 Flash": {
       "or_id": "stepfun/step-3.5-flash",
@@ -31891,8 +31890,8 @@
           "out": 72.7273
         }
       ],
-      "successor_pending": true,
-      "or_catalog_retired": true
+      "or_catalog_retired": true,
+      "successor_pending": true
     },
     "AGI-01 Swift": {
       "or_id": null,
@@ -34530,7 +34529,7 @@
         "cache_read": null
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.057
+      "aa_ttft_seconds": 2.054
     },
     "MiniCPM5-1B": {
       "or_id": null,
@@ -34574,14 +34573,14 @@
       "total_params_b": null,
       "active_params_b": null,
       "params_source": null,
-      "pricing_usd_per_1m": null,
       "reasoning": null,
       "supported_parameters": [],
       "hugging_face_id": null,
       "or_free_variants": null,
       "description": null,
       "superseded_by": null,
-      "match": "no-catalog"
+      "match": "no-catalog",
+      "or_catalog_retired": true
     },
     "NVARC": {
       "or_id": null,
@@ -35694,7 +35693,7 @@
         "cache_read": 0.016
       },
       "price_source": "artificialanalysis",
-      "aa_ttft_seconds": 2.645
+      "aa_ttft_seconds": 2.626
     },
     "Quasar 1.2 358B (Max, Based on GLM-5.3)": {
       "or_id": null,
@@ -38116,11 +38115,11 @@
       "arena_source": "text-calibrated",
       "arena_raw": 1360.2,
       "aa_deprecated": true,
+      "stale": true,
       "pricing_usd_per_1m": {
         "input": 0.075,
         "output": 0.4
-      },
-      "stale": true
+      }
     },
     "NVIDIA Nemotron 3 Ultra 550B A55B (NVFP4)": {
       "or_id": null,
@@ -44252,7 +44251,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/RecursiveSI/flint-v1.1",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Amazon Ergo",
@@ -44297,7 +44296,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/Amazon-FMR/Ergo",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LingSante 3.1 Air VL",
@@ -44320,7 +44319,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "MiMo-V2.6-Flash-MOPD",
@@ -44343,7 +44342,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "DaisyRose 27B",
@@ -44409,7 +44408,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/RadixArk/DaisyRose-27B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Arete-27B",
@@ -44446,7 +44445,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/NousResearch/Arete-27B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LongCat-2.5",
@@ -44657,7 +44656,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Ripple 65B Preview",
@@ -44951,7 +44950,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Motif 3",
@@ -44999,7 +44998,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/Motif-Technologies/Motif-3",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Raon-1-nano",
@@ -45023,7 +45022,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/KRAFTON/Raon-1-nano",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Raon-1-mini-preview",
@@ -45047,7 +45046,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Maxwell-V1-Flash",
@@ -45071,7 +45070,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
@@ -45095,7 +45094,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -45119,7 +45118,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Schematron V2 Small",
@@ -45142,7 +45141,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/inference-net/schematron-v2-llama-3.2-3b",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Schematron V2 Turbo",
@@ -45165,7 +45164,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/inference-net/schematron-v2-granite-4.0-h-micro",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Ling 3.0 Flash VL",
@@ -45188,7 +45187,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Nex-N2.5-Max",
@@ -45255,7 +45254,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/nex-agi/Nex-N2.5-Max",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Whittle-Next-27B-A3B",
@@ -45279,7 +45278,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/whittleOrg/Whittle-Next-27B-A3B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3.8 Flash",
@@ -45302,7 +45301,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Hy-MT2-1.8B",
@@ -45325,7 +45324,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/tencent/Hy-MT2-1.8B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Hy-MT2-30B-A3B",
@@ -45348,7 +45347,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/tencent/Hy-MT2-30B-A3B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Hy-MT2-7B",
@@ -45371,7 +45370,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/tencent/Hy-MT2-7B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Solar-Open2-250B",
@@ -45395,7 +45394,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/upstage/Solar-Open2-250B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Inkling",
@@ -45461,7 +45460,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/thinkingmachines/Inkling",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Nex-N2-mini",
@@ -45576,7 +45575,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/nex-agi/Nex-N2-mini",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Nemotron 3 Nano Omni",
@@ -45660,7 +45659,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LongCat-Next",
@@ -45684,7 +45683,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/meituan-longcat/LongCat-Next",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Reka Edge",
@@ -45750,7 +45749,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/RekaAI/reka-edge-2603",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3.5-9B",
@@ -46188,7 +46187,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 Coder Next",
@@ -46211,7 +46210,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LongCat-Flash-Lite",
@@ -46326,7 +46325,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Nemotron 3 Nano 30B A3B",
@@ -46371,7 +46370,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Ministral 3 14B 2512",
@@ -46394,7 +46393,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Mistral Large 3 2512",
@@ -46417,7 +46416,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Voxtral Small 24B 2507",
@@ -46440,7 +46439,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "gpt-oss-safeguard-20b",
@@ -46463,7 +46462,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LongCat-Flash-Omni",
@@ -46487,7 +46486,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Omni",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 VL 8B Instruct",
@@ -46510,7 +46509,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 VL 30B A3B Instruct",
@@ -46533,7 +46532,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Cydonia 24B V4.1",
@@ -46556,7 +46555,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/thedrummer/cydonia-24b-v4.1",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "LongCat-Flash-Thinking",
@@ -46749,7 +46748,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Thinking",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Hermes 4 405B",
@@ -46772,7 +46771,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/NousResearch/Hermes-4-405B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 Coder 30B A3B Instruct",
@@ -46795,7 +46794,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 30B A3B Instruct 2507",
@@ -46969,7 +46968,7 @@
         }
       ],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen3 Coder 480B A35B",
@@ -46992,7 +46991,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "UI-TARS 7B",
@@ -47015,7 +47014,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/ByteDance-Seed/UI-TARS-1.5-7B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Uncensored",
@@ -47038,7 +47037,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/cognitivecomputations/Dolphin-Mistral-24B-Venice-Edition",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "DeepSeek R1T2 Chimera",
@@ -47061,7 +47060,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/tngtech/DeepSeek-TNG-R1T2-Chimera",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Llama Guard 4 12B",
@@ -47084,7 +47083,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Mistral Small 3.1 24B",
@@ -47107,7 +47106,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Command A",
@@ -47130,7 +47129,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/CohereForAI/c4ai-command-a-03-2025",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Skyfall 36B V2",
@@ -47153,7 +47152,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/TheDrummer/Skyfall-36B-v2",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Aion-RP 1.0 (8B)",
@@ -47176,7 +47175,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/aion-labs/Aion-RP-Llama-3.1-8B",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Qwen2.5 VL 72B Instruct",
@@ -47199,7 +47198,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Mistral Small 3",
@@ -47222,7 +47221,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Mistral-Small-24B-Instruct-2501",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Command R7B (12-2024)",
@@ -47245,7 +47244,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "UnslopNemo 12B",
@@ -47268,7 +47267,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/TheDrummer/UnslopNemo-12B-v4.1",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Llama 3 8B Lunaris",
@@ -47291,7 +47290,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Sao10K/L3-8B-Lunaris-v1",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Mistral Nemo",
@@ -47314,7 +47313,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "Gemma 2 27B",
@@ -47337,7 +47336,7 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/google/gemma-2-27b-it",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     },
     {
       "name": "MythoMax 13B",
@@ -47360,11 +47359,11 @@
       "LLM Chess": null,
       "vendor_scores": [],
       "vendor_source_url": "https://huggingface.co/Gryphe/MythoMax-L2-13b",
-      "vendor_extracted_at": "2026-12-12"
+      "vendor_extracted_at": "2026-12-13"
     }
   ],
   "arena_text_publish_date": "2026-11-22",
   "arena_overall_asof": "2026-12-10",
-  "eci_asof": "2026-12-12",
+  "eci_asof": "2026-12-13",
   "eci_source": "epoch.ai/data/eci_scores.csv (Epoch Capabilities Index, CC-BY 4.0)"
 }

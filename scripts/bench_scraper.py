@@ -5587,6 +5587,30 @@ SUPERSEDE_OVERRIDES = {
     #   - Grok-3-Beta:   'grok/-'        v(3,) vs v(4, 7) 'Grok 4.7'
     "claude opus 4": "Claude Opus 5.5",
     "grok-3-beta": "Grok 4.7",
+    # 2026-12-14: AA's flight payload stopped shipping the stub census
+    # entries for these two AA-retired rows (slugs gone from the payload
+    # entirely — mined twice today, fresh flight both times). annotate_
+    # aa_deprecation therefore can no longer stamp the successions it
+    # stamped 2026-11..12-13 (HEAD meta carried both pointers), the fresh
+    # meta pass clears them, and the unit gate's ground-truth regressions
+    # fail. Re-encode the verified successions here — cross-variant pairs
+    # the (family, variant) auto pass can never reach:
+    #   - stats-32/65: 'Gemini 3.8 Flash' AA stub page (deprecated:1,
+    #     stub:1) chains to the newest visible brand sibling, Gemini 4
+    #     Neon (created 2026-11-18) — bump the target when Google ships
+    #     the next Gemini 4 tier.
+    #   - stats-54: 'DeepSeek V4 Flash 0731' superseded upstream by
+    #     DeepSeek V4.1 Flash (2026-09-10).
+    "gemini 3.8 flash": "Gemini 4 Neon",
+    "deepseek v4 flash 0731": "DeepSeek V4.1 Flash",
+    #   - GPT-5.5 (bare edition row, AA-retired): HEAD meta carried sup=
+    #     'GPT-6.3 Astra' via the same AA-deprecation stamp; without it the
+    #     leak detector flags 4 bare-row violations against the GPT-6.x
+    #     lineup. '*' = newest-created GPT-6* row, matching stats-65's
+    #     newest-visible-brand-sibling semantics (resolves to
+    #     GPT-6.3 Astra today, auto-bumps with the lineup).
+    #     (key is hyphenated: the lowercased DISPLAY row name is 'gpt-5.5')
+    "gpt-5.5": "GPT-6*",
 }
 
 # Models released this many months before the newest release in the snapshot

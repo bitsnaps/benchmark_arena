@@ -218,6 +218,28 @@ def main():
             fail(
                 f"providers.json shrank: {n_entities(prov)} vs HEAD {n_entities(prov_head)}"
             )
+
+        # 4b. stats-100: keyless-API provider shape on a WARN tier — vendor
+        # churn (listings pruned/added) must never block shipping (the
+        # 12-17/12-18 OrcaRouter free-floor incident class). e2e keeps
+        # structural floors only; drops surface here as GUARD WARN.
+        def _is_free(m):
+            return bool(m.get("free")) or (m.get("in") == 0 and (m.get("out") or 0) == 0)
+
+        by_name = {p.get("name"): p for p in (prov.get("providers") or [])}
+        head_by_name = {p.get("name"): p for p in ((prov_head or {}).get("providers") or [])}
+        for pname in ("NVIDIA NIM", "OpenCode Zen", "OrcaRouter"):
+            m_new = (by_name.get(pname) or {}).get("models") or []
+            m_old = (head_by_name.get(pname) or {}).get("models") or []
+            f_new = sum(1 for m in m_new if _is_free(m))
+            f_old = sum(1 for m in m_old if _is_free(m))
+            drops = []
+            if m_old and len(m_new) < len(m_old) * 0.7:
+                drops.append(f"models {len(m_new)} vs HEAD {len(m_old)}")
+            if f_old and f_new < f_old * 0.7:
+                drops.append(f"free {f_new} vs HEAD {f_old}")
+            if drops:
+                print(f"GUARD WARN {pname}: {'; '.join(drops)} (vendor churn - non-fatal)")
     except (FileNotFoundError, subprocess.CalledProcessError):
         pass  # not tracked at HEAD yet / optional on this run
 

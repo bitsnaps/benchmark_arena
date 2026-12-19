@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "kinds": [
     "first-party",
     "cloud",
@@ -1772,12 +1772,27 @@
           "ctx": 1048576
         },
         {
+          "id": "gemini/gemini-4-helium-eap",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
           "id": "gemini/gemini-4-hydrogen",
           "in": 1.5,
           "out": 7.5,
           "cache": 0.075,
           "ctx": 1048576,
           "name": "Google: Gemini 4 Hydrogen"
+        },
+        {
+          "id": "gemini/gemini-helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576,
+          "name": "Google: Gemini Helium"
         },
         {
           "id": "gemini-3.5-flash",
@@ -3050,15 +3065,13 @@
           "id": "zai/glm-4.5v",
           "in": 0.6,
           "out": 1.8,
-          "ctx": 128000,
-          "name": "Z.ai: GLM 4.5V"
+          "ctx": 128000
         },
         {
           "id": "zai/glm-4.5",
           "in": 0.6,
           "out": 2.2,
-          "ctx": 128000,
-          "name": "Z.ai: GLM 4.5"
+          "ctx": 128000
         },
         {
           "id": "zai/glm-4.6",
@@ -11985,6 +11998,14 @@
           "name": "Google: Gemini 4 Hydrogen"
         },
         {
+          "id": "vertex_ai/gemini-helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576,
+          "name": "Google: Gemini Helium"
+        },
+        {
           "id": "vertex_ai/jamba-1.5-large",
           "in": 2.0,
           "out": 8.0,
@@ -13305,6 +13326,13 @@
           "ctx": 131072
         },
         {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1214",
+          "in": 0.25,
+          "out": 1.0,
+          "cache": 0.005,
+          "ctx": 1000000
+        },
+        {
           "id": "databricks/databricks-qwen3-next-80b-a3b-instruct",
           "in": 0.15,
           "out": 1.2,
@@ -13337,13 +13365,6 @@
           "in": 0.3,
           "out": 1.2,
           "cache": 0.007,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash-1214",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.006,
           "ctx": 1000000
         },
         {
@@ -13387,6 +13408,13 @@
           "out": 2.2,
           "cache": 0.22,
           "ctx": 262144
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1214-fast",
+          "in": 0.5,
+          "out": 2.0,
+          "cache": 0.01,
+          "ctx": 1048576
         },
         {
           "id": "databricks/databricks-gemini-2-5-flash",
@@ -14860,6 +14888,13 @@
           "out": 0.1405,
           "cache": 0.0015,
           "ctx": 524288
+        },
+        {
+          "id": "fireworks_ai/accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex-spot",
+          "in": 0.0375,
+          "out": 0.15,
+          "cache": 0.0008,
+          "ctx": 1048576
         },
         {
           "id": "fireworks_ai/accounts/fireworks/models/codegemma-2b",
@@ -17777,8 +17812,7 @@
           "id": "deepinfra/zai-org/GLM-4.5",
           "in": 0.4,
           "out": 1.6,
-          "ctx": 131072,
-          "name": "Z.ai: GLM 4.5"
+          "ctx": 131072
         },
         {
           "id": "deepinfra/MiniMaxAI/MiniMax-M2.7-Turbo",
@@ -18781,8 +18815,7 @@
           "in": 0.6,
           "out": 1.8,
           "cache": 0.11,
-          "ctx": 65536,
-          "name": "Z.ai: GLM 4.5V"
+          "ctx": 65536
         },
         {
           "id": "novita/qwen/qwen3.5-27b",
@@ -18810,8 +18843,7 @@
           "in": 0.6,
           "out": 2.2,
           "cache": 0.11,
-          "ctx": 131072,
-          "name": "Z.ai: GLM 4.5"
+          "ctx": 131072
         },
         {
           "id": "novita/zai-org/glm-4.7",
@@ -18985,8 +19017,7 @@
           "in": 1.2,
           "out": 4.0,
           "cache": 0.24,
-          "ctx": 202800,
-          "name": "Z.ai: GLM 5 Turbo"
+          "ctx": 202800
         },
         {
           "id": "novita/zai-org/glm-5v-turbo",
@@ -21805,7 +21836,8 @@
           "in": 2.1,
           "out": 6.6,
           "cache": 0.21,
-          "ctx": 1048576
+          "ctx": 1048576,
+          "name": "GLM-5.3 Fast"
         },
         {
           "id": "baseten/moonshotai/Kimi-K3.1-Pro",
@@ -22063,7 +22095,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 172
+      "edge_rtt_ms": 170
     },
     {
       "id": "cloudflare-workers-ai",
@@ -23969,6 +24001,14 @@
           "free": true
         },
         {
+          "id": "prime-intellect/intellect-4:free",
+          "name": "Prime Intellect: INTELLECT-4 (free)",
+          "in": 0.0,
+          "out": 0.0,
+          "ctx": 1048576,
+          "free": true
+        },
+        {
           "id": "recursive/flint-v1.1:free",
           "name": "Recursive: Flint 1.1 (free)",
           "in": 0.0,
@@ -24061,6 +24101,14 @@
           "ctx": 1048575
         },
         {
+          "id": "nvidia/nemotron-3.5-lightning",
+          "name": "NVIDIA: Nemotron 3.5 Lightning",
+          "in": 0.02,
+          "out": 0.096,
+          "cache": 0.01,
+          "ctx": 262144
+        },
+        {
           "id": "thinkingmachines/inkling-2-mini",
           "name": "Thinking Machines: Inkling 2 Mini",
           "in": 0.0248,
@@ -24084,11 +24132,27 @@
           "ctx": 32768
         },
         {
+          "id": "qwen/qwen3.5-9b",
+          "name": "Qwen: Qwen3.5-9B",
+          "in": 0.053,
+          "out": 0.077,
+          "cache": 0.047,
+          "ctx": 262144
+        },
+        {
           "id": "openai/gpt-oss-20b:batch",
           "name": "OpenAI: gpt-oss-20b (batch)",
           "in": 0.024,
           "out": 0.112,
           "ctx": 131072
+        },
+        {
+          "id": "google/gemma-4-26b-a4b-it:tee",
+          "name": "Google: Gemma 4 26B A4B  (TEE)",
+          "in": 0.032,
+          "out": 0.117,
+          "cache": 0.0086,
+          "ctx": 262144
         },
         {
           "id": "mistralai/ministral-8b-2512:batch",
@@ -24112,22 +24176,6 @@
           "in": 0.05,
           "out": 0.1,
           "ctx": 131072
-        },
-        {
-          "id": "google/gemma-4-26b-a4b-it",
-          "name": "Google: Gemma 4 26B A4B ",
-          "in": 0.0329,
-          "out": 0.1206,
-          "cache": 0.0092,
-          "ctx": 262144
-        },
-        {
-          "id": "qwen/qwen3.5-9b",
-          "name": "Qwen: Qwen3.5-9B",
-          "in": 0.063,
-          "out": 0.092,
-          "cache": 0.057,
-          "ctx": 262144
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -24161,6 +24209,13 @@
           "ctx": 131072
         },
         {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen: Qwen4 35B A3B",
+          "in": 0.02,
+          "out": 0.15,
+          "ctx": 500000
+        },
+        {
           "id": "amazon/nova-micro-v1",
           "name": "Amazon: Nova Micro 1.0",
           "in": 0.035,
@@ -24176,28 +24231,12 @@
           "ctx": 128000
         },
         {
-          "id": "nvidia/nemotron-3.5-lightning",
-          "name": "NVIDIA: Nemotron 3.5 Lightning",
-          "in": 0.03,
-          "out": 0.15,
-          "cache": 0.006,
-          "ctx": 1048576
-        },
-        {
           "id": "deepseek/deepseek-v4.1-flash-1017:batch",
           "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
           "in": 0.035,
           "out": 0.149,
           "cache": 0.0029,
           "ctx": 1048576
-        },
-        {
-          "id": "google/gemma-4-26b-a4b-it:tee",
-          "name": "Google: Gemma 4 26B A4B  (TEE)",
-          "in": 0.04,
-          "out": 0.146,
-          "cache": 0.0108,
-          "ctx": 262144
         },
         {
           "id": "cohere/command-r7b-12-2024",
@@ -24260,12 +24299,36 @@
           "ctx": 16384
         },
         {
+          "id": "qwen/qwen4-35b-a3b:tee",
+          "name": "Qwen: Qwen4 35B A3B (TEE)",
+          "in": 0.029,
+          "out": 0.175,
+          "cache": 0.0014,
+          "ctx": 262144
+        },
+        {
+          "id": "openai/gpt-oss-120b",
+          "name": "OpenAI: gpt-oss-120b",
+          "in": 0.037,
+          "out": 0.17,
+          "cache": 0.0185,
+          "ctx": 131072
+        },
+        {
           "id": "ibm-granite/granite-4.2-8b",
           "name": "IBM: Granite 4.2 8B",
           "in": 0.06,
           "out": 0.15,
           "cache": 0.015,
           "ctx": 131072
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b:batch",
+          "name": "Qwen: Qwen4 35B A3B (batch)",
+          "in": 0.03,
+          "out": 0.18,
+          "cache": 0.002,
+          "ctx": 1048576
         },
         {
           "id": "microsoft/phi-4",
@@ -24290,6 +24353,30 @@
           "ctx": 8192
         },
         {
+          "id": "google/gemma-4-26b-a4b-it",
+          "name": "Google: Gemma 4 26B A4B ",
+          "in": 0.0562,
+          "out": 0.1688,
+          "cache": 0.0281,
+          "ctx": 262144
+        },
+        {
+          "id": "z-ai/glm-5.3-flash",
+          "name": "Z.ai: GLM 5.3 Flash",
+          "in": 0.042,
+          "out": 0.184,
+          "cache": 0.041,
+          "ctx": 1048576
+        },
+        {
+          "id": "~z-ai/glm-flash-latest",
+          "name": "Z.ai: GLM Flash Latest",
+          "in": 0.042,
+          "out": 0.184,
+          "cache": 0.041,
+          "ctx": 1048576
+        },
+        {
           "id": "deepseek/deepseek-v4-flash-0731",
           "name": "DeepSeek: DeepSeek V4 Flash 0731",
           "in": 0.06,
@@ -24310,14 +24397,6 @@
           "in": 0.06,
           "out": 0.18,
           "cache": 0.015,
-          "ctx": 1048576
-        },
-        {
-          "id": "qwen/qwen4-35b-a3b:tee",
-          "name": "Qwen: Qwen4 35B A3B (TEE)",
-          "in": 0.036,
-          "out": 0.22,
-          "cache": 0.0018,
           "ctx": 1048576
         },
         {
@@ -24430,22 +24509,6 @@
           "ctx": 65536
         },
         {
-          "id": "z-ai/glm-5.3-flash",
-          "name": "Z.ai: GLM 5.3 Flash",
-          "in": 0.074,
-          "out": 0.24,
-          "cache": 0.02,
-          "ctx": 1048576
-        },
-        {
-          "id": "~z-ai/glm-flash-latest",
-          "name": "Z.ai: GLM Flash Latest",
-          "in": 0.074,
-          "out": 0.24,
-          "cache": 0.02,
-          "ctx": 1048576
-        },
-        {
           "id": "mistralai/mistral-5-flash",
           "name": "Mistral: Mistral 5 Flash",
           "in": 0.084,
@@ -24526,6 +24589,14 @@
           "ctx": 131072
         },
         {
+          "id": "google/gemma-4-31b-it:tee",
+          "name": "Google: Gemma 4 31B (TEE)",
+          "in": 0.096,
+          "out": 0.296,
+          "cache": 0.0566,
+          "ctx": 262144
+        },
+        {
           "id": "meta-llama/llama-4-scout",
           "name": "Meta: Llama 4 Scout",
           "in": 0.1,
@@ -24565,27 +24636,12 @@
           "ctx": 1048576
         },
         {
-          "id": "qwen/qwen4-35b-a3b",
-          "name": "Qwen: Qwen4 35B A3B",
-          "in": 0.06,
-          "out": 0.36,
-          "cache": 0.003,
-          "ctx": 1048576
-        },
-        {
           "id": "xiaomi/mimo-v2.6-flash",
           "name": "Xiaomi: MiMo-V2.6-Flash",
           "in": 0.14,
           "out": 0.28,
           "cache": 0.0028,
           "ctx": 1048576
-        },
-        {
-          "id": "openai/gpt-oss-120b",
-          "name": "OpenAI: gpt-oss-120b",
-          "in": 0.09,
-          "out": 0.36,
-          "ctx": 131072
         },
         {
           "id": "upstage/solar-pro-4-contributor",
@@ -24626,30 +24682,6 @@
           "ctx": 131072
         },
         {
-          "id": "google/gemma-4-31b-it:tee",
-          "name": "Google: Gemma 4 31B (TEE)",
-          "in": 0.12,
-          "out": 0.37,
-          "cache": 0.0708,
-          "ctx": 131072
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1214",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "in": 0.034,
-          "out": 0.46,
-          "cache": 0.009,
-          "ctx": 1048576
-        },
-        {
-          "id": "~deepseek/deepseek-flash-latest",
-          "name": "DeepSeek: DeepSeek Flash Latest",
-          "in": 0.034,
-          "out": 0.46,
-          "cache": 0.009,
-          "ctx": 1048576
-        },
-        {
           "id": "bytedance-seed/seed-2.0-mini",
           "name": "ByteDance Seed: Seed-2.0-Mini",
           "in": 0.1,
@@ -24679,6 +24711,14 @@
           "out": 0.4,
           "cache": 0.03,
           "ctx": 1047576
+        },
+        {
+          "id": "prime-intellect/intellect-4",
+          "name": "Prime Intellect: INTELLECT-4",
+          "in": 0.1,
+          "out": 0.4,
+          "cache": 0.01,
+          "ctx": 1048576
         },
         {
           "id": "reflection/beam-1.0-501b-a23b",
@@ -24892,6 +24932,14 @@
           "ctx": 128000
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.003,
+          "ctx": 1048576
+        },
+        {
           "id": "liquid/lfm-2.5-24b-a2b",
           "name": "LiquidAI: LFM2.5-24B-A2B",
           "in": 0.05,
@@ -24952,6 +25000,14 @@
           "out": 0.6,
           "cache": 0.03,
           "ctx": 524288
+        },
+        {
+          "id": "~deepseek/deepseek-flash-latest",
+          "name": "DeepSeek: DeepSeek Flash Latest",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.003,
+          "ctx": 1048576
         },
         {
           "id": "qwen/qwen-2.5-72b-instruct",
@@ -25031,14 +25087,6 @@
           "ctx": 262144
         },
         {
-          "id": "qwen/qwen3.6-35b-a3b",
-          "name": "Qwen: Qwen3.6 35B A3B",
-          "in": 0.117,
-          "out": 0.878,
-          "cache": 0.105,
-          "ctx": 262144
-        },
-        {
           "id": "kt/midm-k-3.0-pro",
           "name": "KT: Mi:dm K 3.0 Pro",
           "in": 0.2,
@@ -25070,12 +25118,12 @@
           "ctx": 262144
         },
         {
-          "id": "meta/muse-glimmer-30b",
-          "name": "Meta: Muse Glimmer 30B",
-          "in": 0.13,
+          "id": "qwen/qwen3.6-35b-a3b",
+          "name": "Qwen: Qwen3.6 35B A3B",
+          "in": 0.12,
           "out": 0.9,
-          "cache": 0.02,
-          "ctx": 131072
+          "cache": 0.108,
+          "ctx": 262144
         },
         {
           "id": "qwen/qwen-plus",
@@ -25164,13 +25212,6 @@
           "ctx": 262144
         },
         {
-          "id": "deepseek/deepseek-chat",
-          "name": "DeepSeek: DeepSeek V3",
-          "in": 0.32,
-          "out": 0.89,
-          "ctx": 163840
-        },
-        {
           "id": "deepseek/deepseek-chat-v3-0324",
           "name": "DeepSeek: DeepSeek V3 0324",
           "in": 0.25,
@@ -25183,6 +25224,13 @@
           "in": 0.27,
           "out": 1.0,
           "ctx": 163840
+        },
+        {
+          "id": "deepseek/deepseek-chat",
+          "name": "DeepSeek: DeepSeek V3",
+          "in": 0.2574,
+          "out": 1.0287,
+          "ctx": 128000
         },
         {
           "id": "google/gemma-2-27b-it",
@@ -25263,14 +25311,6 @@
           "ctx": 131072
         },
         {
-          "id": "qwen/qwen3.8-27b",
-          "name": "Qwen: Qwen3.8 27B",
-          "in": 0.04,
-          "out": 1.35,
-          "cache": 0.018,
-          "ctx": 262144
-        },
-        {
           "id": "google/gemini-3.5-flash-lite:batch",
           "name": "Google: Gemini 3.5 Flash Lite (batch)",
           "in": 0.15,
@@ -25347,6 +25387,22 @@
           "out": 1.0,
           "cache": 0.05,
           "ctx": 262144
+        },
+        {
+          "id": "meta/muse-glimmer-1.5",
+          "name": "Meta: Muse Glimmer 1.5",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.04,
+          "ctx": 1048576
+        },
+        {
+          "id": "meta/muse-glimmer-30b",
+          "name": "Meta: Muse Glimmer 30B",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.04,
+          "ctx": 131072
         },
         {
           "id": "minimax/minimax-m2.5",
@@ -25519,6 +25575,30 @@
           "ctx": 1000000
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+          "in": 0.55,
+          "out": 1.4,
+          "cache": 0.077,
+          "ctx": 1048576
+        },
+        {
+          "id": "~deepseek/deepseek-flash-latest:tee",
+          "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
+          "in": 0.55,
+          "out": 1.4,
+          "cache": 0.077,
+          "ctx": 1048576
+        },
+        {
+          "id": "amazon/ergo-1.0:batch",
+          "name": "Amazon Ergo (batch)",
+          "in": 0.5,
+          "out": 1.5,
+          "cache": 0.015,
+          "ctx": 1048576
+        },
+        {
           "id": "mistralai/mistral-large-2512",
           "name": "Mistral: Mistral Large 3 2512",
           "in": 0.5,
@@ -25549,20 +25629,12 @@
           "ctx": 127072
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1214:tee",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
-          "in": 0.6,
-          "out": 1.45,
-          "cache": 0.01,
-          "ctx": 1048576
-        },
-        {
-          "id": "~deepseek/deepseek-flash-latest:tee",
-          "name": "DeepSeek: DeepSeek Flash Latest (TEE)",
-          "in": 0.6,
-          "out": 1.45,
-          "cache": 0.01,
-          "ctx": 1048576
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen: Qwen3.8 27B",
+          "in": 0.06,
+          "out": 1.96,
+          "cache": 0.059,
+          "ctx": 262144
         },
         {
           "id": "aion-labs/aion-3.0-mini",
@@ -25609,6 +25681,14 @@
           "out": 1.9,
           "cache": 0.1,
           "ctx": 262144
+        },
+        {
+          "id": "z-ai/glm-4.7",
+          "name": "Z.ai: GLM 4.7",
+          "in": 0.4,
+          "out": 1.75,
+          "cache": 0.08,
+          "ctx": 202752
         },
         {
           "id": "qwen/qwen3.8-27b:batch",
@@ -25682,7 +25762,7 @@
         {
           "id": "deepseek/deepseek-v4-pro",
           "name": "DeepSeek: DeepSeek V4 Pro 0423",
-          "in": 0.8882,
+          "in": 0.8812,
           "out": 1.5082,
           "cache": 0.2,
           "ctx": 1048576
@@ -25693,14 +25773,6 @@
           "in": 0.6,
           "out": 1.8,
           "ctx": 196608
-        },
-        {
-          "id": "z-ai/glm-4.5v",
-          "name": "Z.ai: GLM 4.5V",
-          "in": 0.6,
-          "out": 1.8,
-          "cache": 0.11,
-          "ctx": 65536
         },
         {
           "id": "aion-labs/aion-2.0",
@@ -25726,12 +25798,36 @@
           "ctx": 202752
         },
         {
+          "id": "z-ai/glm-5",
+          "name": "Z.ai: GLM 5",
+          "in": 0.6,
+          "out": 1.92,
+          "cache": 0.12,
+          "ctx": 198000
+        },
+        {
           "id": "openai/gpt-5.4-mini:batch",
           "name": "OpenAI: GPT-5.4 Mini (batch)",
           "in": 0.375,
           "out": 2.25,
           "cache": 0.0375,
           "ctx": 400000
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro-0813",
+          "name": "DeepSeek: DeepSeek V4 Pro 0813",
+          "in": 0.66,
+          "out": 1.98,
+          "cache": 0.022,
+          "ctx": 1048576
+        },
+        {
+          "id": "~deepseek/deepseek-pro-latest",
+          "name": "DeepSeek: DeepSeek Pro Latest",
+          "in": 0.66,
+          "out": 1.98,
+          "cache": 0.022,
+          "ctx": 1048576
         },
         {
           "id": "deepseek/deepseek-r1-0528",
@@ -25781,22 +25877,6 @@
           "ctx": 262144
         },
         {
-          "id": "z-ai/glm-4.5",
-          "name": "Z.ai: GLM 4.5",
-          "in": 0.6,
-          "out": 2.2,
-          "cache": 0.11,
-          "ctx": 131072
-        },
-        {
-          "id": "z-ai/glm-4.7",
-          "name": "Z.ai: GLM 4.7",
-          "in": 0.6,
-          "out": 2.2,
-          "cache": 0.11,
-          "ctx": 202752
-        },
-        {
           "id": "qwen/qwen3.5-27b",
           "name": "Qwen: Qwen3.5-27B",
           "in": 0.26,
@@ -25824,6 +25904,14 @@
           "in": 0.5,
           "out": 2.5,
           "cache": 0.15,
+          "ctx": 262144
+        },
+        {
+          "id": "nex-agi/nex-ic",
+          "name": "Nex AGI: Nex-IC",
+          "in": 0.6,
+          "out": 2.4,
+          "cache": 0.012,
           "ctx": 262144
         },
         {
@@ -25927,13 +26015,6 @@
           "ctx": 65536
         },
         {
-          "id": "qwen/qwen3.6-27b",
-          "name": "Qwen: Qwen3.6 27B",
-          "in": 0.32,
-          "out": 3.2,
-          "ctx": 262144
-        },
-        {
           "id": "elorian/glimpse",
           "name": "Elorian: Glimpse",
           "in": 0.6,
@@ -25948,6 +26029,14 @@
           "out": 2.625,
           "cache": 0.02,
           "ctx": 131072
+        },
+        {
+          "id": "qwen/qwen3.6-27b",
+          "name": "Qwen: Qwen3.6 27B",
+          "in": 0.45,
+          "out": 3.2,
+          "cache": 0.1,
+          "ctx": 262144
         },
         {
           "id": "stepfun/step-5",
@@ -25980,6 +26069,14 @@
           "out": 2.5,
           "cache": 0.2,
           "ctx": 1000000
+        },
+        {
+          "id": "z-ai/glm-5.1",
+          "name": "Z.ai: GLM 5.1",
+          "in": 0.94,
+          "out": 2.95,
+          "cache": 0.1701,
+          "ctx": 202752
         },
         {
           "id": "z-ai/glm-5.1:tee",
@@ -26036,14 +26133,6 @@
           "ctx": 262144
         },
         {
-          "id": "z-ai/glm-5",
-          "name": "Z.ai: GLM 5",
-          "in": 1.0,
-          "out": 3.2,
-          "cache": 0.2,
-          "ctx": 202752
-        },
-        {
           "id": "google/gemini-3.6-flash",
           "name": "Google: Gemini 3.6 Flash",
           "in": 0.75,
@@ -26062,6 +26151,14 @@
         {
           "id": "google/gemini-4-hydrogen:batch",
           "name": "Google: Gemini 4 Hydrogen (batch)",
+          "in": 0.75,
+          "out": 3.75,
+          "cache": 0.0375,
+          "ctx": 1048576
+        },
+        {
+          "id": "google/gemini-helium:batch",
+          "name": "Google: Gemini Helium (batch)",
           "in": 0.75,
           "out": 3.75,
           "cache": 0.0375,
@@ -26113,14 +26210,6 @@
           "ctx": 1024000
         },
         {
-          "id": "z-ai/glm-5-turbo",
-          "name": "Z.ai: GLM 5 Turbo",
-          "in": 1.2,
-          "out": 4.0,
-          "cache": 0.24,
-          "ctx": 202752
-        },
-        {
           "id": "z-ai/glm-5v-turbo",
           "name": "Z.ai: GLM 5V Turbo",
           "in": 1.2,
@@ -26151,22 +26240,6 @@
           "out": 4.5,
           "cache": 0.075,
           "ctx": 400000
-        },
-        {
-          "id": "deepseek/deepseek-v4-pro-0813",
-          "name": "DeepSeek: DeepSeek V4 Pro 0813",
-          "in": 1.32,
-          "out": 3.96,
-          "cache": 0.044,
-          "ctx": 1048576
-        },
-        {
-          "id": "~deepseek/deepseek-pro-latest",
-          "name": "DeepSeek: DeepSeek Pro Latest",
-          "in": 1.32,
-          "out": 3.96,
-          "cache": 0.044,
-          "ctx": 1048576
         },
         {
           "id": "meta/muse-spark-1.1",
@@ -26215,14 +26288,6 @@
           "out": 4.275,
           "cache": 0.0713,
           "ctx": 1000000
-        },
-        {
-          "id": "z-ai/glm-5.1",
-          "name": "Z.ai: GLM 5.1",
-          "in": 1.4,
-          "out": 4.4,
-          "cache": 0.26,
-          "ctx": 202752
         },
         {
           "id": "z-ai/glm-5.4",
@@ -26565,6 +26630,14 @@
           "ctx": 1048576
         },
         {
+          "id": "google/gemini-helium",
+          "name": "Google: Gemini Helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
           "id": "google/gemini-nano-banana-2.1",
           "name": "Google: Nano Banana 2.1",
           "in": 1.5,
@@ -26594,8 +26667,8 @@
           "ctx": 1048576
         },
         {
-          "id": "~google/gemini-hydrogen-latest",
-          "name": "Google: Gemini Hydrogen Latest",
+          "id": "~google/gemini-helium-latest",
+          "name": "Google: Gemini Helium Latest",
           "in": 1.5,
           "out": 7.5,
           "cache": 0.075,
@@ -26684,6 +26757,22 @@
           "out": 10.0,
           "cache": 0.125,
           "ctx": 400000
+        },
+        {
+          "id": "moonshotai/kimi-k3:tee",
+          "name": "MoonshotAI: Kimi K3 (TEE)",
+          "in": 1.85,
+          "out": 9.5,
+          "cache": 0.14,
+          "ctx": 1048576
+        },
+        {
+          "id": "~moonshotai/kimi-latest:tee",
+          "name": "MoonshotAI: Kimi Latest (TEE)",
+          "in": 1.85,
+          "out": 9.5,
+          "cache": 0.14,
+          "ctx": 1048576
         },
         {
           "id": "anthropic/claude-opus-5.5:batch",
@@ -29005,7 +29094,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 370
+      "edge_rtt_ms": 517
     },
     {
       "id": "opencode-zen",
@@ -29304,6 +29393,13 @@
           "ctx": null
         },
         {
+          "id": "gemini-helium",
+          "name": "Gemini Helium",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
           "id": "gemini-nano-banana-2.1",
           "name": "Nano Banana 2.1",
           "in": null,
@@ -29334,6 +29430,13 @@
         {
           "id": "glm-5.3",
           "name": "GLM-5.3",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
+          "id": "glm-5.3-fast",
+          "name": "GLM-5.3 Fast",
           "in": null,
           "out": null,
           "ctx": null
@@ -29667,6 +29770,13 @@
           "ctx": null
         },
         {
+          "id": "jev-1.16",
+          "name": "Jev 1.16",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
           "id": "kimi-k3",
           "name": "Kimi K3",
           "in": null,
@@ -29676,6 +29786,13 @@
         {
           "id": "kimi-k3.1-pro",
           "name": "Kimi K3.1 Pro",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
+          "id": "kimi-k3.1-pro-fast",
+          "name": "Kimi K3.1 Pro Fast",
           "in": null,
           "out": null,
           "ctx": null
@@ -29734,6 +29851,13 @@
         {
           "id": "muse-ember-1.0",
           "name": "Muse Ember 1.0",
+          "in": null,
+          "out": null,
+          "ctx": null
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
           "in": null,
           "out": null,
           "ctx": null
@@ -29957,7 +30081,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 347
+      "edge_rtt_ms": 467
     },
     {
       "id": "poe",
@@ -30026,6 +30150,13 @@
           "in": 0.0697,
           "out": 0.2828,
           "ctx": null
+        },
+        {
+          "id": "mistral-5-nano",
+          "name": "Mistral: Mistral 5 Nano",
+          "in": 0.1061,
+          "out": 0.303,
+          "ctx": 1048576
         },
         {
           "id": "mimo-v2.6-flash",
@@ -30152,6 +30283,13 @@
           "in": 0.1515,
           "out": 0.6061,
           "ctx": null
+        },
+        {
+          "id": "mistral-5-flash",
+          "name": "Mistral: Mistral 5 Flash",
+          "in": 0.2121,
+          "out": 0.6061,
+          "ctx": 1048576
         },
         {
           "id": "deepseek-v3.1",
@@ -30610,7 +30748,7 @@
         },
         {
           "id": "glm-5.3-fast",
-          "name": "glm-5.3-fast",
+          "name": "GLM-5.3 Fast",
           "in": 2.8283,
           "out": 8.8889,
           "ctx": 1000000
@@ -30770,7 +30908,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 381
+      "edge_rtt_ms": 256
     },
     {
       "id": "vercel-ai-gateway",
@@ -31104,8 +31242,7 @@
           "id": "vercel_ai_gateway/zai/glm-4.5",
           "in": 0.6,
           "out": 2.2,
-          "ctx": 131072,
-          "name": "Z.ai: GLM 4.5"
+          "ctx": 131072
         },
         {
           "id": "vercel_ai_gateway/openai/gpt-3.5-turbo-instruct",
@@ -31472,6 +31609,14 @@
           "name": "Google: Gemma 4 26B A4B "
         },
         {
+          "id": "wandb/Qwen/Qwen4-35B-A3B",
+          "in": 0.06,
+          "out": 0.36,
+          "cache": 0.003,
+          "ctx": 1048576,
+          "name": "Qwen: Qwen4 35B A3B"
+        },
+        {
           "id": "wandb/deepseek-ai/DeepSeek-V4-Flash",
           "in": 0.14,
           "out": 0.28,
@@ -31513,6 +31658,13 @@
           "cache": 0.002,
           "ctx": 1049000,
           "name": "DeepSeek: DeepSeek V4.1 Flash"
+        },
+        {
+          "id": "wandb/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.003,
+          "ctx": 1049000
         },
         {
           "id": "wandb/Qwen/Qwen3.6-35B-A3B",
@@ -31728,6 +31880,14 @@
           "cache": 0.075,
           "ctx": 200000,
           "name": "Google: Gemini 4 Hydrogen"
+        },
+        {
+          "id": "github_copilot/gemini-helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 200000,
+          "name": "Google: Gemini Helium"
         },
         {
           "id": "github_copilot/claude-sonnet-5",

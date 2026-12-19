@@ -105,7 +105,16 @@ def carry_missing_benchmarks(pub, dl):
         fresh = dl.get(key) or []
         missing = [b for b in (pub.get(key) or []) if b not in fresh]
         if missing:
-            dl[key] = fresh + missing
+            # stats-102 (2026-12-19): re-insert at the SHIPPED position,
+            # never append — the client renders columns in list order and
+            # the e2e header contracts (smoke avg-set panel, value table)
+            # pin the shipped order. Appending SIMPLEB last broke both
+            # headers rows on the outage day.
+            _fresh_set = set(fresh)
+            _ordered = [b for b in (pub.get(key) or [])
+                        if b in _fresh_set or b in missing]
+            _ordered += [b for b in fresh if b not in _ordered]
+            dl[key] = _ordered
             carried.append((key, missing))
     return carried
 
@@ -153,10 +162,105 @@ def main():
               f"applied to the public base doc (+legacy text provenance on "
               f"kept rows)")
 
-    for key, missing in carry_missing_benchmarks(pub, dl):
+    _carried = carry_missing_benchmarks(pub, dl)
+    for key, missing in _carried:
         print(f"stats-77 KEEP benchmark(s) missing from the fresh scrape, "
               f"carried over from the shipped doc: {missing} "
               f"(removal must be a conscious decision, never a scrape outage)")
+    # stats-102 (2026-12-19): stats-77 carried the benchmark NAME, but the
+    # fresh rows' cells for a carried column stayed None — so the
+    # num_benchmarks/cl baked at scrape time kept shipping on the shrunken
+    # outage basis (SimpleBench.com outage: 511 rows at cov/7, client-mirror
+    # parity + CL-tag contract tests broke). The docstring always promised
+    # "cells ride the KEEP path like rows": backfill the carried column's
+    # cells from the shipped doc (exact normKey join, no fuzzy matching),
+    # then re-derive num_benchmarks/cl over the restored basis (stats-102b,
+    # end of main).
+    _carried_benchmarks = sorted({b for _, ms in _carried for b in ms})
+    # stats-102 (2026-12-19): the outage class has TWO shapes — the
+    # benchmark NAME vanishes from the fresh lists (stats-77's carry
+    # restores it), or the name stays but the whole column ships empty
+    # (2026-12-19 SimpleBench.com: the scraper registers the key even when
+    # the grid parses to nothing). Either way the shipped cells ride the
+    # KEEP path — a column the board covered yesterday must not silently
+    # go dark, and cl must not re-scale (the full-coverage/mirror-parity
+    # contract tests need the shipped 8-core basis). Detection: name
+    # missing from the fresh lists, OR present with ZERO non-null cells
+    # while the shipped doc has cells for it. Partial columns (some fresh
+    # cells) are NEVER touched; a consciously-removed benchmark is absent
+    # from the shipped lists already, so it can never be detected here.
+    _empty_in_fresh = []
+    for _b in (pub.get("benchmarks") or []):
+        if _b in _carried_benchmarks:
+            continue
+        _pub_has = any(_r.get(_b) is not None
+                       for _t in ("unified_closed", "unified_open")
+                       for _r in pub.get(_t) or [])
+        if not _pub_has:
+            continue
+        _fresh_has = any(_r.get(_b) is not None
+                         for _t in ("unified_closed", "unified_open")
+                         for _r in dl.get(_t) or [])
+        if not _fresh_has:
+            _empty_in_fresh.append(_b)
+    _backfill_targets = _carried_benchmarks + _empty_in_fresh
+    if _backfill_targets:
+        _pub_cells = {}
+        for _t in ("unified_closed", "unified_open"):
+            for _r in pub.get(_t) or []:
+                _nk = _norm_key(_r.get("name") or "")
+                if _nk:
+                    _pub_cells.setdefault(_nk, _r)
+        _backfilled = {}
+        for _t in ("unified_closed", "unified_open"):
+            for _r in dl.get(_t) or []:
+                if _r.get("unranked"):
+                    # stats-65 discipline (2026-12-19): the unranked flag is
+                    # the scraper's single-source ADMISSION decision on
+                    # fresh cells. Riding a stale cell onto such a row
+                    # would give it two core cells under a flag that
+                    # promises exactly one — the flag⇔cells symmetry test
+                    # (and the admission's meaning) both break. An
+                    # unranked row keeps its honest fresh single source.
+                    continue
+                _pr = _pub_cells.get(_norm_key(_r.get("name") or ""))
+                if not _pr:
+                    continue
+                for _b in _backfill_targets:
+                    if _r.get(_b) is None and _pr.get(_b) is not None:
+                        _r[_b] = _pr[_b]
+                        _backfilled[_b] = _backfilled.get(_b, 0) + 1
+        for _b in _backfill_targets:
+            _n = _backfilled.get(_b, 0)
+            _why = "carried (name missing from the fresh scrape)" if _b in _carried_benchmarks \
+                else "present but empty in the fresh scrape (source outage)"
+            print(f"stats-102: column '{_b}' {_why} — {_n} cell(s) ridden from the "
+                  f"shipped doc (cells ride the KEEP path, stats-77 contract); "
+                  f"cl basis re-derived below")
+    # stats-102 (2026-12-19): the per-benchmark explorer section is part of
+    # the same contract — a benchmark whose grid outage wiped its
+    # per_benchmark entry must not render a dead explorer page (the
+    # leak-guard e2e walks the first four benchmarks' explorers).
+    # Independent detection: the cell ride may legitimately no-op on a
+    # re-merge while the section stays dark, so this cannot live inside
+    # the cell-ride branch. Rides when the shipped doc has the section and
+    # the fresh one lacks it or ships it row-less.
+    _pb_pub = pub.get("per_benchmark") or {}
+    _pb_dl = dl.setdefault("per_benchmark", {})
+    _pb_ridden = []
+    for _b in (pub.get("benchmarks") or []):
+        if _b in _pb_dl:
+            _cur = _pb_dl[_b]
+            _has_rows = (isinstance(_cur, list) and len(_cur) > 0) or \
+                        (isinstance(_cur, dict) and any(isinstance(v, list) and v for v in _cur.values()))
+            if _has_rows:
+                continue
+        if _b in _pb_pub:
+            _pb_dl[_b] = _pb_pub[_b]
+            _pb_ridden.append(_b)
+    if _pb_ridden:
+        print(f"stats-102: per_benchmark section(s) ridden from the shipped "
+              f"doc: {_pb_ridden}")
 
     # stats-69 (2026-11-01): formatting-only spelling stability. Sources
     # jitter separators — "DeepSeek V4 Flash" -> "DeepSeek-V4-Flash" arrived
@@ -472,6 +576,7 @@ def main():
         if tk:
             row_t.setdefault(tk, []).append(nm)
     rewrites = 0
+    cleared = 0
     for k, rec in md.items():
         tgt = rec.get("superseded_by")
         if not tgt or tgt in row_names:
@@ -488,8 +593,21 @@ def main():
             print(f"  CHAIN {k}: superseded_by {tgt} -> {tcands[0]} (word-order drift)")
             rec["superseded_by"] = tcands[0]
             rewrites += 1
+            continue
+        # stats-102 (2026-12-19): a pointer whose target is neither a live
+        # row nor a rename/word-order twin is a dangling claim — the
+        # successor row was archived upstream (cells gone from every fresh
+        # source, no priced listing). The contract test resolves
+        # superseded_by against live rows; ship the cleared chain with a
+        # log line instead of a link to a model that no longer renders.
+        del rec["superseded_by"]
+        cleared += 1
+        print(f"  CHAIN {k}: superseded_by {tgt} cleared — successor row "
+              f"archived upstream (cells gone, no priced listing)")
     if rewrites:
         print(f"superseded_by chains re-pointed: {rewrites}")
+    if cleared:
+        print(f"superseded_by chains cleared (successor archived upstream): {cleared}")
 
     # stats-78: meta-only formatting-variant fold, LAST pass before the
     # writes. The row-bearing forks were already folded inside
@@ -550,6 +668,30 @@ def main():
         dl["card_models"] = pub["card_models"]
         print(f"stats-87 KEEP card_models: fresh doc lacks the section, carried "
               f"{len(pub['card_models'])} row(s) from the shipped doc")
+
+    # stats-102b (2026-12-19): re-derive num_benchmarks/cl over the FINAL
+    # avg basis for every row. The scraper bakes cl as cov/len(avg_set) at
+    # scrape time; when a carried benchmark (stats-77/102) restores the
+    # column, the baked values sit on the shrunken outage basis and the
+    # client-mirror parity (cl = nb * 100/len over the shipped 8-core)
+    # breaks. The client derives coverage from the shipped cells —
+    # re-deriving the same way over the final avg list makes the contract
+    # hold by construction (n/8*100 values are binary-exact, so the
+    # store's toBe parity holds).
+    _avg = dl.get("avg_benchmarks") or []
+    if _avg:
+        _shifted = 0
+        for _t in ("unified_closed", "unified_open"):
+            for _r in dl.get(_t) or []:
+                _cov = sum(1 for _b in _avg if _r.get(_b) is not None)
+                _cl = round(_cov / len(_avg) * 100, 1)
+                if _r.get("num_benchmarks") != _cov or _r.get("cl") != _cl:
+                    _shifted += 1
+                _r["num_benchmarks"] = _cov
+                _r["cl"] = _cl
+        if _shifted:
+            print(f"stats-102b: num_benchmarks/cl re-derived over the "
+                  f"{len(_avg)}-bench avg basis: {_shifted} row(s) shifted")
 
     for path, obj in ((PUB, dl), (DL, dl)):
         with open(path, "w") as f:

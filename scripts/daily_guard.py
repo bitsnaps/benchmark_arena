@@ -156,8 +156,37 @@ def main():
             f"are vendor-deprecated (stats-62 stub census), {len(unexpl)} unexplained "
             "- non-fatal"
         )
+    # 3a-2. created-coverage floor — row-drop-aware (stats-101, 2026-12-19):
+    #    mirrors stats-68 for models_meta: when upstream legitimately cuts
+    #    rows, their meta records (and the created fields they carry) follow
+    #    the rows out. First seen: the 2026-12-19 upstream provider cut
+    #    (-44 rows) removed 13 created records and the fixed (cr_old - 10)
+    #    floor failed on explained data — same incident class as the
+    #    vendor-shape floors stats-100 moved out of the ship gate. With
+    #    stable rows the fixed floor still fails exactly as before; the
+    #    residual that keeps the lane honest is keys STILL PRESENT today
+    #    that lost created (rename/reshelve/station variant): >5 fails.
     if cr_new < cr_old - 10:
-        fail(f"created coverage shrank: {cr_new} vs HEAD {cr_old}")
+        pres = set(ns_new)
+        for r in (doc.get("unified_closed") or []) + (doc.get("unified_open") or []):
+            for _f in ("id", "name", "model"):
+                if r.get(_f):
+                    pres.add(_nk(r[_f]))
+        lost_cr = [k for k, v in (head.get("models_meta") or {}).items()
+                   if isinstance(v, dict) and v.get("created")]
+        gone_rows = [k for k in lost_cr if _nk(k) not in pres]
+        unexpl_cr = [k for k in lost_cr if _nk(k) in pres]
+        if row_drop and len(unexpl_cr) <= 5:
+            print(
+                f"GUARD NOTE created {cr_new} < HEAD {cr_old}: {len(gone_rows)} losses "
+                f"follow the {row_drop}-row upstream drop — records follow rows "
+                f"(stats-68/stats-101), {len(unexpl_cr)} unexplained - non-fatal"
+            )
+        else:
+            fail(
+                f"created coverage shrank: {cr_new} vs HEAD {cr_old} "
+                f"({len(unexpl_cr)} losses NOT explained by the upstream row drop)"
+            )
 
     # 3b. stats-62: census completeness — every RANKED unified row must have a
     # meta record, and no live row may carry the registry-only

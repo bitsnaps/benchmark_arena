@@ -16,7 +16,7 @@ import { useData } from '../stores/data.js';
 import { useLeaderboard } from '../stores/leaderboard.js';
 
 const router = useRouter();
-const { benchmarks, coreBenchmarks, scoreForModel, tiersMode, gradeFor, gradeValueFor, gradeSpeedFor, gradeBoundsOverall, gradeBoundsValue, modelSlug } = useData();
+const { benchmarks, coreBenchmarks, scoreForModel, tiersMode, gradeFor, gradeValueFor, gradeSpeedFor, gradeBoundsOverall, gradeBoundsValue, modelSlug, archivedScoreFor, archivedScoreTip, archiveLinkFor } = useData();
 const { compareRows, clearCompare, isBest } = useLeaderboard();
 
 // Score sorts by the live CL-weighted Score (follows the Avg set exactly
@@ -91,14 +91,25 @@ const valueTip = (row) => valueGradeTitle(gradeValueFor(row), gradeBoundsValue.v
         :custom-sort="byBench(b)"
         v-slot="props"
       >
-        <span :class="isBest(b, props.row) ? 'winner' : ''" :style="{ fontWeight: isBest(b, props.row) ? 700 : 500 }">
+        <span v-if="props.row[b] !== null && props.row[b] !== undefined" :class="isBest(b, props.row) ? 'winner' : ''" :style="{ fontWeight: isBest(b, props.row) ? 700 : 500 }">
           {{ fmtScore(props.row[b]) }}
         </span>
+        <!-- stats-105: a source-removed cell with a shipped-history value
+             renders the last-known score DIMMED with the last-seen stamp
+             (plus the verified stats-49 link when one exists) — the same
+             lane the leaderboard table above renders (stats-104). Values
+             live only in models_meta, never in row cells, so Score, CL,
+             the winner highlight and both sort directions ignore them by
+             construction (sinkLast sees the null fresh cell). -->
+        <span v-else-if="archivedScoreFor(props.row, b)" class="arch-score" :title="archivedScoreTip(props.row, b)" :aria-label="archivedScoreTip(props.row, b)" @click.stop><span class="num" style="opacity:.5">{{ fmtScore(archivedScoreFor(props.row, b).value) }}</span><a v-if="archiveLinkFor(props.row, b)" class="arch-link" :href="archiveLinkFor(props.row, b)" target="_blank" rel="noopener noreferrer" aria-label="Verified archived page on the source" style="margin-left:.25rem" @click.stop><i class="fas fa-arrow-up-right-from-square" style="font-size:.62rem"></i></a></span>
+        <span v-else>{{ fmtScore(props.row[b]) }}</span>
       </b-table-column>
     </b-table>
     <p class="cell-sub mt-sm">
       Teal = best in the row across the selected models.
       Columns follow the Avg set — {{ coreBenchmarks.length }} of {{ benchmarks.length }} leaderboards shown; hidden ones stay on the full comparison page.
+      <!-- stats-105: archived lane discloses itself here too -->
+      Dimmed = last-known score the source no longer lists — reference only, excluded from every average.
     </p>
   </div>
 </template>

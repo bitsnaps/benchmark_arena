@@ -832,6 +832,49 @@ const ok = (msg) => console.log('  ok:', msg);
     await rowOf(gapRow.name).locator('.b-checkbox input').click({ force: true }); // untick — legacy flow expects the 2 picked models
     await page.waitForTimeout(200);
   }
+
+  // ── stats-105: archived cells render in the compare panel too ──
+  // stats-104 renders source-removed cells dimmed in the leaderboard pivot
+  // and the full comparison page; the home side-by-side panel below the
+  // table must agree (Ibrahim, 2026-12-22). Fixture: a ranked current-gen
+  // row whose archived entry falls in a panel column — preferring the AA
+  // cell with its verified link. Conditional per convention: an
+  // archive-free snapshot keeps the lane silent, not failing.
+  const archFixture =
+    allRows.find(r => !isOld(r) && !r.unranked && !picked.includes(r.name)
+      && r['Artificial Analysis'] == null
+      && (META[r.name]?.archived_scores || {})['Artificial Analysis'])
+    || allRows.find(r => !isOld(r) && !r.unranked && !picked.includes(r.name)
+      && CORE.some(b => r[b] == null && (META[r.name]?.archived_scores || {})[b]));
+  if (!archFixture) ok('stats-105: no ranked current-gen row carries an archived panel cell (lane correctly silent)');
+  else {
+    await rowOf(archFixture.name).locator('.b-checkbox input').click({ force: true });
+    await page.waitForTimeout(300);
+    const prow = panel.locator('tbody tr').filter({
+      has: page.locator('.model-link').filter({ hasText: new RegExp('^' + esc(archFixture.name) + '(★)?$') }),
+    }).first();
+    const fixtureArch = prow.locator('.arch-score');
+    const fN = await fixtureArch.count();
+    if (fN < 1) fail(`compare panel should render "${archFixture.name}" archived cell(s) dimmed`);
+    else {
+      ok(`compare panel renders archived cells for "${archFixture.name}" (${fN})`);
+      const t = await fixtureArch.first().getAttribute('title');
+      if (t && t.includes('Last known score') && t.includes('last seen')) ok('panel archived tooltip carries the last-seen stamp');
+      else fail('panel archived tooltip missing the stamp: ' + t);
+      // red line: an archived cell never competes — no winner styling ever
+      const archWin = await panel.locator('.arch-score.winner').count();
+      if (archWin !== 0) fail('an archived cell must never carry the winner highlight');
+      else ok('archived cell never wins the teal highlight');
+      if (META[archFixture.name]?.archive_links?.aa
+          && archFixture['Artificial Analysis'] == null
+          && (META[archFixture.name]?.archived_scores || {})['Artificial Analysis']) {
+        if (await fixtureArch.first().locator('.arch-link').count()) ok('panel archived AA cell keeps the verified source link');
+        else fail('panel archived AA cell missing the verified link');
+      }
+    }
+    await rowOf(archFixture.name).locator('.b-checkbox input').click({ force: true }); // untick — legacy flow expects the 2 picked models
+    await page.waitForTimeout(200);
+  }
   await page.screenshot({ path: SHOTS + '/home-compare-panel-stats55.png' });
 
   // model page "Add to compare" CTA (pick a model NOT already checked)

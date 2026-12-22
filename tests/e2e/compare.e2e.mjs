@@ -436,6 +436,50 @@ const ok = (msg) => console.log('  ok:', msg);
     else ok(`ranked column keeps its blend score (${rankedNum})`);
   }
 
+  // ── 13. stats-105: archived cells on the full comparison page ──
+  // The stats-104 lane must agree across surfaces: the leaderboard pivot and
+  // this page render the last-known value DIMMED + STAMPED where a source
+  // removed the cell (the home side-by-side panel is covered in home.e2e).
+  // Conditional per convention — an archive-free snapshot keeps the lane
+  // silent, not failing.
+  const arch105Model = [...closedRows, ...openRows].find(r => !r.unranked
+    && r['Artificial Analysis'] == null
+    && (META[r.name]?.archived_scores || {})['Artificial Analysis']);
+  if (!arch105Model) ok('stats-105: no archived AA cell in this snapshot (lane correctly silent)');
+  else {
+    await page.goto(BASE + '#/compare?models=' + slugMap.get(top3[0].name) + ',' + slugMap.get(arch105Model.name), { waitUntil: 'networkidle' });
+    await page.waitForSelector('.cmp-headcell', { timeout: 10000 });
+    await page.waitForTimeout(400);
+    const arch = await page.evaluate((mName) => {
+      const kids = [...document.querySelectorAll('.cmp-grid > *')];
+      // NB: the label renders the SHORT name — first span is 'AA', the div
+      // also carries the hint span (mirrors section 5b's match)
+      const i = kids.findIndex(k => k.classList.contains('cmp-label') && k.querySelector('span')?.textContent.trim() === 'AA');
+      if (i < 0) return { row: false };
+      const cols = [...document.querySelectorAll('.cmp-headcell')];
+      const ci = cols.findIndex(c => c.textContent.includes(mName));
+      if (ci < 0) return { row: true, col: false };
+      const cell = kids[i + 1 + ci];
+      const main = cell?.querySelector('.cmp-main');
+      return {
+        row: true, col: true,
+        text: main?.textContent.trim(),
+        dim: main ? main.style.opacity === '0.55' : false,
+        tip: main?.getAttribute('title') || '',
+        link: !!cell?.querySelector('.arch-link'),
+      };
+    }, arch105Model.name);
+    const aRec = META[arch105Model.name].archived_scores['Artificial Analysis'];
+    const want = fs1(aRec.value);
+    if (!arch.row) fail('Artificial Analysis row missing on the comparison page');
+    else if (!arch.col) fail(`column for "${arch105Model.name}" missing`);
+    else if (!arch.text || !arch.text.includes(want)) fail(`archived AA cell should render ${want}, got "${arch.text}"`);
+    else if (!arch.dim) fail('archived AA cell should render dimmed (opacity .55)');
+    else if (!(arch.tip.includes('Last known score') && arch.tip.includes('last seen'))) fail('archived AA tooltip missing the last-seen stamp: ' + arch.tip);
+    else if (META[arch105Model.name]?.archive_links?.aa && !arch.link) fail('archived AA cell missing the verified source link');
+    else ok(`full comparison renders the archived AA cell dimmed + stamped (${want}, last seen ${String(aRec.last_seen).slice(0, 10)})`);
+  }
+
   if (errors.length) fail('page errors: ' + errors.join(' | '));
   else ok('zero console/page errors');
 

@@ -409,6 +409,19 @@ const releaseDateOf = (row) => metaFor(row)?.created || null;
 // HTTP verification — no verified page, no link. v1: AA cells only.
 const archiveLinkFor = (row, bench) =>
   bench === 'Artificial Analysis' ? metaFor(row)?.archive_links?.aa || null : null;
+// stats-104 (2026-12-22): last-known score for a cell a source PERMANENTLY
+// removed. bake_archived_scores.py derives it from shipped git history and
+// parks it in models_meta.archived_scores[bench] = {value, last_seen} —
+// never in row cells, so Score, CL, averages, the value lens and every
+// guard/verify floor ignore it by construction (unit-tested). The UI
+// renders it dimmed with a last-seen stamp next to the verified link.
+const archivedScoreFor = (row, bench) =>
+  (metaFor(row)?.archived_scores?.[bench]) || null;
+const archivedScoreTip = (row, bench) => {
+  const a = archivedScoreFor(row, bench);
+  if (!a) return '';
+  return `Last known score: ${a.value} (last seen ${a.last_seen}) — ${bench} no longer lists this model. Shown dimmed for reference only; excluded from Score, CL and every average.`;
+};
 const metaCoverage = computed(() => {
   const total = pivotAll.value.length;
   const withMeta = pivotAll.value.filter(r => !!modelsMeta.value[r.name]).length;
@@ -581,6 +594,8 @@ export function useData() {
     modelSlugIndex, modelSlug, benchSlugIndex, benchRankIndex,
     modelsMeta, metaFor, metaCoverage, supersededBy, isSuperseded, isOlder, isUnranked, releaseDateOf,
     archiveLinkFor,
+    archivedScoreFor,
+    archivedScoreTip,
     priceFor, valueFor, hfIdFor, hfUrlFor,
     availableAtFor, hasFreeListingFor, sellerCountFor, filterPriceFor,
     tiersMode, setTiersMode, gradeFor, gradeValueFor, gradeSpeedFor,

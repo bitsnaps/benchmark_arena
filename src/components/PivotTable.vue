@@ -35,7 +35,7 @@ const perPage = computed(() => (pageSize.value === 0
 // filter/tab changes reshape the list — land back on the first page
 watch(() => props.rows.length, () => { page.value = 1; });
 
-const { stats, coreBenchmarks, scoreForModel, avgForModel, clForModel, coveredCountForModel, rankOf, tierOf, benchThAttrs, isOlder, isUnranked, isCardRow, supersededBy, metaFor, releaseDateOf, priceFor, valueFor, hfIdFor, hfUrlFor, availableAtFor, hasFreeListingFor, archiveLinkFor, tiersMode, gradeFor, gradeValueFor, gradeSpeedFor, gradeBoundsOverall, gradeBoundsValue, modelSlug, vendorScoresFor } = useData();
+const { stats, coreBenchmarks, scoreForModel, avgForModel, clForModel, coveredCountForModel, rankOf, tierOf, benchThAttrs, isOlder, isUnranked, isCardRow, supersededBy, metaFor, releaseDateOf, priceFor, valueFor, hfIdFor, hfUrlFor, availableAtFor, hasFreeListingFor, archiveLinkFor, archivedScoreFor, archivedScoreTip, tiersMode, gradeFor, gradeValueFor, gradeSpeedFor, gradeBoundsOverall, gradeBoundsValue, modelSlug, vendorScoresFor } = useData();
 const { compareMode, compareRows, isSameModel, canCheck, showEci } = useLeaderboard();
 
 // Opacity bands from benchmark coverage + extra dimming for older versions
@@ -508,6 +508,13 @@ const limitedTitle = (row) =>
              any other gap keeps the plain dash. Icon-only per Ibrahim:
              the words live in the tooltip + aria-label -->
         <span v-if="props.row[b] !== null && props.row[b] !== undefined" :style="{ color: scoreColor(props.row[b]), fontWeight: 500 }" :title="isArenaFill(props.row, b) ? arenaFillTip(props.row) : undefined">{{ fmtScore(props.row[b]) }}<sup v-if="isArenaFill(props.row, b)" class="arena-fill-mark">†</sup></span>
+        <!-- stats-104: a source-removed cell with a shipped-history value
+             renders that last-known score DIMMED with a last-seen stamp
+             (plus the verified stats-49 link when one exists). The value is
+             never written into row cells, so it cannot enter Score, CL or
+             any aggregate — presentation only. Unranked rows keep the
+             stats-65 trim: plain title attr, no appended tooltip node. -->
+        <span v-else-if="archivedScoreFor(props.row, b)" class="arch-score" :title="archivedScoreTip(props.row, b)" :aria-label="archivedScoreTip(props.row, b)" @click.stop><span class="num" style="opacity:.5">{{ fmtScore(archivedScoreFor(props.row, b).value) }}</span><a v-if="archiveLinkFor(props.row, b)" class="arch-link" :href="archiveLinkFor(props.row, b)" target="_blank" rel="noopener noreferrer" aria-label="Verified archived page on the source" style="margin-left:.25rem" @click.stop><i class="fas fa-arrow-up-right-from-square" style="font-size:.62rem"></i></a></span>
         <!-- stats-49/stats-65: unranked rows keep the archived-page link as a
              PLAIN anchor (title attr, no appended tooltip node) — same href
              set, a fraction of the render weight -->

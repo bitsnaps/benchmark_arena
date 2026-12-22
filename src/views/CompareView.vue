@@ -21,7 +21,7 @@ const router = useRouter();
 
 const {
   benchmarks, pivotAll, modelSlugIndex, scoreForModel, clForModel, coveredCountForModel, rankMaps, tierOf, isCore,
-  stats, metaFor, metaCoverage, topClosed, topOpen, isOlder, archiveLinkFor,
+  stats, metaFor, metaCoverage, topClosed, topOpen, isOlder, archiveLinkFor, archivedScoreFor, archivedScoreTip,
   priceFor, valueFor, hasFreeListingFor,
   cardModels, isCardRow, isUnranked, vendorScoresFor,
   modelSlug,
@@ -352,8 +352,15 @@ const cmpGroups = computed(() => {
       // keeps the plain dash.
       cells: mk('high', (s) => {
         const v = s.row[b] ?? null;
+        // stats-104: a source-removed cell with a shipped-history value shows
+        // the last-known score dimmed + stamped — never ranked, the value
+        // stays out of every aggregate; the verified stats-49 link still
+        // attaches when one exists.
+        const a = v === null ? (archivedScoreFor(s.row, b) || null) : null;
         return {
-          num: v, main: fmtScore(v), color: scoreColor(v), bar: v,
+          num: v, main: a ? fmtScore(a.value) : fmtScore(v), color: scoreColor(v), bar: v,
+          dim: !!a,
+          tip: a ? archivedScoreTip(s.row, b) : null,
           arch: v === null ? archiveLinkFor(s.row, b) : null,
         };
       }, true),
@@ -546,7 +553,7 @@ const orUrl = (orId) => 'https://openrouter.ai/' + orId;
                 </div>
                 <a v-else-if="c.href" class="cmp-link mono" :href="c.href" target="_blank" rel="noopener">{{ c.main }} <i class="fas fa-arrow-up-right-from-square"></i></a>
                 <template v-else>
-                  <span class="cmp-main" :class="{ num: c.bar !== null && c.bar !== undefined }" :style="c.color ? { color: c.color } : null">{{ c.main }}<b-tooltip v-if="c.arch" :label="archTip" type="is-dark" multilined :delay="100" append-to-body><a class="arch-link" :href="c.arch" target="_blank" rel="noopener noreferrer" :aria-label="archTip" style="margin-left:.3rem" @click.stop><i class="fas fa-arrow-up-right-from-square"></i></a></b-tooltip></span>
+                  <span class="cmp-main" :class="{ num: c.bar !== null && c.bar !== undefined }" :style="c.dim ? { opacity: .55 } : (c.color ? { color: c.color } : null)" :title="c.tip || undefined">{{ c.main }}<b-tooltip v-if="c.arch" :label="c.tip || archTip" type="is-dark" multilined :delay="100" append-to-body><a class="arch-link" :href="c.arch" target="_blank" rel="noopener noreferrer" :aria-label="archTip" style="margin-left:.3rem" @click.stop><i class="fas fa-arrow-up-right-from-square"></i></a></b-tooltip></span>
                   <div v-if="c.bar !== null && c.bar !== undefined" class="bar cmp-bar"><i :style="{ width: barWidth(c.bar) }"></i></div>
                 </template>
                 <span v-if="c.sub" class="cmp-sub">{{ c.sub }}</span>

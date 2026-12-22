@@ -16,7 +16,7 @@ import { useLeaderboard } from '../stores/leaderboard.js';
 const route = useRoute();
 const router = useRouter();
 
-const { benchmarks, benchRankIndex, modelSlugIndex, modelSlug, avgForModel, scoreForModel, clForModel, rankMaps, rankOf, tierOf, isCore, stats, supersededBy, releaseDateOf, metaFor, priceFor, valueFor, hfIdFor, hfUrlFor, availableAtFor, archiveLinkFor, tiersMode, gradeFor, gradeBoundsOverall, vendorScoresFor } = useData();
+const { benchmarks, benchRankIndex, modelSlugIndex, modelSlug, avgForModel, scoreForModel, clForModel, rankMaps, rankOf, tierOf, isCore, stats, supersededBy, releaseDateOf, metaFor, priceFor, valueFor, hfIdFor, hfUrlFor, availableAtFor, archiveLinkFor, archivedScoreFor, archivedScoreTip, tiersMode, gradeFor, gradeBoundsOverall, vendorScoresFor } = useData();
 const { compareMode, compareRows } = useLeaderboard();
 
 // stats-49: the archived-page icon is wordless — this tooltip + the link's
@@ -376,7 +376,11 @@ function addToCompare() {
           {{ SHORT[b] || b }}
           <!-- stats-49: verified archived-page link where the source still
                publishes the model on its own page — icon-only per Ibrahim,
-               the tooltip + aria-label carry the words -->
+               the tooltip + aria-label carry the words.
+               stats-104: when shipped history holds a last-known score for
+               this removed cell it renders as a dimmed reference stamp —
+               excluded from Score/CL/averages by construction (meta-only). -->
+          <span v-if="archivedScoreFor(model, b)" class="cell-sub" style="margin-left:.4rem" :title="archivedScoreTip(model, b)" :aria-label="archivedScoreTip(model, b)">last known {{ fmtScore(archivedScoreFor(model, b).value) }} · {{ archivedScoreFor(model, b).last_seen }}</span>
           <b-tooltip v-if="archiveLinkFor(model, b)" :label="archTip" type="is-dark" multilined :delay="100" append-to-body>
             <a class="arch-link" :href="archiveLinkFor(model, b)" target="_blank" rel="noopener noreferrer" :aria-label="archTip"><i class="fas fa-arrow-up-right-from-square"></i></a>
           </b-tooltip>

@@ -905,6 +905,20 @@ const ok = (msg) => console.log('  ok:', msg);
   if (top > 30 && top < 320) ok(`deep link scrolled to the Score section (top=${Math.round(top)}px, navbar-clear)`);
   else fail(`deep link did not scroll to #score (top=${Math.round(top)}px)`);
 
+  // ── stats-104: archived-scores lane (dimmed last-known values) ──────────
+  // Conditional: the lane only renders where a source removed a cell whose
+  // shipped history holds a value. Structure is asserted when present; an
+  // archive-free snapshot must keep the lane silent, not fail.
+  const archCells = page.locator('.cov-table .arch-score');
+  const archN = await archCells.count();
+  if (archN > 0) {
+    const t = await archCells.first().getAttribute('title');
+    if (t && t.includes('Last known score') && t.includes('last seen')) ok(`archived-scores lane renders (${archN} dimmed cell(s), stamped tooltip)`);
+    else fail('archived cell tooltip missing the last-seen stamp: ' + t);
+  } else {
+    ok('archived-scores lane: no source-removed cell in this snapshot (lane correctly silent)');
+  }
+
   if (errors.length) fail('page errors: ' + errors.join(' | '));
   else ok('zero console/page errors');
 

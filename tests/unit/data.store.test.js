@@ -1037,3 +1037,45 @@ describe('stats-65: unranked single-source admissions', () => {
     }
   });
 });
+
+describe('stats-104: archived-scores lane (source-removed cells)', () => {
+  const ARCH_NAME = 'GPT-6 Astra'; // AA archived 57.0, last seen 2026-11-17
+  const archRow = () => d.pivotAll.value.find((r) => r.name === ARCH_NAME);
+
+  it('a source-removed cell keeps its last-known value in meta — and only in meta', () => {
+    const row = archRow();
+    expect(row, 'fixture model present in the doc').toBeTruthy();
+    const arch = d.archivedScoreFor(row, 'Artificial Analysis');
+    expect(arch).toBeTruthy();
+    expect(typeof arch.value).toBe('number');
+    expect(arch.last_seen).toMatch(/^\d{4}-\d{2}-\d{2}/);
+    // the live cell STAYS null — the archive never leaks into row cells
+    expect(row['Artificial Analysis'] ?? null).toBeNull();
+  });
+
+  it('archived values never move the Score math', () => {
+    const row = archRow();
+    // store Score must equal the independent cell-only mirror formula:
+    // any drift here means the archive leaked into ranking
+    expect(d.scoreForModel(row)).toBe(legacyScore(row));
+  });
+
+  it('tooltip discloses the stamp + the exclusion honestly', () => {
+    const tip = d.archivedScoreTip(archRow(), 'Artificial Analysis');
+    expect(tip).toContain('last seen');
+    expect(tip).toContain('excluded');
+  });
+
+  it('a live cell never carries an archived entry alongside it', () => {
+    let withArch = 0;
+    let live = 0;
+    for (const r of d.pivotAll.value) {
+      for (const [b] of Object.entries(d.metaFor(r)?.archived_scores ?? {})) {
+        withArch++;
+        if (r[b] !== null && r[b] !== undefined) live++;
+      }
+    }
+    expect(withArch).toBeGreaterThan(0);
+    expect(live).toBe(0);
+  });
+});

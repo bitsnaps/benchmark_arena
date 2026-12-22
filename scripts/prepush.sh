@@ -34,8 +34,14 @@ try_e2e () {
       return 0
     fi
     printf '%s\n' "$out"
-    if [ "$attempt" -lt 2 ] && printf '%s' "$out" | grep -q "Target crashed"; then
-      echo "  [prepush] Target-crash renderer flake — retrying once with fresh browser/preview"
+    # Retry only for PROCESS-level deaths: an explicit crash signature, or a
+    # failed invocation with NO assertion marker anywhere (a spec killed by
+    # the sandbox memory margin dies silently, zero output). Any run where a
+    # check actually failed (✗ / assertion output) and no crash occurred
+    # NEVER retries — no check can be bypassed by a flake.
+    if [ "$attempt" -lt 2 ] && { printf '%s' "$out" | grep -qE "Target crashed|Page crashed|Target closed" \
+        || ! printf '%s' "$out" | grep -q "✗"; }; then
+      echo "  [prepush] process-level e2e death (crash signature or silent kill) — retrying once with fresh browser/preview"
       pkill -f vite 2>/dev/null || true
       sleep 2
     else

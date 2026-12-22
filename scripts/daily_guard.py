@@ -353,6 +353,27 @@ def main():
         print(f"GUARD NOTE vendor lane {vendor_new} scored cards < HEAD {vendor_old} "
               f"(cards churned or extraction partial — non-fatal)")
 
+    # 4f. Archived-scores lane (stats-104, 2026-12-22): last-known scores for
+    #     cells a source permanently removed live in models_meta.archived_scores
+    #     (bake_archived_scores.py, derived from shipped git history). The lane
+    #     is presentation-only — values never enter row cells, so Score, CL,
+    #     averages, the value lens and every floor above are untouched by
+    #     construction. Visibility: entry count in the OK line; a one-run
+    #     explosion means a mass removal / upstream re-baseline event
+    #     (WARNING-soft, same tier as the stats-100 vendor-shape checks).
+    def _arch_entries(d):
+        return sum(len((v or {}).get("archived_scores") or {})
+                   for v in (d.get("models_meta") or {}).values())
+
+    arch_new, arch_old = _arch_entries(doc), _arch_entries(head)
+    if arch_old and arch_new - arch_old > max(30, int(r_new * 0.10)):
+        print(f"GUARD WARN archived-scores jumped {arch_old} -> {arch_new} entries "
+              f"in one run (mass removal — upstream re-baseline? history walk "
+              f"truncated? non-fatal, disclosed)")
+    if arch_new == 0:
+        print("GUARD WARN archived lane is empty — bake_archived_scores.py did "
+              "not run in this pipeline pass (non-fatal, disclosed)")
+
     # 5. report summary (agent pastes this into the Discord update)
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     fresh = 0
@@ -370,7 +391,7 @@ def main():
         f"GUARD OK rows={r_new} ranked (+{n_unranked} unranked) (HEAD {r_old}) meta={len(mm)} "
         f"aa_ttft={tt_new} created={cr_new} modalities={mod_new} eci={eci_new} "
         f"arena={arena_new} card={len(doc.get('card_models') or [])} "
-        f"vendor={vendor_new} "
+        f"vendor={vendor_new} archived={arch_new} "
         f"approx_new_7d={fresh} ts={ts}"
     )
 

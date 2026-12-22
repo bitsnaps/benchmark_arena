@@ -33,11 +33,18 @@ for (const r of rows) {
 }
 check('no formatting-variant duplicate rows', dupes.length === 0, dupes.slice(0, 3).join('; '));
 
-// stats-78: Qwen2.5 Coder fold graduated, hyphen variant gone
+// stats-78: Qwen2.5 Coder fold graduated, hyphen variant gone.
+// stats-105: the ranked clause reads the shipped snapshot honestly —
+// upstream source-loss may drop the fold to stats-65 unranked (2026-12-22
+// doc: Arena-only fresh core after AA/BenchLM removals). What must never
+// return is a variant row or a bare unexplained gap: an unranked fold
+// only passes with a stats-104 archived entry proving the missing cells
+// are source-removals, not data rot.
 const qwen = rows.filter(r => /qwen2\.?5/i.test(r.name || '') && /coder/i.test(r.name) && /32b/i.test(r.name));
-check('Qwen2.5 Coder single row, ranked',
-      qwen.length === 1 && qwen[0].name === 'Qwen2.5 Coder 32B Instruct' && !qwen[0].unranked,
-      qwen.map(r => `${r.name}(unranked=${!!r.unranked})`).join('; ') || 'absent');
+check('Qwen2.5 Coder single row, fold intact (ranked or archived-unranked)',
+      qwen.length === 1 && qwen[0].name === 'Qwen2.5 Coder 32B Instruct'
+        && (!qwen[0].unranked || Object.keys((meta[qwen[0].name] || {}).archived_scores || {}).length > 0),
+      qwen.map(r => `${r.name}(unranked=${!!r.unranked},archived=${!!(meta[r.name] || {}).archived_scores})`).join('; ') || 'absent');
 
 // stats-62: no live row may carry the registry-only flag
 const flagged = rows.filter(r => (meta[r.name] || {}).no_bench_coverage).map(r => r.name);

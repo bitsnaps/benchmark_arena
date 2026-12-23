@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "kinds": [
     "first-party",
     "cloud",
@@ -2222,6 +2222,13 @@
           "cache": 0.007,
           "ctx": 1048576,
           "name": "DeepSeek: DeepSeek V4.1 Flash 1017"
+        },
+        {
+          "id": "mistral/deepseek-v4-1-flash-1214",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.007,
+          "ctx": 1048576
         },
         {
           "id": "mistral/mistral-large-2512",
@@ -12129,6 +12136,21 @@
           "ctx": 1000000
         },
         {
+          "id": "vertex_ai/claude-sonnet-5-6",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000,
+          "name": "Anthropic: Claude Sonnet 5.6"
+        },
+        {
+          "id": "vertex_ai/claude-sonnet-5-6@default",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
           "id": "vertex_ai/claude-sonnet-5@default",
           "in": 2.0,
           "out": 10.0,
@@ -12257,6 +12279,21 @@
         },
         {
           "id": "vertex_ai/claude-opus-5-5@default",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "vertex_ai/claude-opus-5-6",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000,
+          "name": "Anthropic: Claude Opus 5.6"
+        },
+        {
+          "id": "vertex_ai/claude-opus-5-6@default",
           "in": 4.0,
           "out": 20.0,
           "cache": 0.2,
@@ -13626,6 +13663,13 @@
           "ctx": 500000
         },
         {
+          "id": "databricks/system.ai.gemini-helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
           "id": "databricks/databricks-gemini-2-5-pro",
           "in": 1.25,
           "out": 10.0,
@@ -13680,6 +13724,13 @@
           "out": 10.0,
           "cache": 0.2,
           "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-5-6",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
         },
         {
           "id": "databricks/databricks-gemini-3-5-flash",
@@ -13763,14 +13814,14 @@
           "in": 3.0,
           "out": 15.0,
           "cache": 0.3,
-          "ctx": 1000000
+          "ctx": 1048576
         },
         {
           "id": "databricks/system.ai.kimi-k3",
           "in": 3.0,
           "out": 15.0,
           "cache": 0.3,
-          "ctx": 1000000
+          "ctx": 1048576
         },
         {
           "id": "databricks/system.ai.gemini-4-neon",
@@ -13788,6 +13839,13 @@
         },
         {
           "id": "databricks/databricks-claude-opus-5-5",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-5-6",
           "in": 4.0,
           "out": 20.0,
           "cache": 0.2,
@@ -15293,6 +15351,13 @@
           "ctx": 1048576
         },
         {
+          "id": "fireworks_ai/accounts/fireworks/routers/minimax-m3p1-flash-spot",
+          "in": 0.075,
+          "out": 0.3,
+          "cache": 0.0075,
+          "ctx": 1048576
+        },
+        {
           "id": "fireworks_ai/accounts/fireworks/models/chronos-hermes-13b-v2",
           "in": 0.2,
           "out": 0.2,
@@ -15851,13 +15916,6 @@
           "ctx": 1048576
         },
         {
-          "id": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-ultrafast",
-          "in": 0.15,
-          "out": 0.5,
-          "cache": 0.03,
-          "ctx": 1048576
-        },
-        {
           "id": "fireworks_ai/accounts/fireworks/routers/glm-flash-latest",
           "in": 0.15,
           "out": 0.5,
@@ -16225,6 +16283,13 @@
           "cache": 0.06,
           "ctx": 512000,
           "name": "MiniMax: MiniMax M3"
+        },
+        {
+          "id": "fireworks_ai/accounts/fireworks/routers/glm-5p3-flash-ultrafast",
+          "in": 0.375,
+          "out": 1.25,
+          "cache": 0.075,
+          "ctx": 1048576
         },
         {
           "id": "fireworks_ai/accounts/fireworks/models/code-llama-34b",
@@ -17446,8 +17511,7 @@
           "in": 0.06,
           "out": 0.18,
           "cache": 0.012,
-          "ctx": 131072,
-          "name": "inclusionAI: Ling 3.0 Flash"
+          "ctx": 131072
         },
         {
           "id": "deepinfra/Qwen/Qwen3.5-9B",
@@ -17461,8 +17525,7 @@
           "in": 0.05,
           "out": 0.2,
           "cache": 0.025,
-          "ctx": 262144,
-          "name": "NVIDIA: Nemotron 3 Nano 30B A3B"
+          "ctx": 262144
         },
         {
           "id": "deepinfra/deepseek-ai/DeepSeek-V4-Flash",
@@ -18410,8 +18473,7 @@
           "in": 0.06,
           "out": 0.18,
           "cache": 0.012,
-          "ctx": 262144,
-          "name": "inclusionAI: Ling 3.0 Flash"
+          "ctx": 262144
         },
         {
           "id": "novita/inclusionai/ling-3.0-flash-fast",
@@ -18424,8 +18486,7 @@
           "id": "novita/nvidia/nemotron-3-nano-30b-a3b",
           "in": 0.05,
           "out": 0.2,
-          "ctx": 262144,
-          "name": "NVIDIA: Nemotron 3 Nano 30B A3B"
+          "ctx": 262144
         },
         {
           "id": "novita/nousresearch/hermes-2-pro-llama-3-8b",
@@ -21561,8 +21622,7 @@
           "in": 1.0,
           "out": 3.0,
           "cache": 0.2,
-          "ctx": 131072,
-          "name": "Nous: Hermes 4 405B"
+          "ctx": 131072
         },
         {
           "id": "nebius/meta-llama/Meta-Llama-3.1-405B-Instruct",
@@ -22185,7 +22245,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 172
+      "edge_rtt_ms": 171
     },
     {
       "id": "cloudflare-workers-ai",
@@ -24099,6 +24159,14 @@
           "free": true
         },
         {
+          "id": "particle-ai/particle-1:free",
+          "name": "Particle AI: Particle-1 (free)",
+          "in": 0.0,
+          "out": 0.0,
+          "ctx": 1048576,
+          "free": true
+        },
+        {
           "id": "prime-intellect/intellect-4:free",
           "name": "Prime Intellect: INTELLECT-4 (free)",
           "in": 0.0,
@@ -24112,14 +24180,6 @@
           "in": 0.0,
           "out": 0.0,
           "ctx": 262144,
-          "free": true
-        },
-        {
-          "id": "scaledown/toolcall-fast:free",
-          "name": "ScaleDown: Toolcall Fast (free)",
-          "in": 0.0,
-          "out": 0.0,
-          "ctx": 100000,
           "free": true
         },
         {
@@ -24174,14 +24234,6 @@
           "in": 0.029,
           "out": 0.03,
           "ctx": 131072
-        },
-        {
-          "id": "inclusionai/ling-3.0-flash",
-          "name": "inclusionAI: Ling 3.0 Flash",
-          "in": 0.021,
-          "out": 0.063,
-          "cache": 0.0042,
-          "ctx": 262144
         },
         {
           "id": "google/gemma-3-4b-it",
@@ -24337,6 +24389,14 @@
           "ctx": 128000
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+          "in": 0.039,
+          "out": 0.149,
+          "cache": 0.002,
+          "ctx": 1048576
+        },
+        {
           "id": "gryphe/mythomax-l2-13b",
           "name": "MythoMax 13B",
           "in": 0.08,
@@ -24459,14 +24519,6 @@
           "ctx": 1048576
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-          "in": 0.045,
-          "out": 0.196,
-          "cache": 0.002,
-          "ctx": 1048576
-        },
-        {
           "id": "google/gemma-4-26b-a4b-it",
           "name": "Google: Gemma 4 26B A4B ",
           "in": 0.0638,
@@ -24534,14 +24586,6 @@
           "in": 0.15,
           "out": 0.15,
           "cache": 0.015,
-          "ctx": 262144
-        },
-        {
-          "id": "nvidia/nemotron-3-nano-30b-a3b",
-          "name": "NVIDIA: Nemotron 3 Nano 30B A3B",
-          "in": 0.06,
-          "out": 0.24,
-          "cache": 0.012,
           "ctx": 262144
         },
         {
@@ -24784,7 +24828,7 @@
           "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
           "in": 0.034,
           "out": 0.46,
-          "cache": 0.009,
+          "cache": 0.012,
           "ctx": 1048576
         },
         {
@@ -24792,7 +24836,7 @@
           "name": "DeepSeek: DeepSeek Flash Latest",
           "in": 0.034,
           "out": 0.46,
-          "cache": 0.009,
+          "cache": 0.012,
           "ctx": 1048576
         },
         {
@@ -25146,14 +25190,6 @@
           "ctx": 1024000
         },
         {
-          "id": "qwen/qwen3.5-35b-a3b",
-          "name": "Qwen: Qwen3.5-35B-A3B",
-          "in": 0.065,
-          "out": 0.75,
-          "cache": 0.0325,
-          "ctx": 262144
-        },
-        {
           "id": "deepseek/deepseek-v4-flash-vision-exp",
           "name": "DeepSeek: DeepSeek V4 Flash Vision Exp",
           "in": 0.2156,
@@ -25256,6 +25292,14 @@
           "ctx": 524288
         },
         {
+          "id": "qwen/qwen3.5-35b-a3b",
+          "name": "Qwen: Qwen3.5-35B-A3B",
+          "in": 0.15,
+          "out": 1.0,
+          "cache": 0.05,
+          "ctx": 262144
+        },
+        {
           "id": "qwen/qwen3.7-plus:batch",
           "name": "Qwen: Qwen3.7 Plus (batch)",
           "in": 0.23,
@@ -25269,6 +25313,13 @@
           "out": 0.975,
           "cache": 0.039,
           "ctx": 1000000
+        },
+        {
+          "id": "qwen/qwen3-next-80b-a3b-instruct",
+          "name": "Qwen: Qwen3 Next 80B A3B Instruct",
+          "in": 0.09,
+          "out": 1.1,
+          "ctx": 262144
         },
         {
           "id": "deepseek/deepseek-chat-v3.1",
@@ -25309,14 +25360,6 @@
           "out": 0.9,
           "cache": 0.05,
           "ctx": 131072
-        },
-        {
-          "id": "qwen/qwen3-next-80b-a3b-instruct",
-          "name": "Qwen: Qwen3 Next 80B A3B Instruct",
-          "in": 0.1,
-          "out": 1.1,
-          "cache": 0.07,
-          "ctx": 262144
         },
         {
           "id": "deepseek/deepseek-chat-v3-0324",
@@ -25667,14 +25710,6 @@
           "ctx": 1048576
         },
         {
-          "id": "amazon/ergo-1.0:batch",
-          "name": "Amazon Ergo (batch)",
-          "in": 0.45,
-          "out": 1.35,
-          "cache": 0.015,
-          "ctx": 1048576
-        },
-        {
           "id": "cohere/command-a-plus",
           "name": "Cohere: Command A+",
           "in": 0.3,
@@ -25689,6 +25724,14 @@
           "out": 1.0,
           "cache": 0.4,
           "ctx": 128000
+        },
+        {
+          "id": "amazon/ergo-1.0:batch",
+          "name": "Amazon Ergo (batch)",
+          "in": 0.448,
+          "out": 1.357,
+          "cache": 0.015,
+          "ctx": 1048576
         },
         {
           "id": "qwen/qwen3.5-plus-02-15",
@@ -26185,14 +26228,6 @@
           "ctx": 300000
         },
         {
-          "id": "nousresearch/hermes-4-405b",
-          "name": "Nous: Hermes 4 405B",
-          "in": 1.0,
-          "out": 3.0,
-          "cache": 0.2,
-          "ctx": 131072
-        },
-        {
           "id": "relace/relace-search",
           "name": "Relace: Relace Search",
           "in": 1.0,
@@ -26262,6 +26297,14 @@
           "out": 3.75,
           "cache": 0.075,
           "ctx": 65536
+        },
+        {
+          "id": "google/gemini-nano-banana-3:batch",
+          "name": "Google: Nano Banana 3 (batch)",
+          "in": 0.75,
+          "out": 3.75,
+          "cache": 0.075,
+          "ctx": 131072
         },
         {
           "id": "mistralai/mistral-medium-3-5:batch",
@@ -26447,6 +26490,14 @@
         {
           "id": "anthropic/claude-sonnet-5.5:batch",
           "name": "Anthropic: Claude Sonnet 5.5 (batch)",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.05,
+          "ctx": 1000000
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.6:batch",
+          "name": "Anthropic: Claude Sonnet 5.6 (batch)",
           "in": 1.0,
           "out": 5.0,
           "cache": 0.05,
@@ -26908,6 +26959,14 @@
         {
           "id": "anthropic/claude-opus-5.5:batch",
           "name": "Anthropic: Claude Opus 5.5 (batch)",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
+          "id": "anthropic/claude-opus-5.6:batch",
+          "name": "Anthropic: Claude Opus 5.6 (batch)",
           "in": 2.0,
           "out": 10.0,
           "cache": 0.1,
@@ -27523,14 +27582,6 @@
           "ctx": 1050000
         },
         {
-          "id": "openai/gpt-5.6-sol",
-          "name": "OpenAI: GPT-5.6 Sol",
-          "in": 5.0,
-          "out": 30.0,
-          "cache": 0.5,
-          "ctx": 1050000
-        },
-        {
           "id": "openai/gpt-5.6-sol-pro",
           "name": "OpenAI: GPT-5.6 Sol Pro",
           "in": 5.0,
@@ -27561,6 +27612,14 @@
           "out": 30.0,
           "cache": 0.5,
           "ctx": 1000000
+        },
+        {
+          "id": "openai/gpt-5.6-sol",
+          "name": "OpenAI: GPT-5.6 Sol",
+          "in": 5.5,
+          "out": 33.0,
+          "cache": 0.55,
+          "ctx": 1050000
         },
         {
           "id": "anthropic/claude-opus-4.1:batch",
@@ -29265,7 +29324,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 478
+      "edge_rtt_ms": 220
     },
     {
       "id": "opencode-zen",
@@ -30315,7 +30374,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 475
+      "edge_rtt_ms": 727
     },
     {
       "id": "poe",
@@ -31156,7 +31215,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 300
+      "edge_rtt_ms": 596
     },
     {
       "id": "vercel-ai-gateway",

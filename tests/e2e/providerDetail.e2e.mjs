@@ -254,7 +254,9 @@ const MOCK_V2 = JSON.stringify({ object: 'list', data: [
   if (missing.includes('Provider not found')) ok('bogus id lands on the not-found state');
   else fail('not-found state missing: ' + missing.slice(0, 80));
 
-  // ── 11. toolbar Refresh all (stats-106 hard re-fetch of BOTH snapshots) ──
+  // ── 11. toolbar Refresh all (stats-106 hard re-fetch of BOTH snapshots;
+  //        stats-107 extends it to the My providers tab with a bulk
+  //        listing re-sync) ──
   // stats-106 upgraded stats-66's catalog bust to the benchmark document too:
   // one click re-fetches providers.json?cb=… AND benchmark_results.json.
   const reqPromise = page.waitForRequest(/providers\.json\?cb=/, { timeout: 8000 }).catch(() => null);
@@ -274,12 +276,34 @@ const MOCK_V2 = JSON.stringify({ object: 'list', data: [
   await page.waitForTimeout(800);
   if (await page.locator('.prov-card').count()) ok('catalog still renders after the refresh');
   else fail('catalog went blank after refresh');
-  // hidden on the My providers tab (its data is the user's own listings)
+  // stats-107: Refresh all now works ON the My providers tab too — visible
+  // there, and the same click bulk re-syncs every fetch-mode listing (the
+  // panel watches the store's mineResyncSeq counter); paste-mode gateways
+  // stay manual and are counted in the honest status note. The Mock Gateway
+  // added in section 8 is fetch-mode, so the bulk path hits the live mock.
   await page.click('.tabs li a:has-text("My providers")');
-  await page.waitForTimeout(300);
-  if (!(await page.locator('[aria-label="Refresh all data"]').isVisible().catch(() => false)))
-    ok('refresh-all hidden on the My providers tab');
-  else fail('refresh-all should be hidden on My providers');
+  await page.waitForSelector('.mp-card', { timeout: 10000 });
+  if (await page.locator('[aria-label="Refresh all data"]').isVisible().catch(() => false))
+    ok('stats-107: Refresh all is present on the My providers tab');
+  else fail('Refresh all missing on My providers');
+  const mineBenchReqPromise = page.waitForRequest(/benchmark_results\.json/, { timeout: 8000 }).catch(() => null);
+  const mockReqPromise = page.waitForRequest(/mock\.example\/v1\/models/, { timeout: 8000 }).catch(() => null);
+  await page.click('[aria-label="Refresh all data"]');
+  const mineBenchReq = await mineBenchReqPromise;
+  if (mineBenchReq) ok('the mine-tab click re-fetched the benchmark snapshot too');
+  else fail('no benchmark re-fetch on the mine tab');
+  const bulkReq = await mockReqPromise;
+  if (!bulkReq) fail('bulk re-sync did not hit the provider endpoint');
+  // the note appears only after the re-fetch settled — the mock call count
+  // is final by then (the route handler runs at interception, a tick after
+  // waitForRequest resolves, so the count is read AFTER the note)
+  await page.waitForSelector('.mp-msg', { timeout: 10000 });
+  const bulkNote = (await page.locator('.mp-msg').innerText()).replace(/\s+/g, ' ');
+  if (bulkNote.includes('re-fetched 1 of 1') && bulkNote.includes('paste-mode'))
+    ok('honest bulk note: ' + bulkNote.slice(0, 92) + '…');
+  else fail('bulk note unexpected: ' + bulkNote);
+  if (mockCalls >= 3) ok(`bulk re-sync re-read the fetch-mode listing (mock call ${mockCalls})`);
+  else if (bulkReq) fail(`bulk re-sync endpoint not hit (mockCalls=${mockCalls})`);
 
   // ── 12. console clean ──
   if (!errors.length) ok('console clean');

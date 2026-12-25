@@ -172,10 +172,67 @@ function keptKey(prev, p) {
 // ── Derived ───────────────────────────────────────────────────────────
 const hasAny = computed(() => (providers.value || []).length > 0);
 
+// ── stats-107: per-card fold state (UI cosmetics, NOT provider data) ──
+// Lives beside the store because BOTH renderers need the same state: the
+// My Providers panel (the card headers) and the Providers page toolbar
+// (Expand/Collapse all drive this level too — Ibrahim: collapse should
+// leave "only providers name with some stats"). Persisted under its OWN
+// key — cosmetics never enter the versioned provider payload, so
+// export/import/clear-all stay untouched by them.
+export const MINE_FOLDS_KEY = 'arena.providers.mine-cards';
+const mineFolded = ref(new Set());
+try {
+  const savedFolds = JSON.parse((typeof window !== 'undefined' && window.localStorage)
+    ? (window.localStorage.getItem(MINE_FOLDS_KEY) || '[]') : '[]');
+  if (Array.isArray(savedFolds)) mineFolded.value = new Set(savedFolds.map(String));
+} catch { /* corrupt storage → start expanded, never throw */ }
+
+function persistFolds() {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage)
+      window.localStorage.setItem(MINE_FOLDS_KEY, JSON.stringify([...mineFolded.value]));
+  } catch { /* private mode / quota — session-only */ }
+}
+
+export function toggleMineCard(id) {
+  const next = new Set(mineFolded.value);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  mineFolded.value = next;
+  persistFolds();
+}
+
+// Fold every CURRENT provider (also prunes stale ids of deleted ones) —
+// the toolbar's Collapse all. Zero providers → an empty set, so the
+// all-collapsed state stays vacuously true on a fresh browser and the
+// button's disabled logic never changes shape for existing users.
+export function foldAllMineCards() {
+  mineFolded.value = new Set((providers.value || []).map(p => p.id));
+  persistFolds();
+}
+
+export function unfoldAllMineCards() {
+  mineFolded.value = new Set();
+  persistFolds();
+}
+
+// stats-107: bulk re-sync in-flight flag — the panel's resyncAll() sets it
+// so the page toolbar's Refresh all spinner covers the listing re-fetches
+// too (the snapshots reload in the view; the listings reload here).
+const mineSyncingAll = ref(false);
+
+// stats-107: toolbar → panel signal. The view's Refresh all increments this
+// counter when the My providers tab is active; the panel watches it and runs
+// its bulk re-sync. (A template ref across Buefy's tab-item slot proved
+// unreliable — the counter rides the same module singleton instead.)
+const mineResyncSeq = ref(0);
+
 export function useMyProviders() {
   return {
     providers, hasAny, hasAnyKey, ensureMyProvidersLoaded,
     addProvider, updateProvider, removeProvider, clearAll,
     setModels, setError, exportPayload, importPayload,
+    mineFolded, toggleMineCard, foldAllMineCards, unfoldAllMineCards,
+    mineSyncingAll, mineResyncSeq,
   };
 }

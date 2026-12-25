@@ -48,6 +48,9 @@ const {
   providers, ensureMyProvidersLoaded,
   addProvider, updateProvider, removeProvider, clearAll,
   setModels, setError, exportPayload, importPayload, hasAnyKey,
+  // stats-107: the shared fold state + bulk-sync flag (the page toolbar's
+  // Expand/Collapse all and Refresh all drive this panel through them)
+  mineFolded, toggleMineCard, mineSyncingAll, mineResyncSeq,
 } = useMyProviders();
 const { ensureLoaded, loading, rawData, pivotAll, modelsMeta, scoreForModel, clForModel, priceFor, isOlder, isUnranked, modelSlug } = useData();
 
@@ -198,6 +201,52 @@ async function resync(p) {
   }
 }
 
+// ── stats-107: bulk re-sync — the toolbar's Refresh all on this tab ───
+// One click re-pours every fetch-mode listing through the SAME
+// fetchListing/setModels/setError path the per-card button uses, then
+// reports an honest summary. Paste-mode gateways stay manual by design
+// (the key never enters the app unless the user pastes it) — they are
+// counted in the status note, never silently skipped. The snapshot
+// reload itself happens in the view; the two flags below keep BOTH
+// spinners honest while the listings re-fetch.
+async function resyncAll() {
+  if (busy.value) return; // a resync (single or bulk) is already in flight
+  const list = (providers.value || []).filter(p => p.mode !== 'paste');
+  const pasteN = (providers.value || []).length - list.length;
+  if (!list.length) {
+    note(pasteN
+      ? `${pasteN} paste-mode provider${pasteN === 1 ? '' : 's'} kept out of the bulk refresh — paste mode has nothing to re-fetch; use each card's "Paste fresh" button.`
+      : 'No providers to refresh yet — add one first.');
+    return;
+  }
+  busy.value = true;           // every card's refresh button spins along
+  mineSyncingAll.value = true; // the page toolbar's Refresh all spinner
+  let okN = 0, failN = 0;
+  try {
+    for (const p of list) {
+      try {
+        const parsed = await fetchListing(p);
+        setModels(p.id, parsed.models);
+        okN++;
+      } catch (e) {
+        setError(p.id, e.message || String(e));
+        failN++;
+      }
+    }
+  } finally {
+    busy.value = false;
+    mineSyncingAll.value = false;
+  }
+  note([
+    `re-fetched ${okN} of ${list.length} listing${list.length === 1 ? '' : 's'}`,
+    failN ? `${failN} failed — the red note on each failed card says why` : '',
+    pasteN ? `${pasteN} paste-mode provider${pasteN === 1 ? '' : 's'} skipped (manual paste only)` : '',
+  ].filter(Boolean).join(' · ') + '.');
+}
+// The toolbar's Refresh all signals through the store counter (stats-107) —
+// it increments mineResyncSeq when this tab is active; run the bulk resync.
+watch(mineResyncSeq, () => { resyncAll(); });
+
 // ── stats-51: custom pricing keys — live preview + dry-run check ─────
 // The preview is the honesty anchor: it shows EXACTLY what the parser
 // will extract, before any commit (Ibrahim: check before Fetch & Add).
@@ -315,17 +364,30 @@ const cards = computed(() => {
     .map(p => {
       const matched = matchedRows(p);
       const unlisted = unlistedRows(p);
-      if (!term) return { p, matched, unlisted, browse: false };
+      // stats-107: header stats — the folded one-line index still carries
+      // the match ratio (the same numbers the match banner shows unfolded)
+      const stats = catalogIndex.value ? matchOf(p).stats : null;
+      const nonChat = nonChatCount(p);
+      if (!term) return { p, matched, unlisted, stats, nonChat, browse: false };
       const browse = lo(p.label).includes(term) || lo(p.baseUrl).includes(term);
       return {
         p,
         matched: browse ? matched : matched.filter(r => lo(r.name).includes(term) || lo(r.key).includes(term)),
         unlisted: browse ? unlisted : unlisted.filter(r => lo(r.key).includes(term)),
+        stats,
+        nonChat,
         browse,
       };
     })
     .filter(c => !term || c.browse || c.matched.length || c.unlisted.length);
 });
+
+// ── stats-107: per-card fold — header-only one-line index ─────────────
+// The page toolbar's Expand/Collapse all drive this level too (shared
+// store state, persisted per device). An active search force-expands so
+// matches are never hidden — header clicks keep writing to the store, so
+// the choice applies once the search clears (the tab-1 card contract).
+const cardOpen = (id) => (searchTerm.value ? true : !mineFolded.value.has(id));
 
 // ── Post-sync intent question (one optional nudge, never a gate) ─────
 function setIntent(p, intent) { updateProvider(p.id, { intent }); }
@@ -441,15 +503,28 @@ function fmtSync(ts) {
       No provider rows match the search — clear the box above to see everything again.
     </p>
 
-    <div v-for="c in cards" :key="c.p.id" class="panel-lab mp-card">
+    <div v-for="c in cards" :key="c.p.id" class="panel-lab mp-card" :class="{ 'is-folded': !cardOpen(c.p.id) }">
       <header class="mp-card-head">
-        <div class="mp-id">
-          <h2 class="mp-name">{{ c.p.label }}</h2>
-          <div class="mp-meta">
-            <span v-if="c.p.baseUrl" class="mp-url">{{ c.p.baseUrl }}</span>
-            <span class="chip chip-quiet">{{ (c.p.models || []).length }} models</span>
-            <span class="chip chip-quiet">{{ fmtSync(c.p.lastSyncAt) }}</span>
-            <span v-if="c.p.intent" class="chip chip-quiet">focus: {{ INTENT_LABELS[c.p.intent] || c.p.intent }}</span>
+        <!-- stats-107: the identity block folds the card — chevron + name +
+             stat chips (models, matched ratio, sync, focus) — so the
+             toolbar's Collapse all leaves a header-only index. The action
+             buttons stay OUTSIDE the toggle; an active search force-expands
+             (see cardOpen). -->
+        <div class="mp-id mp-fold-head" role="button" tabindex="0"
+          :aria-expanded="cardOpen(c.p.id)"
+          :aria-label="(cardOpen(c.p.id) ? 'Collapse ' : 'Expand ') + c.p.label"
+          @click="toggleMineCard(c.p.id)" @keydown.enter.prevent="toggleMineCard(c.p.id)">
+          <i class="fas prov-chevron" :class="cardOpen(c.p.id) ? 'fa-chevron-down' : 'fa-chevron-right'"></i>
+          <div class="mp-id-main">
+            <h2 class="mp-name">{{ c.p.label }}</h2>
+            <div class="mp-meta">
+              <span v-if="c.p.baseUrl" class="mp-url">{{ c.p.baseUrl }}</span>
+              <span class="chip chip-quiet">{{ (c.p.models || []).length }} models</span>
+              <span v-if="c.stats" class="chip chip-quiet"
+                :title="'Chat models matched the arena catalog — read-only mirror; the same numbers the match banner carries'">{{ c.stats.matched }}/{{ c.stats.total }} matched</span>
+              <span class="chip chip-quiet">{{ fmtSync(c.p.lastSyncAt) }}</span>
+              <span v-if="c.p.intent" class="chip chip-quiet">focus: {{ INTENT_LABELS[c.p.intent] || c.p.intent }}</span>
+            </div>
           </div>
         </div>
         <div class="mp-actions-row">
@@ -468,6 +543,8 @@ function fmtSync(ts) {
         </div>
       </header>
 
+      <!-- stats-107: everything below the header folds with the card -->
+      <div v-show="cardOpen(c.p.id)" class="mp-card-body">
       <p v-if="c.p.lastError" class="mp-err" role="alert">{{ c.p.lastError }}</p>
 
       <div v-if="c.p.lastSyncAt && !c.p.intent && !c.p.intentDismissed" class="mp-intent"
@@ -486,9 +563,9 @@ function fmtSync(ts) {
       <template v-else-if="catalogIndex">
         <div class="mp-banner-row">
           <p class="mp-banner" role="status">
-            <strong>{{ matchOf(c.p).stats.matched }} of {{ matchOf(c.p).stats.total }}</strong> chat models matched the arena catalog
-            <template v-if="nonChatCount(c.p)">
-              · {{ nonChatCount(c.p) }} non-chat (image / embedding) models tagged in the Unlisted table
+            <strong>{{ c.stats.matched }} of {{ c.stats.total }}</strong> chat models matched the arena catalog
+            <template v-if="c.nonChat">
+              · {{ c.nonChat }} non-chat (image / embedding) models tagged in the Unlisted table
             </template>
           </p>
           <!-- stats-66: the refresh lives ON the data — one request re-pours
@@ -591,6 +668,7 @@ function fmtSync(ts) {
           </b-table>
         </b-collapse>
       </template>
+      </div>
     </div>
 
     <b-modal v-model="modalOpen" :width="560" aria-role="dialog" aria-label="Provider form">
@@ -696,6 +774,22 @@ function fmtSync(ts) {
 .mp-empty ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--ink-2, #556); }
 .mp-card { display: flex; flex-direction: column; gap: 12px; padding: 1.2rem; }
 .mp-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+/* stats-107: the identity block is the fold toggle — chevron + name + stat
+   chips; hover/focus match the tab-1 card-head affordance (.prov-* family) */
+.mp-fold-head {
+  display: flex; align-items: flex-start; gap: .5rem;
+  flex: 1 1 auto; min-width: 0;
+  cursor: pointer; user-select: none;
+  border-radius: 8px; padding: .2rem .5rem; margin: -.2rem -.5rem 0;
+}
+.mp-fold-head:hover { background: rgba(139, 156, 255, 0.06); }
+.mp-fold-head:focus-visible { outline: 1px solid rgba(139, 156, 255, 0.55); }
+.mp-fold-head .prov-chevron { margin-top: .35em; }
+.mp-id-main { min-width: 0; }
+.mp-card.is-folded { padding: .6rem 1.2rem; }
+/* stats-107: the body keeps the card's old flex rhythm (one 12px gap
+   between siblings) so unfolding renders exactly as before the fold */
+.mp-card-body { display: flex; flex-direction: column; gap: 12px; }
 .mp-name { margin: 0; font-size: 1.05em; }
 .mp-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .mp-url { font-family: ui-monospace, monospace; font-size: 0.86em; color: var(--ink-2, #556); }

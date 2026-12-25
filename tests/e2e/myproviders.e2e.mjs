@@ -7,7 +7,10 @@
 // re-derives the score independently of benchScale.js), variant chips,
 // non-chat toggle, shared search scoping, the stats-38 "my gateways"
 // Compare-pivot overlay (priced headline / honest dash / absent dot / SKU
-// tooltip / toggle persistence), persistence across reload, clear-all, and
+// tooltip / toggle persistence), persistence across reload, clear-all, the
+// stats-107 toolbar integration (per-card folds driven by Expand/Collapse
+// all with a header-stats one-line index, search force-expand, and the
+// Refresh all bulk re-sync that reports paste-mode skips honestly), and
 // a clean console.
 // Runs under tests/run-e2e.mjs (vite preview on 4173, base /benchmark_arena/).
 import { chromium } from 'playwright';
@@ -405,6 +408,71 @@ const SOL_FIXTURE = JSON.stringify({
   // back to the panel for the persistence + clear-all steps
   await page.click('.tabs li a:has-text("My providers")');
   await page.waitForSelector('.mp-card', { timeout: 10000 });
+
+  // ── 8f. stats-107: the My providers tab answers the page toolbar ──────
+  // Expand/Collapse all now drive these cards (fold to a header-only index:
+  // name + stat chips, tables hidden), Refresh all works here too (bulk
+  // re-sync of every fetch-mode listing; paste-mode ones stay manual and
+  // are reported honestly), and an active search force-expands so matches
+  // are never hidden. Both cards here are paste-mode — that's the honest
+  // bulk-refresh branch this fixture can exercise without a network mock.
+  if (await page.locator('button:has-text("Refresh all")').count())
+    ok('stats-107: the toolbar "Refresh all" is present on the My providers tab');
+  else fail('Refresh all missing on the My providers tab');
+
+  const unoHead = page.locator('.mp-fold-head', { hasText: 'UnoRouter Example' });
+  // per-card fold: header stays (name + chips), tables hide, aria flips
+  await unoHead.click();
+  await page.waitForTimeout(250);
+  const unoCard = page.locator('.mp-card', { hasText: 'UnoRouter Example' });
+  const unoTables = await unoCard.locator('.mp-table:visible').count();
+  const unoAria = await unoHead.getAttribute('aria-expanded');
+  if (unoTables === 0 && unoAria === 'false')
+    ok('card fold hides the tables while the header keeps name + stats');
+  else fail(`card fold: tables=${unoTables} aria="${unoAria}"`);
+  if ((await unoHead.innerText()).includes('matched'))
+    ok('folded header still carries the matched-ratio chip');
+  else fail('matched chip missing from the folded header');
+
+  // toolbar collapse-all folds BOTH cards to their header-only index
+  await page.click('button:has-text("Collapse all")');
+  await page.waitForTimeout(250);
+  const foldedHeads = await page.locator('.mp-fold-head[aria-expanded="false"]').count();
+  const foldedTables = await page.locator('.mp-table:visible').count();
+  if (foldedHeads === 2 && foldedTables === 0)
+    ok('toolbar collapse-all leaves a header-only index (2 cards, 0 tables)');
+  else fail(`collapse-all: heads=${foldedHeads} tables=${foldedTables}`);
+
+  // an active search force-expands (matches never hide) — and the stored
+  // fold reapplies once the search clears
+  await searchBox.fill('sol');
+  await page.waitForTimeout(300);
+  const solAria = await page.locator('.mp-fold-head', { hasText: 'Sol Gateway' }).getAttribute('aria-expanded');
+  if (solAria === 'true') ok('search force-expands a folded card');
+  else fail(`search left the folded card closed: aria="${solAria}"`);
+  await searchBox.fill('');
+  await page.waitForTimeout(300);
+  if ((await unoHead.getAttribute('aria-expanded')) === 'false')
+    ok('clearing the search reapplies the stored fold');
+  else fail('stored fold lost after clearing the search');
+
+  // toolbar expand-all restores both cards
+  await page.click('button:has-text("Expand all")');
+  await page.waitForTimeout(250);
+  const openHeads = await page.locator('.mp-fold-head[aria-expanded="true"]').count();
+  const restoredTables = await page.locator('.mp-table:visible').count();
+  if (openHeads === 2 && restoredTables >= 2)
+    ok('toolbar expand-all restores every card table');
+  else fail(`expand-all: heads=${openHeads} tables=${restoredTables}`);
+
+  // Refresh all on this tab: with only paste-mode gateways the bulk resync
+  // reports the honest skip (fetch-mode re-sync is the SAME per-provider
+  // fetchListing/setModels path the card button uses)
+  await page.click('button:has-text("Refresh all")');
+  await page.waitForSelector('.mp-msg', { timeout: 15000 });
+  const refreshMsg = (await page.locator('.mp-msg').innerText()).replace(/\s+/g, ' ');
+  if (refreshMsg.includes('paste-mode')) ok('Refresh all reports the paste-mode skip: ' + refreshMsg.slice(0, 90) + '…');
+  else fail('bulk refresh note unexpected: ' + refreshMsg);
 
   // ── 9. persistence across reload ──
   await page.reload({ waitUntil: 'networkidle' });

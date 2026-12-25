@@ -142,4 +142,52 @@ describe('myProviders store', () => {
     // empty state removes the storage key entirely (writeStorage contract)
     expect(mem.has('ba.myproviders.v1')).toBe(false);
   });
+
+  // stats-107: per-card fold state — cosmetics under their OWN key, never
+  // inside the versioned provider payload (export/import/clear-all untouched)
+  it('card folds persist under their own key and round-trip a fresh module', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const a = s.addProvider({ label: 'A' });
+    const b = s.addProvider({ label: 'B' });
+    s.toggleMineCard(a.id);
+    expect([...s.useMyProviders().mineFolded.value]).toEqual([a.id]);
+    // persisted under the dedicated key, NOT in the provider payload
+    expect(mem.get(s.MINE_FOLDS_KEY)).toBe(JSON.stringify([a.id]));
+    const doc = JSON.parse(mem.get(s.STORAGE_KEY));
+    expect(doc.providers).toHaveLength(2); // payload untouched by cosmetics
+
+    // a fresh module instance re-reads the folds (the browser round-trip)
+    const s2 = await freshStore();
+    expect([...s2.useMyProviders().mineFolded.value]).toEqual([a.id]);
+  });
+
+  it('foldAllMineCards folds every current provider and prunes stale ids; unfoldAll clears', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const a = s.addProvider({ label: 'A' });
+    const b = s.addProvider({ label: 'B' });
+    // a stale id from a deleted provider must not survive a fold-all
+    s.toggleMineCard('stale-id');
+    s.foldAllMineCards();
+    expect([...s.useMyProviders().mineFolded.value].sort()).toEqual([a.id, b.id].sort());
+    s.removeProvider(a.id);
+    s.foldAllMineCards();
+    expect([...s.useMyProviders().mineFolded.value]).toEqual([b.id]);
+    s.unfoldAllMineCards();
+    expect(s.useMyProviders().mineFolded.value.size).toBe(0);
+    expect(mem.get(s.MINE_FOLDS_KEY)).toBe('[]');
+  });
+
+  it('fold state survives clearAll (cosmetics never ride the provider payload)', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const p = s.addProvider({ label: 'A' });
+    s.toggleMineCard(p.id);
+    s.clearAll();
+    expect(mem.has(s.STORAGE_KEY)).toBe(false);
+    // the fold key keeps its value — a re-imported provider restores folded
+    expect(mem.has(s.MINE_FOLDS_KEY)).toBe(true);
+    expect(mem.get(s.MINE_FOLDS_KEY)).toBe(JSON.stringify([p.id]));
+  });
 });

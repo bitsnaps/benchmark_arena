@@ -66,6 +66,15 @@ onMounted(ensureProvidersLoaded);
 // shared with the home view and happens once per session).
 const { rawData: benchRaw, ensureLoaded, reload, pivotAll, scoreForModel, benchmarks } = useData();
 onMounted(ensureLoaded);
+// stats-38/107: the my-gateways store singleton — the SAME module state the
+// My Providers panel uses (one localStorage source). Destructured up here
+// because the toolbar's Expand/Collapse all now drive the mine-card fold
+// level too (fold state + bulk-sync spinner come from this store).
+const {
+  providers: myProviders, ensureMyProvidersLoaded,
+  mineFolded, foldAllMineCards, unfoldAllMineCards, mineSyncingAll, mineResyncSeq,
+} = useMyProviders();
+onMounted(ensureMyProvidersLoaded);
 
 const asOf = computed(() => rawData.value?.as_of || null);
 const sources = computed(() => rawData.value?.sources || {});
@@ -225,10 +234,11 @@ function toggleSection(key) {
   collapsed.value = { ...collapsed.value, [key]: !collapsed.value[key] };
   persistGroups();
 }
-// stats-106: the toolbar buttons now drive BOTH fold levels — the two
-// super-sections AND each provider card (below) — so "collapse all" leaves
-// a one-line index of every seller: unfold a section and scan slim headers
-// instead of scrolling full model tables.
+// stats-106 → stats-107: the toolbar buttons now drive ALL THREE fold
+// levels — the two super-sections, each catalog provider card AND every My
+// providers card — so "collapse all" leaves a one-line index on every tab:
+// unfold a section and scan slim seller headers, or open the My providers
+// tab and scan gateway header-stats instead of scrolling full model tables.
 const CARDS_KEY = 'arena.providers.cards';
 const cardCollapsed = ref(new Set());
 try {
@@ -254,35 +264,51 @@ const allCardsFolded = computed(() => {
 const expandAll = () => {
   collapsed.value = { providers: false, labs: false };
   cardCollapsed.value = new Set();
+  unfoldAllMineCards(); // stats-107: the My providers cards unfold too
   persistGroups();
   persistCards();
 };
 const collapseAll = () => {
   collapsed.value = { providers: true, labs: true };
   cardCollapsed.value = new Set((rawData.value?.providers || []).map(p => p.id));
+  foldAllMineCards(); // stats-107: every gateway card folds to its header stats
   persistGroups();
   persistCards();
 };
+// stats-107: the mine-card fold level joins the all-expanded/all-collapsed
+// checks — with zero stored gateways it is vacuously settled, so the
+// buttons behave exactly as before on a fresh browser.
+const allMineFolded = computed(() =>
+  (myProviders.value || []).every(p => mineFolded.value.has(p.id)));
 const allExpanded = computed(() =>
-  superGroups.value.every(s => !collapsed.value[s.id]) && cardCollapsed.value.size === 0);
+  superGroups.value.every(s => !collapsed.value[s.id]) &&
+  cardCollapsed.value.size === 0 && mineFolded.value.size === 0);
 const allCollapsed = computed(() =>
-  superGroups.value.every(s => !!collapsed.value[s.id]) && allCardsFolded.value);
+  superGroups.value.every(s => !!collapsed.value[s.id]) &&
+  allCardsFolded.value && allMineFolded.value);
 // Search overlay: while the term is non-empty the sections display as
 // expanded regardless of the stored state (header clicks keep writing to
 // the store, so the choice applies once the search is cleared).
 const searching = computed(() => !!norm(q.value).trim());
 const isCollapsed = (key) => (searching.value ? false : !!collapsed.value[key]);
 
-// stats-106: toolbar Refresh-all — re-fetch providers.json AND the benchmark
-// snapshot in place (no page reload). Extends stats-66's catalog bust to the
-// benchmark document too: AA TTFT, NEW windows, score columns and the
-// arena-ranked filter all read from it, so one click refreshes the page.
-// The loading spinner covers the window; every computed rebuilds.
+// stats-106 → stats-107: toolbar Refresh-all — re-fetch providers.json AND
+// the benchmark snapshot in place (no page reload), now on EVERY tab.
+// Extends stats-66's catalog bust to the benchmark document too: AA TTFT,
+// NEW windows, score columns and the arena-ranked filter all read from it.
+// On the My providers tab the same click ALSO re-syncs every fetch-mode
+// gateway listing: the panel watches the mineResyncSeq counter (a template
+// ref across Buefy's tab-item slot proved unreliable) and runs its bulk
+// re-sync through the SAME fetchListing path the per-card button uses —
+// paste-mode gateways stay manual, and the panel reports the skip in its
+// status line. mineSyncingAll keeps the spinner honest while listings
+// re-fetch; every computed rebuilds from the fresh snapshots.
 const refreshing = ref(false);
 async function refreshAll() {
   refreshing.value = true;
   try { await Promise.all([reloadProviders(), reload()]); }
   finally { refreshing.value = false; }
+  if (tab.value === 2) mineResyncSeq.value++;
 }
 
 // Compare picker: chips clustered Providers / Labs in the same order.
@@ -458,8 +484,9 @@ try { showMine.value = JSON.parse(localStorage.getItem(MINE_COL_KEY) || 'false')
 catch { /* fresh visit / private mode */ }
 watch(showMine, (v) => { try { localStorage.setItem(MINE_COL_KEY, JSON.stringify(v)); } catch { /* private mode */ } });
 
-const { providers: myProviders, ensureMyProvidersLoaded } = useMyProviders();
-onMounted(ensureMyProvidersLoaded);
+// (the my-gateways store singleton is destructured at the top — stats-107
+// moved it up so the toolbar's Expand/Collapse all can drive the mine-card
+// folds; same module state, one localStorage source)
 
 // One column per gateway that carries at least one chat-capable listing.
 // pid namespaces the column for sorting/comparator use ('mine:' prefix —
@@ -796,22 +823,25 @@ const pickerTitle = (p) =>
         icon="magnifying-glass" size="is-small" style="max-width:380px" />
       <span class="cell-sub">{{ totalShown }} of {{ totalRows }} catalog rows · {{ totalFree }} free listings</span>
       <span class="is-flex-grow-1"></span>
-      <!-- stats-66 → stats-106: hard refresh upgraded to BOTH snapshots — the
-           catalog AND the benchmark document (AA TTFT, NEW windows, score
-           columns, the arena-ranked filter all read from it), so one click
-           refreshes the whole page in place. Hidden on the My providers tab:
-           its data is the user's own listings, which carry their own
-           per-provider refresh. -->
-      <b-button v-show="tab !== 2" size="is-small" icon-left="rotate" :loading="refreshing || loading"
+      <!-- stats-66 → stats-106/107: hard refresh upgraded to BOTH snapshots —
+           the catalog AND the benchmark document (AA TTFT, NEW windows, score
+           columns, the arena-ranked filter all read from it) — and extended
+           to the My providers tab: there the same click also re-syncs every
+           fetch-mode gateway listing in place (paste-mode gateways stay
+           manual — the panel reports the skip), so one button refreshes the
+           whole page on any tab. -->
+      <b-button size="is-small" icon-left="rotate"
+        :loading="refreshing || loading || mineSyncingAll"
         aria-label="Refresh all data" @click="refreshAll">Refresh all</b-button>
-      <!-- stats-106: Expand/Collapse all moved up into the page toolbar —
-           visible without scrolling and on every tab; they drive both fold
-           levels (super-sections AND provider cards) so a collapsed page
-           reads as a one-line index of every seller -->
-      <b-tooltip label="Unfold both sections and every provider card" type="is-dark" :delay="100">
+      <!-- stats-106 → stats-107: Expand/Collapse all live in the page toolbar
+           — visible without scrolling and on every tab — and drive ALL fold
+           levels: the two super-sections, every catalog provider card and
+           every My providers card (folded to its header stats, tables
+           hidden) -->
+      <b-tooltip label="Unfold the sections, every provider card and every My providers card" type="is-dark" :delay="100">
         <button type="button" class="prov-expbtn" :disabled="allExpanded" @click="expandAll">Expand all</button>
       </b-tooltip>
-      <b-tooltip label="Fold both sections and every provider card — unfold a section to scan the sellers as one-line headers"
+      <b-tooltip label="Fold the sections and every provider card to a one-line seller index — and every My providers card to its header stats"
         type="is-dark" :delay="100">
         <button type="button" class="prov-expbtn" :disabled="allCollapsed" @click="collapseAll">Collapse all</button>
       </b-tooltip>
@@ -1249,7 +1279,9 @@ const pickerTitle = (p) =>
            stats-37 re-home). No catalog guards on purpose: the panel is a
            self-contained localStorage overlay whose only catalog touchpoint
            is the read-only score mirror from benchmark_results.json, so it
-           must keep working even if the providers.json fetch fails. -->
+           must keep working even if the providers.json fetch fails.
+           stats-107: the toolbar's Refresh all reaches the panel's bulk
+           listing re-sync through the store's mineResyncSeq counter. -->
       <b-tab-item label="My providers">
         <MyProvidersPanel :search="q" />
       </b-tab-item>
@@ -1265,15 +1297,17 @@ const pickerTitle = (p) =>
         aggregators) and first-party <b>Labs</b> — the reference price for each
         model. The free-only and max-price filters sit on both catalog tabs and
         stay in sync, joined by the arena-ranked / new-releases view filters;
-        the toolbar adds <b>Refresh all</b> (re-fetch the catalog and the
-        benchmark snapshot in place) and <b>Expand/Collapse all</b> (sections
-        and per-provider cards, so a collapsed page reads as a one-line seller
-        index). Or switch to "Compare" for the pivot view: one row per model,
-        one column per seller, cheapest cell highlighted. "My providers"
-        connects your own gateway — its models are matched against the arena
-        read-only, and with the Compare tab's "my gateways" switch you can
-        overlay your own prices beside every seller. Everything stays in this
-        browser.
+        the toolbar adds <b>Refresh all</b> (re-fetches the catalog and the
+        benchmark snapshot in place — and on the My providers tab also re-syncs
+        every fetch-mode gateway's listing; paste-mode gateways stay manual, so
+        the key never enters the app) and <b>Expand/Collapse all</b> (sections,
+        provider cards and My providers cards, so a collapsed page reads as a
+        one-line index with the stats on each header). Or switch to "Compare"
+        for the pivot view: one row per model, one column per seller, cheapest
+        cell highlighted. "My providers" connects your own gateway — its models
+        are matched against the arena read-only, and with the Compare tab's
+        "my gateways" switch you can overlay your own prices beside every
+        seller. Everything stays in this browser.
       </div>
     </details>
 

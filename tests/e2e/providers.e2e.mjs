@@ -739,7 +739,12 @@ const run = async () => {
       (exp) => document.querySelectorAll('.pm-table tbody tr .new-chip').length === exp,
       expNew30, { timeout: 15000 }).catch(() => {});
     const rowNew30 = await page.locator('.pm-table tbody tr .new-chip').count();
-    if (rowNew30 === expNew30 && rowNew30 > rowNew7)
+    // stats-106 vacuity guard: when even the 30-day window holds no release
+    // (upstream churn — stats-29 policy), the strict re-flag assertion is
+    // vacuous: 0 === 0 proves nothing, so log a skip instead of failing.
+    if (expNew30 === 0 && rowNew30 === 0)
+      console.log('  (skip: no release inside even the 30-day window — window-switch check vacuous this snapshot)');
+    else if (rowNew30 === expNew30 && rowNew30 > rowNew7)
       ok(`window selector → 30 days re-flags ${rowNew30} rows (was ${rowNew7}) — same data, wider window`);
     else fail(`window switch: expected ${expNew30} badges at 30d (was ${rowNew7}), got ${rowNew30}`);
 
@@ -864,6 +869,124 @@ const run = async () => {
     const urlScore = await page.evaluate(() => new URLSearchParams(location.hash.split('?')[1] || '').get('score'));
     if (goneTh === 0 && urlScore === null) ok('toggle off hides the column and cleans the URL');
     else fail(`toggle off: th=${goneTh}, url score param=${urlScore}`);
+
+    // ── 5f. stats-106: provider page polish — toolbar, card folds, view filters ──
+    // Fresh page: the intro paragraph sits in a bottom <details> now, the
+    // toolbar carries Refresh all + Expand/Collapse all, and the shared view
+    // filters (arena-ranked only / new releases only) reach both tabs. Every
+    // expectation derives from the committed snapshots through the shipped
+    // libs — the board index mirrors the view's stats-65 ranked-only join.
+    await page.goto('about:blank');
+    await page.goto(BASE + '#/providers', { waitUntil: 'networkidle' });
+    await page.waitForSelector('.prov-card', { timeout: 10000 });
+
+    const topIntro = await page.locator('p.cell-sub', { hasText: 'Who sells which model' }).count();
+    const aboutDetails = await page.locator('details.prov-about .prov-about-body').count();
+    if (topIntro === 0 && aboutDetails === 1)
+      ok('intro note moved to the bottom About disclosure (header stays lean)');
+    else fail(`intro move wrong: top paragraphs=${topIntro} about=${aboutDetails}`);
+
+    for (const btn of ['Refresh all', 'Expand all', 'Collapse all']) {
+      if (await page.locator('button:has-text("' + btn + '")').count() >= 1)
+        ok(`toolbar carries the "${btn}" button`);
+      else fail(`toolbar missing "${btn}"`);
+    }
+
+    // per-card fold: biggest card hides its table, header stays, aria flips
+    const bigCardHead = bigCard.locator('.prov-card-head');
+    await bigCardHead.click();
+    await page.waitForTimeout(250);
+    const foldedTable = await bigCard.locator('.prov-table:visible').count();
+    const foldedAria = await bigCardHead.getAttribute('aria-expanded');
+    if (foldedTable === 0 && foldedAria === 'false')
+      ok(`card fold hides "${biggest.name}"'s table while the header stays`);
+    else fail(`card fold: visible tables=${foldedTable} aria="${foldedAria}"`);
+    await bigCardHead.click();
+    await page.waitForTimeout(250);
+    if (await bigCard.locator('.prov-table:visible').count() === 1)
+      ok('card unfold restores the table');
+    else fail('card unfold failed');
+
+    // collapse all (toolbar) folds sections AND cards; unfolding one section
+    // reveals a one-line index; expand all restores every full card
+    await page.click('button:has-text("Collapse all")');
+    await page.waitForTimeout(250);
+    if (await page.locator('.prov-card:visible').count() === 0)
+      ok('toolbar collapse-all hides every card (sections folded)');
+    else fail('toolbar collapse-all left cards visible');
+    await provSection.locator('.prov-section-head').click();
+    await page.waitForTimeout(250);
+    const foldedIndex = await provSection.locator('.prov-card').count();
+    const foldedTables = await provSection.locator('.prov-table:visible').count();
+    if (foldedIndex === provCount && foldedTables === 0)
+      ok(`unfolded section shows a one-line index (${foldedIndex} folded cards, 0 tables)`);
+    else fail(`section index wrong: cards=${foldedIndex}/${provCount} tables=${foldedTables}`);
+    await page.click('button:has-text("Expand all")');
+    await page.waitForTimeout(250);
+    const restoredTables = await page.locator('.prov-card .prov-table:visible').count();
+    if (restoredTables === catalog.providers.length)
+      ok(`toolbar expand-all restores every card table (${restoredTables})`);
+    else fail(`expand-all: ${restoredTables}/${catalog.providers.length} tables visible`);
+
+    // view filters — expectations derived through the shipped libs; the board
+    // index is the ranked-only join (stats-65) the view itself builds
+    await page.selectOption('.prov-size select', '0');
+    await page.waitForTimeout(300);
+    const idx106 = buildCatalogIndex(benchRows.filter(r => !r.unranked), modelsMeta);
+    const onBoardExp = (m) => !!(matchOne(normKey(m.name || ''), idx106) || matchOne(normKey(m.id), idx106));
+    const expTracked = catalog.providers.reduce((n, p) => n + p.models.filter(onBoardExp).length, 0);
+    await page.locator('.pv-controls label.switch', { hasText: 'arena-ranked only' }).first().click();
+    await page.waitForTimeout(400);
+    const trackedRows = await page.locator('.prov-card .prov-table tbody tr').count();
+    if (trackedRows === expTracked && expTracked < allRows)
+      ok(`arena-ranked filter narrows tab 1 to ${trackedRows}/${allRows} board-matched rows`);
+    else fail(`arena-ranked: rows ${trackedRows}/${expTracked} (catalog ${allRows})`);
+    await page.locator('.pv-controls label.switch', { hasText: 'arena-ranked only' }).first().click();
+    await page.waitForTimeout(300);
+
+    const freshIdx = createdIndexFromMeta(modelsMeta);
+    const expNewRows = catalog.providers.reduce((n, p) =>
+      n + p.models.filter(m => isNewModel(freshIdx.get(normKey(m.id)) || null)).length, 0);
+    await page.locator('.pv-controls label.switch', { hasText: 'new releases only' }).first().click();
+    await page.waitForTimeout(400);
+    const newRows = await page.locator('.prov-card .prov-table tbody tr').count();
+    if (expNewRows === 0 && newRows === 0)
+      console.log('  (skip: no fresh listing inside the shared window — new-releases check vacuous)');
+    else if (newRows === expNewRows && newRows > 0)
+      ok(`new-releases filter narrows tab 1 to ${newRows} rows inside the shared window`);
+    else fail(`new-releases: rows ${newRows}/${expNewRows}`);
+    await page.locator('.pv-controls label.switch', { hasText: 'new releases only' }).first().click();
+    await page.waitForTimeout(300);
+
+    // same filters on the Compare tab (one shared state)
+    await page.click('.tabs li >> text=Compare');
+    await page.waitForSelector('.pm-table', { timeout: 10000 });
+    await page.locator('.pm-controls label.switch', { hasText: 'arena-ranked only' }).first().click();
+    await page.waitForTimeout(400);
+    const expTrackedPivot = mx.filter(r => matchOne(r.key, idx106)).length;
+    const trackedPivot = await page.locator('.pm-table tbody tr').count();
+    if (trackedPivot === expTrackedPivot && trackedPivot < expectRows)
+      ok(`Compare honors the arena-ranked filter (${trackedPivot}/${expectRows} rows)`);
+    else fail(`Compare arena-ranked: ${trackedPivot}/${expTrackedPivot}`);
+    await page.locator('.pm-controls label.switch', { hasText: 'arena-ranked only' }).first().click();
+    await page.locator('.pm-controls label.switch', { hasText: 'new releases only' }).first().click();
+    await page.waitForTimeout(400);
+    const expNewPivot = sortMatrixRows(newMxRows).filter(r => !isBatchRow(r) && isNewModel(r.created)).length;
+    const newPivot = await page.locator('.pm-table tbody tr').count();
+    if (expNewPivot === 0 && newPivot === 0)
+      console.log('  (skip: no fresh row in the shared window — Compare new-releases check vacuous)');
+    else if (newPivot === expNewPivot && newPivot > 0)
+      ok(`Compare honors the new-releases filter (${newPivot} rows)`);
+    else fail(`Compare new-releases: ${newPivot}/${expNewPivot}`);
+    await page.locator('.pm-controls label.switch', { hasText: 'new releases only' }).first().click();
+    await page.waitForTimeout(300);
+    const cleanPivot = await page.locator('.pm-table tbody tr').count();
+    if (cleanPivot === expectRows) ok('filters off restore the full pivot');
+    else fail(`filter-off: ${cleanPivot}/${expectRows}`);
+
+    // back to tab 1 for the console sweep below
+    await page.click('.tabs li >> text=By provider');
+    await page.waitForSelector('.prov-card', { timeout: 10000 });
 
     // ── 6. Console cleanliness ──────────────────────────────────────
     const real = consoleErrors.filter(e => !/favicon|Download the Vue Devtools/i.test(e));

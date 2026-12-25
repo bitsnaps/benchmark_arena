@@ -34,6 +34,26 @@ export function ensureLoaded() {
   return pending;
 }
 
+// stats-106: explicit re-fetch for the providers page toolbar's Refresh-all
+// button — cache:'reload' bypasses the browser cache so a freshly shipped
+// snapshot replaces the module state in place; every derived computed
+// (pivot, scores, TTFT joins) rebuilds from the new document. On failure the
+// data already on screen is kept and the error surfaces via the store.
+export async function reload() {
+  pending = null;
+  loading.value = true;
+  error.value = null;
+  try {
+    const res = await fetch('benchmark_results.json', { cache: 'reload' });
+    if (!res.ok) throw new Error(String(res.status));
+    rawData.value = await res.json();
+  } catch {
+    error.value = 'Failed to load benchmark data.';
+  } finally {
+    loading.value = false;
+  }
+}
+
 // ── Benchmarks ────────────────────────────────────────────────────────
 const benchmarks = computed(() => rawData.value?.benchmarks ?? []);
 
@@ -583,7 +603,7 @@ function benchThAttrs(column) {
 
 export function useData() {
   return {
-    rawData, loading, error, ensureLoaded,
+    rawData, loading, error, ensureLoaded, reload,
     benchmarks, coreBenchmarks, nonCoreBenchmarks, perBenchData,
     avgSelection, isCustomAvg, avgPresetId, setAvgSelection, toggleAvgBench,
     applyPreset, resetAvgSelection, applyAvgParam,

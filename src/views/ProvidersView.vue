@@ -64,7 +64,7 @@ onMounted(ensureProvidersLoaded);
 // stats-24: AA TTFT lives in benchmark_results.json (models_meta), not in
 // providers.json — pull the data store too (module singleton; the fetch is
 // shared with the home view and happens once per session).
-const { rawData: benchRaw, ensureLoaded, pivotAll, scoreForModel, benchmarks } = useData();
+const { rawData: benchRaw, ensureLoaded, reload, pivotAll, scoreForModel, benchmarks } = useData();
 onMounted(ensureLoaded);
 
 const asOf = computed(() => rawData.value?.as_of || null);
@@ -110,6 +110,30 @@ const catalogMaxBlend = computed(() => {
 });
 watch(catalogMaxBlend, (v) => { priceUniverseBlend.value = v; }, { immediate: true });
 
+// ── stats-106: view-scope filters shared by both catalog tabs ──────────
+// Two consistency additions modeled on the other pages' filter bars:
+//   "arena-ranked only" — keep rows matched to a RANKED board row through
+//   the SAME staged matcher the Score column uses (matchOne over the board
+//   index; stats-65 keeps unranked registry rows out of that index because
+//   they claim no score). Catalog-only listings hide. Honest gap: until the
+//   benchmark snapshot is loaded the index is null and the filter passes
+//   everything (never a blank page from missing data).
+//   "new releases only" — keep rows flagged NEW inside the shared badge
+//   window (the same NewWindowSelect singleton the tabs already carry).
+// Both persist per device like the other providers-page toggles.
+const FILTERS_KEY = 'arena.providers.filters';
+const scoredOnly = ref(false);
+const newOnly = ref(false);
+try {
+  const savedFilters = JSON.parse(localStorage.getItem(FILTERS_KEY) || '{}');
+  if (savedFilters.scoredOnly === true) scoredOnly.value = true;
+  if (savedFilters.newOnly === true) newOnly.value = true;
+} catch { /* fresh visit / private mode */ }
+watch([scoredOnly, newOnly], ([sc, nw]) => {
+  try { localStorage.setItem(FILTERS_KEY, JSON.stringify({ scoredOnly: sc, newOnly: nw })); }
+  catch { /* private mode */ }
+});
+
 // ── Tab 1: per-provider cards ─────────────────────────────────────────
 // Filter across all providers at once: a row survives when it passes the
 // pricing filters AND — given a search term — the model id (or display
@@ -121,8 +145,11 @@ const filtered = computed(() => {
   const term = norm(q.value).trim();
   const pricing = { freeOnly: freeOnly.value, maxPrice: maxPrice.value };
   const pass = (p, m) => passesPricing(m,
-    { blend: rowBlendOf(m, p), free: isFreeRow(m, p) }, pricing);
-  if (!term && !pricing.freeOnly && pricing.maxPrice == null)
+    { blend: rowBlendOf(m, p), free: isFreeRow(m, p) }, pricing)
+    && (!newOnly.value || isFreshListing(m))
+    && (!scoredOnly.value || onBoard(m));
+  if (!term && !pricing.freeOnly && pricing.maxPrice == null &&
+      !newOnly.value && !scoredOnly.value)
     return all.map(p => ({ ...p, shown: p.models }));
   return all
     .map(p => {
@@ -198,21 +225,65 @@ function toggleSection(key) {
   collapsed.value = { ...collapsed.value, [key]: !collapsed.value[key] };
   persistGroups();
 }
+// stats-106: the toolbar buttons now drive BOTH fold levels — the two
+// super-sections AND each provider card (below) — so "collapse all" leaves
+// a one-line index of every seller: unfold a section and scan slim headers
+// instead of scrolling full model tables.
+const CARDS_KEY = 'arena.providers.cards';
+const cardCollapsed = ref(new Set());
+try {
+  const savedCards = JSON.parse(localStorage.getItem(CARDS_KEY) || '[]');
+  if (Array.isArray(savedCards)) cardCollapsed.value = new Set(savedCards.map(String));
+} catch { /* fresh visit / private mode */ }
+function persistCards() {
+  try { localStorage.setItem(CARDS_KEY, JSON.stringify([...cardCollapsed.value])); }
+  catch { /* private mode */ }
+}
+function toggleCard(id) {
+  const next = new Set(cardCollapsed.value);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  cardCollapsed.value = next;
+  persistCards();
+}
+const isCardFolded = (id) => (!searching.value && cardCollapsed.value.has(id));
+const allCardsFolded = computed(() => {
+  const ids = (rawData.value?.providers || []).map(p => p.id);
+  return ids.length > 0 && ids.every(id => cardCollapsed.value.has(id));
+});
 const expandAll = () => {
   collapsed.value = { providers: false, labs: false };
+  cardCollapsed.value = new Set();
   persistGroups();
+  persistCards();
 };
 const collapseAll = () => {
   collapsed.value = { providers: true, labs: true };
+  cardCollapsed.value = new Set((rawData.value?.providers || []).map(p => p.id));
   persistGroups();
+  persistCards();
 };
-const allExpanded = computed(() => superGroups.value.every(s => !collapsed.value[s.id]));
-const allCollapsed = computed(() => superGroups.value.every(s => !!collapsed.value[s.id]));
+const allExpanded = computed(() =>
+  superGroups.value.every(s => !collapsed.value[s.id]) && cardCollapsed.value.size === 0);
+const allCollapsed = computed(() =>
+  superGroups.value.every(s => !!collapsed.value[s.id]) && allCardsFolded.value);
 // Search overlay: while the term is non-empty the sections display as
 // expanded regardless of the stored state (header clicks keep writing to
 // the store, so the choice applies once the search is cleared).
 const searching = computed(() => !!norm(q.value).trim());
 const isCollapsed = (key) => (searching.value ? false : !!collapsed.value[key]);
+
+// stats-106: toolbar Refresh-all — re-fetch providers.json AND the benchmark
+// snapshot in place (no page reload). Extends stats-66's catalog bust to the
+// benchmark document too: AA TTFT, NEW windows, score columns and the
+// arena-ranked filter all read from it, so one click refreshes the page.
+// The loading spinner covers the window; every computed rebuilds.
+const refreshing = ref(false);
+async function refreshAll() {
+  refreshing.value = true;
+  try { await Promise.all([reloadProviders(), reload()]); }
+  finally { refreshing.value = false; }
+}
 
 // Compare picker: chips clustered Providers / Labs in the same order.
 const pickerProviders = computed(() => allProviders.value.filter(p => p.kind !== LAB_KIND));
@@ -235,6 +306,17 @@ function freeCount(p) {
 function freeTitle(mOrCell) {
   const base = mOrCell.base || mOrCell.freeBase;
   return `Free tier — rate limits apply, not unlimited${base ? ` — free listing of ${base}` : ''}`;
+}
+
+// stats-106: ranked-board presence for the "arena-ranked only" filter — the
+// SAME staged matcher the Score column uses (matchOne over the board index;
+// stats-65 keeps unranked registry rows out of that index). Catalog-only
+// listings fail; a not-yet-loaded snapshot passes everything (inert filter).
+function onBoard(m) {
+  const idx = mineCatalogIndex.value;
+  if (!idx) return true;
+  if (m.name && matchOne(normKey(m.name), idx)) return true;
+  return !!matchOne(normKey(m.id), idx);
 }
 
 // ── stats-27: NEW badge — release-date flag (models_meta.created) ──────
@@ -332,9 +414,17 @@ const matrix = computed(() => {
 
 const visibleRows = computed(() => {
   if (!matrix.value) return [];
-  const rows = filterMatrix(matrix.value.rows,
+  let rows = filterMatrix(matrix.value.rows,
     { q: q.value, freeOnly: freeOnly.value, maxPrice: maxPrice.value });
-  return showBatch.value ? rows : rows.filter(r => !isBatchRow(r));
+  if (!showBatch.value) rows = rows.filter(r => !isBatchRow(r));
+  // stats-106: the shared view filters reach the pivot too — batch rows
+  // carry no created date, so "new releases only" hides them by design
+  if (newOnly.value) rows = rows.filter(r => isNewModel(r.created));
+  if (scoredOnly.value) {
+    const idx = mineCatalogIndex.value;
+    if (idx) rows = rows.filter(r => !!matchOne(r.key, idx));
+  }
+  return rows;
 });
 // Batch rows currently hidden by the default (toggle off) — surfaced in the
 // coverage line so the hidden rows stay accounted for.
@@ -631,7 +721,7 @@ const page = ref(1);
 const pagedRows = computed(() => (pageSize.value === 0
   ? sortedRows.value
   : sortedRows.value.slice((page.value - 1) * pageSize.value, page.value * pageSize.value)));
-watch([q, freeOnly, showBatch, sliderVal, selected], () => { page.value = 1; });
+watch([q, freeOnly, showBatch, sliderVal, selected, scoredOnly, newOnly], () => { page.value = 1; });
 
 // Per-provider cards (tab 1) page their own model tables with the same
 // pager and the same app-wide page size; cards that fit on one page stay
@@ -646,7 +736,7 @@ const pagedShown = (p) => (pageSize.value === 0
 const needsPager = (p) => pageSize.value !== 0 && p.shown.length > pageSize.value;
 // filter changes (search, size, pricing) wipe card page pointers so
 // nobody lands on an empty page after the list reshapes
-watch([q, pageSize, freeOnly, sliderVal], () => { cardPages.value = {} });
+watch([q, pageSize, freeOnly, sliderVal, scoredOnly, newOnly], () => { cardPages.value = {} });
 
 function cellTitle(r, pid) {
   const c = r.cells[pid];
@@ -695,21 +785,9 @@ const pickerTitle = (p) =>
     </div>
 
     <div class="row" style="justify-content:space-between;align-items:flex-end">
-      <div>
-        <h1 class="section-title" style="margin:0">AI Providers &amp; Pricing</h1>
-        <p class="cell-sub mt-sm" style="max-width:64ch">
-          Who sells which model, at what price — USD per 1M tokens, input / output.
-          Sellers are grouped into third-party <b>Providers</b> (cloud, serverless,
-          aggregators) and first-party <b>Labs</b> — the reference price for each model.
-          The free-only and max-price filters sit on both catalog tabs and stay
-          in sync. Or switch to "Compare" for the pivot view: one row per model,
-          one column per seller, cheapest cell highlighted. "My providers"
-          connects your own gateway — its models are matched against the arena
-          read-only, and with the Compare tab's "my gateways" switch you can
-          overlay your own prices beside every seller. Everything stays in this
-          browser.
-        </p>
-      </div>
+      <h1 class="section-title" style="margin:0">AI Providers &amp; Pricing</h1>
+      <!-- stats-106: the long intro paragraph moved to the bottom "About"
+           disclosure — the tables now start one toolbar row below the title -->
       <span v-if="asOf" class="tag-lab">prices as of {{ asOf }}</span>
     </div>
 
@@ -718,12 +796,25 @@ const pickerTitle = (p) =>
         icon="magnifying-glass" size="is-small" style="max-width:380px" />
       <span class="cell-sub">{{ totalShown }} of {{ totalRows }} catalog rows · {{ totalFree }} free listings</span>
       <span class="is-flex-grow-1"></span>
-      <!-- stats-66: hard refresh of the catalog — the JSON the browser cached
-           on a previous visit can predate the latest daily deploy. Hidden on
-           the My providers tab: its data is the user's own listings, which
-           carry their own per-provider refresh. -->
-      <b-button v-show="tab !== 2" size="is-small" icon-left="rotate" :loading="loading"
-        aria-label="Refresh catalog prices" @click="reloadProviders">Refresh prices</b-button>
+      <!-- stats-66 → stats-106: hard refresh upgraded to BOTH snapshots — the
+           catalog AND the benchmark document (AA TTFT, NEW windows, score
+           columns, the arena-ranked filter all read from it), so one click
+           refreshes the whole page in place. Hidden on the My providers tab:
+           its data is the user's own listings, which carry their own
+           per-provider refresh. -->
+      <b-button v-show="tab !== 2" size="is-small" icon-left="rotate" :loading="refreshing || loading"
+        aria-label="Refresh all data" @click="refreshAll">Refresh all</b-button>
+      <!-- stats-106: Expand/Collapse all moved up into the page toolbar —
+           visible without scrolling and on every tab; they drive both fold
+           levels (super-sections AND provider cards) so a collapsed page
+           reads as a one-line index of every seller -->
+      <b-tooltip label="Unfold both sections and every provider card" type="is-dark" :delay="100">
+        <button type="button" class="prov-expbtn" :disabled="allExpanded" @click="expandAll">Expand all</button>
+      </b-tooltip>
+      <b-tooltip label="Fold both sections and every provider card — unfold a section to scan the sellers as one-line headers"
+        type="is-dark" :delay="100">
+        <button type="button" class="prov-expbtn" :disabled="allCollapsed" @click="collapseAll">Collapse all</button>
+      </b-tooltip>
       <!-- stats-21: one app-wide page size — this view inherits it; the
            cards below render their own pagers without repeating the control -->
       <div class="prov-size" style="display:flex;align-items:center;gap:.45rem">
@@ -750,18 +841,28 @@ const pickerTitle = (p) =>
           <!-- stats-23: the pricing filters — the SAME reusable widget as the
                Compare tab (PriceFilterControls → lib/priceFilter.js), one
                shared state, so both tabs always agree -->
-          <div v-if="superGroups.length" class="row pv-controls mt-sm">
+          <!-- stats-23 + stats-106: the pricing filters and the shared view
+               filters — the SAME widgets as the Compare tab (one shared state,
+               the tabs can never disagree). Rendered whenever the catalog is
+               up, even when the current filters empty every section — a
+               filter you can no longer reach is a filter you cannot turn off. -->
+          <div class="row pv-controls mt-sm">
             <PriceFilterControls />
             <!-- stats-27: NEW-badge window — the shared singleton control -->
             <NewWindowSelect />
+            <b-tooltip label="Keep only models ranked on the arena leaderboard — matched by display name / API id through the same staged matcher the Score column uses (unranked registry rows don't count — they claim no score); catalog-only listings hide. While the benchmark snapshot is still loading nothing is filtered."
+              type="is-dark" multilined :delay="100">
+              <b-switch v-model="scoredOnly" size="is-small">arena-ranked only</b-switch>
+            </b-tooltip>
+            <b-tooltip label="Keep only models flagged NEW — releases inside the window set by the NEW-badge selector (shared with the leaderboard)"
+              type="is-dark" multilined :delay="100">
+              <b-switch v-model="newOnly" size="is-small">new releases only</b-switch>
+            </b-tooltip>
           </div>
 
-          <!-- stats-22 round 2: expand/collapse all -->
-          <div v-if="superGroups.length" class="row mt-sm" style="gap:.45rem;align-items:center">
-            <button type="button" class="prov-expbtn" :disabled="allExpanded" @click="expandAll">Expand all</button>
-            <button type="button" class="prov-expbtn" :disabled="allCollapsed" @click="collapseAll">Collapse all</button>
-          </div>
-
+          <!-- stats-22 round 2 → stats-106: the expand/collapse-all buttons
+               moved up into the page toolbar (visible without scrolling and
+               on every tab); they now drive the per-card folds too -->
           <!-- stats-22: labs vs providers regroup — collapsible sections,
               each header carries brief summary stats -->
           <div v-for="sg in superGroups" :key="sg.id" class="prov-super mt">
@@ -781,11 +882,18 @@ const pickerTitle = (p) =>
                   <span class="cell-sub">{{ g.blurb }} · {{ g.providers.length }} providers</span>
                 </div>
 
-                <div v-for="p in g.providers" :key="p.id" class="panel-lab prov-card">
-                  <div class="row" style="justify-content:space-between">
+                <div v-for="p in g.providers" :key="p.id" class="panel-lab prov-card" :class="{ 'is-folded': isCardFolded(p.id) }">
+                  <!-- stats-106: every provider card folds to its header —
+                       click (or Enter) to expand the model table; an active
+                       search force-expands so matches are never hidden -->
+                  <div class="prov-card-head" role="button" tabindex="0"
+                    :aria-expanded="!isCardFolded(p.id)"
+                    @click="toggleCard(p.id)" @keydown.enter.prevent="toggleCard(p.id)">
+                    <i class="fas prov-chevron" :class="isCardFolded(p.id) ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
                     <h3 class="prov-name">{{ p.name }}</h3>
                     <span class="cell-sub">{{ p.shown.length }} model{{ p.shown.length === 1 ? '' : 's' }}<template v-if="freeCount(p)"> · {{ freeCount(p) }} free</template></span>
                   </div>
+                  <div v-show="!isCardFolded(p.id)" class="prov-card-body">
                   <table class="prov-table">
                     <thead>
                       <tr>
@@ -822,9 +930,17 @@ const pickerTitle = (p) =>
                   <AppPager v-if="needsPager(p)" :show-size="false"
                     :total="p.shown.length" :page="pageOf(p)" @update:page="setCardPage(p, $event)"
                     :aria-label="p.name + ' pagination'" />
+                  </div>
                 </div>
               </template>
             </div>
+          </div>
+
+          <!-- stats-106: honest empty state — when the filters empty every
+               section the controls above stay reachable (and the page says
+               why it is empty instead of silently showing nothing) -->
+          <div v-if="!superGroups.length" class="cell-sub" style="text-align:center;padding:1.2rem">
+            No providers match the current filters — relax the search, the pricing filters or the view switches above.
           </div>
         </template>
       </b-tab-item>
@@ -925,6 +1041,16 @@ const pickerTitle = (p) =>
             <b-tooltip v-if="mineCols.length" label="Overlay your connected gateways (the My providers tab) as extra columns — prices only when the gateway publishes them; catalog highlighting, filters and counts are never affected"
               type="is-dark" multilined :delay="100">
               <b-switch v-model="showMine" size="is-small">my gateways</b-switch>
+            </b-tooltip>
+            <!-- stats-106: the shared view filters (same switches as the
+                 By-provider tab, one state) -->
+            <b-tooltip label="Keep only models ranked on the arena leaderboard — matched by display name / API id through the same staged matcher the Score column uses (unranked registry rows don't count — they claim no score); catalog-only listings hide. While the benchmark snapshot is still loading nothing is filtered."
+              type="is-dark" multilined :delay="100">
+              <b-switch v-model="scoredOnly" size="is-small">arena-ranked only</b-switch>
+            </b-tooltip>
+            <b-tooltip label="Keep only models flagged NEW — releases inside the window set by the NEW-badge selector (shared with the leaderboard)"
+              type="is-dark" multilined :delay="100">
+              <b-switch v-model="newOnly" size="is-small">new releases only</b-switch>
             </b-tooltip>
             <span class="is-flex-grow-1"></span>
             <span class="cell-sub pm-coverage">
@@ -1128,6 +1254,28 @@ const pickerTitle = (p) =>
         <MyProvidersPanel :search="q" />
       </b-tab-item>
     </b-tabs>
+
+    <!-- stats-106: the page intro moved here from the top — the header
+         stays lean and the tables start one toolbar row below the title -->
+    <details class="prov-about">
+      <summary>About this page — grouping, price blending, the compare pivot, your gateways</summary>
+      <div class="prov-about-body">
+        Who sells which model, at what price — USD per 1M tokens, input / output.
+        Sellers are grouped into third-party <b>Providers</b> (cloud, serverless,
+        aggregators) and first-party <b>Labs</b> — the reference price for each
+        model. The free-only and max-price filters sit on both catalog tabs and
+        stay in sync, joined by the arena-ranked / new-releases view filters;
+        the toolbar adds <b>Refresh all</b> (re-fetch the catalog and the
+        benchmark snapshot in place) and <b>Expand/Collapse all</b> (sections
+        and per-provider cards, so a collapsed page reads as a one-line seller
+        index). Or switch to "Compare" for the pivot view: one row per model,
+        one column per seller, cheapest cell highlighted. "My providers"
+        connects your own gateway — its models are matched against the arena
+        read-only, and with the Compare tab's "my gateways" switch you can
+        overlay your own prices beside every seller. Everything stays in this
+        browser.
+      </div>
+    </details>
 
     <p class="cell-sub mt" style="text-align:center">
       Catalog: {{ sources.catalog }} · Aggregator section: {{ sources.aggregator }}<template v-if="sources.apis"> · {{ sources.apis }}</template>.

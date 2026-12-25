@@ -8,7 +8,8 @@
 // arena/unlisted table (honest dashes), column sorting with nulls-last,
 // paste-mode refresh dialog, fetch-mode refresh against a MOCKED provider
 // endpoint (page.route — no network), shared page-size control, the catalog
-// "Refresh prices" hard re-fetch, and a clean console.
+// "Refresh all" hard re-fetch (stats-106: catalog + benchmark snapshot), and
+// a clean console.
 // Runs under tests/run-e2e.mjs (vite preview on 4173, base /benchmark_arena/).
 import { chromium } from 'playwright';
 
@@ -253,25 +254,32 @@ const MOCK_V2 = JSON.stringify({ object: 'list', data: [
   if (missing.includes('Provider not found')) ok('bogus id lands on the not-found state');
   else fail('not-found state missing: ' + missing.slice(0, 80));
 
-  // ── 11. catalog Refresh prices (hard re-fetch) ──
+  // ── 11. toolbar Refresh all (stats-106 hard re-fetch of BOTH snapshots) ──
+  // stats-106 upgraded stats-66's catalog bust to the benchmark document too:
+  // one click re-fetches providers.json?cb=… AND benchmark_results.json.
   const reqPromise = page.waitForRequest(/providers\.json\?cb=/, { timeout: 8000 }).catch(() => null);
   await page.goto(BASE + '#/providers', { waitUntil: 'networkidle' });
   await page.waitForSelector('.prov-card', { timeout: 15000 });
-  const refreshBtn = page.locator('[aria-label="Refresh catalog prices"]');
-  if (!(await refreshBtn.count())) fail('Refresh prices button missing');
+  // registered AFTER the initial load settles — only a refresh click fires it
+  const benchReqPromise = page.waitForRequest(/benchmark_results\.json/, { timeout: 8000 }).catch(() => null);
+  const refreshBtn = page.locator('[aria-label="Refresh all data"]');
+  if (!(await refreshBtn.count())) fail('Refresh all button missing');
   await refreshBtn.click();
   const req = await reqPromise;
-  if (req) ok('Refresh prices fired a cache-busted re-fetch: ' + req.url().slice(req.url().lastIndexOf('/') + 1));
+  if (req) ok('Refresh all fired a cache-busted catalog re-fetch: ' + req.url().slice(req.url().lastIndexOf('/') + 1));
   else fail('no providers.json?cb= request observed');
+  const benchReq = await benchReqPromise;
+  if (benchReq) ok('Refresh all re-fetched the benchmark snapshot too');
+  else fail('no benchmark_results.json request observed');
   await page.waitForTimeout(800);
   if (await page.locator('.prov-card').count()) ok('catalog still renders after the refresh');
   else fail('catalog went blank after refresh');
   // hidden on the My providers tab (its data is the user's own listings)
   await page.click('.tabs li a:has-text("My providers")');
   await page.waitForTimeout(300);
-  if (!(await page.locator('[aria-label="Refresh catalog prices"]').isVisible().catch(() => false)))
-    ok('catalog refresh hidden on the My providers tab');
-  else fail('catalog refresh should be hidden on My providers');
+  if (!(await page.locator('[aria-label="Refresh all data"]').isVisible().catch(() => false)))
+    ok('refresh-all hidden on the My providers tab');
+  else fail('refresh-all should be hidden on My providers');
 
   // ── 12. console clean ──
   if (!errors.length) ok('console clean');

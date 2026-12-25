@@ -22,15 +22,20 @@
 // the row's model is not on the board, never a fabricated score.
 // The search box is shared across all three tabs (the panel scopes rows
 // within each provider card, with browse mode on label/URL hits); the
-// pricing filters stay per-tab inside tabs 1–2 — many user providers
-// publish no prices, so "free only" must not blank tab 3.
-// Filters compose on both tabs: search is shared, and the pricing filters
-// (free-only toggle + max-price slider) are ONE reusable widget bound to a
-// single shared state (lib/priceFilter.js, stats-23) — the By-provider tab
-// and the Compare tab always agree. The Compare tab adds the provider
-// picker and the batch-variants toggle. Free ≠ unlimited — every free chip
-// carries the rate-limit caveat, and unpriced catalogs (NVIDIA NIM rows,
-// OpenCode Zen) render honest dashes, never fabricated prices.
+// pricing filters (free-only toggle + max-price slider) are ONE reusable
+// widget bound to a single shared state (lib/priceFilter.js, stats-23) —
+// stats-108 extends it to the My providers tab too (one state, all three
+// tabs agree), with the filter subject there being the gateway's OWN
+// published price (lib/myProviderRows.js mineRowPricing). Free ≠
+// unlimited — every free chip carries the rate-limit caveat, and unpriced
+// catalogs (NVIDIA NIM rows, OpenCode Zen) render honest dashes, never
+// fabricated prices.
+// Filters compose on every tab: search is shared, and the pricing filters
+// ride the one shared state so all three tabs agree. The Compare tab adds
+// the provider picker and the batch-variants toggle. Free ≠ unlimited —
+// every free chip carries the rate-limit caveat, and unpriced catalogs
+// (NVIDIA NIM rows, OpenCode Zen) render honest dashes, never fabricated
+// prices.
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { fmtUsd, fmtCtx, fmtSec, fmtScore, scoreColor } from '../lib/format.js';
@@ -75,6 +80,10 @@ const {
   mineFolded, foldAllMineCards, unfoldAllMineCards, mineSyncingAll, mineResyncSeq,
 } = useMyProviders();
 onMounted(ensureMyProvidersLoaded);
+// stats-108: the My providers tab promotes to FIRST position while the
+// user has at least one gateway (and stays last while empty, so the
+// add-flow stays reachable).
+const mineCount = computed(() => (myProviders.value || []).length);
 
 const asOf = computed(() => rawData.value?.as_of || null);
 const sources = computed(() => rawData.value?.sources || {});
@@ -83,12 +92,17 @@ const kinds = computed(() => rawData.value?.kinds || []);
 const q = ref('');
 const norm = (s) => String(s).toLowerCase();
 
-// stats-37: deep-linkable tabs — #/providers?view=compare | ?view=mine
+// stats-37: deep-linkable tabs — #/providers?view=compare | ?view=mine.
+// stats-108: tabs are keyed by VALUE ('catalog' | 'compare' | 'mine'), not
+// index — the My providers tab promotes to FIRST position once the user
+// has a gateway (Ibrahim), and a value-keyed model keeps the ?view= deep
+// links stable through the promotion (identity follows the tab, not its
+// position).
 const route = useRoute();
 const router = useRouter();
-const VIEW_TO_TAB = { compare: 1, mine: 2 };
-const TAB_TO_VIEW = { 1: 'compare', 2: 'mine' };
-const tab = ref(VIEW_TO_TAB[route.query.view] ?? 0);
+const VIEW_TO_TAB = { compare: 'compare', mine: 'mine' };
+const TAB_TO_VIEW = { compare: 'compare', mine: 'mine' };
+const tab = ref(VIEW_TO_TAB[route.query.view] ?? 'catalog');
 watch(tab, (t) => {
   const next = { ...route.query };
   if (TAB_TO_VIEW[t]) next.view = TAB_TO_VIEW[t];
@@ -96,7 +110,7 @@ watch(tab, (t) => {
   if ((next.view || undefined) !== (route.query.view || undefined))
     router.replace({ query: next });
 });
-watch(() => route.query.view, (v) => { tab.value = VIEW_TO_TAB[v] ?? 0; });
+watch(() => route.query.view, (v) => { tab.value = VIEW_TO_TAB[v] ?? 'catalog'; });
 
 // ── Pricing filters (stats-23): one shared state for both tabs ────────
 // The free-only toggle and the max-price slider are the SAME widget on
@@ -180,13 +194,25 @@ const filtered = computed(() => {
 // section below. Unknown kinds (a future catalog addition) land on the
 // provider side under their raw label, so a fresh scrape can't break the
 // page structure.
+// stats-108: pinned sellers leave their kind groups and render as their own
+// first section (pin order, no duplicates) — the sections feed from the
+// UNPINNED slice of the filtered catalog, so every section count stays
+// honest while the pinned shortlist sits at the top of the page.
+const pinnedProviders = computed(() => {
+  const map = new Map(filtered.value.map(p => [p.id, p]));
+  return pinnedIds.value.map(id => map.get(id)).filter(Boolean);
+});
+const unpinnedProviders = computed(() => {
+  const pinSet = new Set(pinnedIds.value);
+  return filtered.value.filter(p => !pinSet.has(p.id));
+});
 const LAB_KIND = 'first-party';
 const superGroups = computed(() => {
   const kindGroups = kinds.value
     .filter(k => k !== LAB_KIND)
-    .map(kind => ({ kind, providers: filtered.value.filter(p => p.kind === kind) }))
+    .map(kind => ({ kind, providers: unpinnedProviders.value.filter(p => p.kind === kind) }))
     .filter(g => g.providers.length);
-  const labs = filtered.value.filter(p => p.kind === LAB_KIND);
+  const labs = unpinnedProviders.value.filter(p => p.kind === LAB_KIND);
   const out = [];
   if (kindGroups.length) {
     const providers = kindGroups.flatMap(g => g.providers);
@@ -215,6 +241,23 @@ const superGroups = computed(() => {
   return out;
 });
 
+// stats-108: the pinned shortlist as a synthetic FIRST section — same
+// shape as the taxonomy sections (stats, cards, a fold toggle), rendered
+// above them only while at least one seller is pinned.
+const pinnedSection = computed(() => {
+  const ps = pinnedProviders.value;
+  if (!ps.length) return null;
+  return {
+    id: 'pinned', title: 'Pinned',
+    blurb: 'Your shortlist — pinned sellers stay above every group',
+    noun: 'providers', providers: ps,
+    rows: ps.reduce((a, p) => a + p.models.length, 0),
+    free: ps.reduce((a, p) => a + freeCount(p), 0),
+    groups: [{ kind: 'pinned', label: '', blurb: '', providers: ps }],
+  };
+});
+const sections = computed(() => [pinnedSection.value, ...superGroups.value].filter(Boolean));
+
 // ── stats-22 (round 2): collapsible sections — Ibrahim: "place them
 // (providers, labs...) in collapsible content with a brief summary stats at
 // the header and expand/collapse all buttons". Each section folds to its
@@ -224,8 +267,10 @@ const GROUPS_KEY = 'arena.providers.groups';
 const collapsed = ref({ providers: false, labs: false });
 try {
   const savedGroups = JSON.parse(localStorage.getItem(GROUPS_KEY) || '{}');
-  for (const key of ['providers', 'labs'])
-    if (typeof savedGroups[key] === 'boolean') collapsed.value[key] = savedGroups[key];
+  // stats-108: any boolean key restores — the pinned section folds like
+  // the taxonomy sections and appears/disappears with the pin list
+  for (const [k, v] of Object.entries(savedGroups))
+    if (typeof v === 'boolean') collapsed.value[k] = v;
 } catch { /* fresh visit / private mode */ }
 function persistGroups() {
   try { localStorage.setItem(GROUPS_KEY, JSON.stringify(collapsed.value)); } catch { /* private mode */ }
@@ -262,14 +307,16 @@ const allCardsFolded = computed(() => {
   return ids.length > 0 && ids.every(id => cardCollapsed.value.has(id));
 });
 const expandAll = () => {
-  collapsed.value = { providers: false, labs: false };
+  // stats-108: dynamic over the section list — the pinned section folds
+  // with everything else, and it only exists while pins do
+  collapsed.value = Object.fromEntries(sections.value.map(s => [s.id, false]));
   cardCollapsed.value = new Set();
   unfoldAllMineCards(); // stats-107: the My providers cards unfold too
   persistGroups();
   persistCards();
 };
 const collapseAll = () => {
-  collapsed.value = { providers: true, labs: true };
+  collapsed.value = Object.fromEntries(sections.value.map(s => [s.id, true]));
   cardCollapsed.value = new Set((rawData.value?.providers || []).map(p => p.id));
   foldAllMineCards(); // stats-107: every gateway card folds to its header stats
   persistGroups();
@@ -281,10 +328,10 @@ const collapseAll = () => {
 const allMineFolded = computed(() =>
   (myProviders.value || []).every(p => mineFolded.value.has(p.id)));
 const allExpanded = computed(() =>
-  superGroups.value.every(s => !collapsed.value[s.id]) &&
+  sections.value.every(s => !collapsed.value[s.id]) &&
   cardCollapsed.value.size === 0 && mineFolded.value.size === 0);
 const allCollapsed = computed(() =>
-  superGroups.value.every(s => !!collapsed.value[s.id]) &&
+  sections.value.every(s => !!collapsed.value[s.id]) &&
   allCardsFolded.value && allMineFolded.value);
 // Search overlay: while the term is non-empty the sections display as
 // expanded regardless of the stored state (header clicks keep writing to
@@ -308,8 +355,52 @@ async function refreshAll() {
   refreshing.value = true;
   try { await Promise.all([reloadProviders(), reload()]); }
   finally { refreshing.value = false; }
-  if (tab.value === 2) mineResyncSeq.value++;
+  if (tab.value === 'mine') mineResyncSeq.value++;
 }
+
+// stats-108: the Compare tab has NO fold levels — a pivot table has no
+// sections or cards to fold — so the Expand/Collapse all pair hides there
+// instead of decorating a tab where it can do nothing (Ibrahim). Refresh
+// all stays on every tab.
+const foldControlsVisible = computed(() => tab.value !== 'compare');
+
+// stats-108: pinned providers (tab 1) — Ibrahim: "the user can only be
+// interested in some of them, so being able to place them at the top
+// eliminates the necessary to scroll". Pin = move that seller to the top
+// of the PAGE: pinned sellers render as their own section above
+// Providers/Labs (newest pin first), out of their kind groups — no
+// duplicates, so every section count stays honest. The pinned section
+// folds like the others; ▲/▼ reorder inside it; unpin returns the card to
+// its catalog place. Cosmetic state under its own key; stale ids are
+// harmless (the id→row map lookup drops them, nothing to prune).
+const PINS_KEY = 'arena.providers.pins';
+const pinnedIds = ref([]);
+try {
+  const savedPins = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
+  if (Array.isArray(savedPins)) pinnedIds.value = savedPins.map(String);
+} catch { /* fresh visit / private mode */ }
+function persistPins() {
+  try { localStorage.setItem(PINS_KEY, JSON.stringify(pinnedIds.value)); }
+  catch { /* private mode */ }
+}
+const pinTop = (id) => {
+  pinnedIds.value = [id, ...pinnedIds.value.filter(x => x !== id)];
+  persistPins();
+};
+const unpin = (id) => {
+  pinnedIds.value = pinnedIds.value.filter(x => x !== id);
+  persistPins();
+};
+const movePin = (id, delta) => {
+  const i = pinnedIds.value.indexOf(id);
+  if (i < 0) return;
+  const list = pinnedIds.value.filter(x => x !== id);
+  list.splice(Math.max(0, Math.min(list.length, i + delta)), 0, id);
+  pinnedIds.value = list;
+  persistPins();
+};
+const isPinned = (id) => pinnedIds.value.includes(id);
+const pinnedIndex = (id) => pinnedIds.value.indexOf(id);
 
 // Compare picker: chips clustered Providers / Labs in the same order.
 const pickerProviders = computed(() => allProviders.value.filter(p => p.kind !== LAB_KIND));
@@ -833,18 +924,21 @@ const pickerTitle = (p) =>
       <b-button size="is-small" icon-left="rotate"
         :loading="refreshing || loading || mineSyncingAll"
         aria-label="Refresh all data" @click="refreshAll">Refresh all</b-button>
-      <!-- stats-106 → stats-107: Expand/Collapse all live in the page toolbar
-           — visible without scrolling and on every tab — and drive ALL fold
-           levels: the two super-sections, every catalog provider card and
-           every My providers card (folded to its header stats, tables
-           hidden) -->
-      <b-tooltip label="Unfold the sections, every provider card and every My providers card" type="is-dark" :delay="100">
-        <button type="button" class="prov-expbtn" :disabled="allExpanded" @click="expandAll">Expand all</button>
-      </b-tooltip>
-      <b-tooltip label="Fold the sections and every provider card to a one-line seller index — and every My providers card to its header stats"
-        type="is-dark" :delay="100">
-        <button type="button" class="prov-expbtn" :disabled="allCollapsed" @click="collapseAll">Collapse all</button>
-      </b-tooltip>
+      <!-- stats-106 → stats-107/108: Expand/Collapse all live in the page toolbar
+           — visible without scrolling and on every tab that HAS foldable
+           content — and drive ALL fold levels: the two super-sections, every
+           catalog provider card and every My providers card (folded to its
+           header stats, tables hidden). The Compare tab carries no fold
+           levels, so the pair hides there (stats-108). -->
+      <template v-if="foldControlsVisible">
+        <b-tooltip label="Unfold the sections, every provider card and every My providers card" type="is-dark" :delay="100">
+          <button type="button" class="prov-expbtn" :disabled="allExpanded" @click="expandAll">Expand all</button>
+        </b-tooltip>
+        <b-tooltip label="Fold the sections and every provider card to a one-line seller index — and every My providers card to its header stats"
+          type="is-dark" :delay="100">
+          <button type="button" class="prov-expbtn" :disabled="allCollapsed" @click="collapseAll">Collapse all</button>
+        </b-tooltip>
+      </template>
       <!-- stats-21: one app-wide page size — this view inherits it; the
            cards below render their own pagers without repeating the control -->
       <div class="prov-size" style="display:flex;align-items:center;gap:.45rem">
@@ -865,8 +959,19 @@ const pickerTitle = (p) =>
 
     <b-tabs v-model="tab" class="mt" size="is-small">
 
+      <!-- ── stats-108: the My providers tab renders FIRST once the user
+           has a gateway (Ibrahim: "move 'My providers' tab to the first
+           item if it's not empty") and LAST while it is empty, so the
+           add-flow stays reachable. Items are keyed by value, so the
+           ?view= deep links survive the promotion. -->
+      <template v-if="mineCount">
+        <b-tab-item value="mine" label="My providers">
+          <MyProvidersPanel :search="q" />
+        </b-tab-item>
+      </template>
+
       <!-- ── Tab 1: the original per-provider listing ─────────────────── -->
-      <b-tab-item label="By provider">
+      <b-tab-item value="catalog" label="By provider">
         <template v-if="!loading && !error">
           <!-- stats-23: the pricing filters — the SAME reusable widget as the
                Compare tab (PriceFilterControls → lib/priceFilter.js), one
@@ -894,11 +999,14 @@ const pickerTitle = (p) =>
                moved up into the page toolbar (visible without scrolling and
                on every tab); they now drive the per-card folds too -->
           <!-- stats-22: labs vs providers regroup — collapsible sections,
-              each header carries brief summary stats -->
-          <div v-for="sg in superGroups" :key="sg.id" class="prov-super mt">
+              each header carries brief summary stats. stats-108: the pinned
+              shortlist renders as the synthetic FIRST section (only while
+              pins exist) and pinned sellers leave their kind groups. -->
+          <div v-for="sg in sections" :key="sg.id" class="prov-super mt">
             <button type="button" class="prov-section-head" @click="toggleSection(sg.id)"
               :aria-expanded="!isCollapsed(sg.id)">
               <i class="fas prov-chevron" :class="isCollapsed(sg.id) ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
+              <i v-if="sg.id === 'pinned'" class="fas fa-thumbtack prov-pin-ic" title="Your pinned sellers"></i>
               <h2 class="prov-super-title">{{ sg.title }}</h2>
               <span class="prov-sec-n">{{ sg.providers.length }}</span>
               <span class="cell-sub prov-sec-stats">{{ sg.rows }} models · {{ sg.free }} free</span>
@@ -922,6 +1030,38 @@ const pickerTitle = (p) =>
                     <i class="fas prov-chevron" :class="isCardFolded(p.id) ? 'fa-chevron-right' : 'fa-chevron-down'"></i>
                     <h3 class="prov-name">{{ p.name }}</h3>
                     <span class="cell-sub">{{ p.shown.length }} model{{ p.shown.length === 1 ? '' : 's' }}<template v-if="freeCount(p)"> · {{ freeCount(p) }} free</template></span>
+                    <!-- stats-108: pin = move this seller to the top of the page
+                         (the Pinned section above); pinned cards get ▲/▼ reorder
+                         + unpin. The tools sit OUTSIDE the fold toggle — click.stop
+                         keeps a pin from folding the card. -->
+                    <span class="prov-card-tools">
+                      <template v-if="isPinned(p.id)">
+                        <button type="button" class="prov-toolbtn" :disabled="pinnedIndex(p.id) === 0"
+                          :aria-label="'Move ' + p.name + ' up among the pinned providers'"
+                          title="Move up among the pinned sellers"
+                          @click.stop="movePin(p.id, -1)" @keydown.enter.stop>
+                          <i class="fas fa-angle-up"></i>
+                        </button>
+                        <button type="button" class="prov-toolbtn" :disabled="pinnedIndex(p.id) === pinnedProviders.length - 1"
+                          :aria-label="'Move ' + p.name + ' down among the pinned providers'"
+                          title="Move down among the pinned sellers"
+                          @click.stop="movePin(p.id, +1)" @keydown.enter.stop>
+                          <i class="fas fa-angle-down"></i>
+                        </button>
+                        <button type="button" class="prov-toolbtn is-on"
+                          :aria-label="'Unpin ' + p.name"
+                          :title="'Unpin — ' + p.name + ' returns to its group below'"
+                          @click.stop="unpin(p.id)" @keydown.enter.stop>
+                          <i class="fas fa-thumbtack"></i>
+                        </button>
+                      </template>
+                      <button v-else type="button" class="prov-toolbtn"
+                        :aria-label="'Pin ' + p.name + ' to the top'"
+                        :title="'Pin to the top — ' + p.name + ' moves above every group, no scrolling needed'"
+                        @click.stop="pinTop(p.id)" @keydown.enter.stop>
+                        <i class="fas fa-thumbtack"></i>
+                      </button>
+                    </span>
                   </div>
                   <div v-show="!isCardFolded(p.id)" class="prov-card-body">
                   <table class="prov-table">
@@ -969,14 +1109,14 @@ const pickerTitle = (p) =>
           <!-- stats-106: honest empty state — when the filters empty every
                section the controls above stay reachable (and the page says
                why it is empty instead of silently showing nothing) -->
-          <div v-if="!superGroups.length" class="cell-sub" style="text-align:center;padding:1.2rem">
+          <div v-if="!sections.length" class="cell-sub" style="text-align:center;padding:1.2rem">
             No providers match the current filters — relax the search, the pricing filters or the view switches above.
           </div>
         </template>
       </b-tab-item>
 
       <!-- ── Tab 2: Compare pivot — models × providers ────────────────── -->
-      <b-tab-item label="Compare">
+      <b-tab-item value="compare" label="Compare">
         <template v-if="!loading && !error && selected">
           <!-- stats-22: chips clustered Providers / Labs, same order as tab 1.
                stats-52: each cluster collapses to the selected chips plus the
@@ -1275,14 +1415,15 @@ const pickerTitle = (p) =>
         </template>
       </b-tab-item>
 
-      <!-- ── Tab 3: My providers — user-supplied, client-side (stats-36 →
-           stats-37 re-home). No catalog guards on purpose: the panel is a
-           self-contained localStorage overlay whose only catalog touchpoint
-           is the read-only score mirror from benchmark_results.json, so it
-           must keep working even if the providers.json fetch fails.
-           stats-107: the toolbar's Refresh all reaches the panel's bulk
-           listing re-sync through the store's mineResyncSeq counter. -->
-      <b-tab-item label="My providers">
+      <!-- ── My providers (empty-browser position: last, so the add-flow
+           stays one click away). No catalog guards on purpose: the panel
+           is a self-contained localStorage overlay whose only catalog
+           touchpoint is the read-only score mirror from
+           benchmark_results.json, so it must keep working even if the
+           providers.json fetch fails. stats-107: the toolbar's Refresh all
+           reaches the panel's bulk listing re-sync through the store's
+           mineResyncSeq counter. -->
+      <b-tab-item v-if="!mineCount" value="mine" label="My providers">
         <MyProvidersPanel :search="q" />
       </b-tab-item>
     </b-tabs>
@@ -1295,19 +1436,26 @@ const pickerTitle = (p) =>
         Who sells which model, at what price — USD per 1M tokens, input / output.
         Sellers are grouped into third-party <b>Providers</b> (cloud, serverless,
         aggregators) and first-party <b>Labs</b> — the reference price for each
-        model. The free-only and max-price filters sit on both catalog tabs and
-        stay in sync, joined by the arena-ranked / new-releases view filters;
-        the toolbar adds <b>Refresh all</b> (re-fetches the catalog and the
-        benchmark snapshot in place — and on the My providers tab also re-syncs
-        every fetch-mode gateway's listing; paste-mode gateways stay manual, so
-        the key never enters the app) and <b>Expand/Collapse all</b> (sections,
-        provider cards and My providers cards, so a collapsed page reads as a
-        one-line index with the stats on each header). Or switch to "Compare"
+        model — and any seller you <b>pin</b> (the thumbtack on its card) moves
+        to a Pinned section at the very top of the page. The free-only and
+        max-price filters sit on all three tabs and stay in sync — on My
+        providers they read the gateway's own published prices (unpriced rows
+        hide while a cap is on, free rows always survive) — joined by the
+        arena-ranked / new-releases view filters; the toolbar adds
+        <b>Refresh all</b> (re-fetches the catalog and the benchmark snapshot
+        in place — and on the My providers tab also re-syncs every fetch-mode
+        gateway's listing; paste-mode gateways stay manual, so the key never
+        enters the app) and <b>Expand/Collapse all</b> (sections, provider
+        cards and My providers cards, so a collapsed page reads as a one-line
+        index with the stats on each header; hidden on Compare, which has
+        nothing to fold). Or switch to "Compare"
         for the pivot view: one row per model, one column per seller, cheapest
         cell highlighted. "My providers" connects your own gateway — its models
         are matched against the arena read-only, and with the Compare tab's
         "my gateways" switch you can overlay your own prices beside every
-        seller. Everything stays in this browser.
+        seller; your gateways' cards can be reordered (top / up / down) so the
+        ones you care about never need scrolling. Everything stays in this
+        browser.
       </div>
     </details>
 

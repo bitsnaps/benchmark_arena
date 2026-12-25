@@ -6,6 +6,7 @@ import { buildCatalogIndex, parseModelListing } from '../../src/lib/myProviders.
 import {
   buildMatchedRows, buildUnlistedRows, buildMergedRows,
   sortMergedRows, numSort, textSort, passLabelOf,
+  mineRowPricing, passesMinePricing,
 } from '../../src/lib/myProviderRows.js';
 
 // ── fake snapshot context ─────────────────────────────────────────────
@@ -210,5 +211,49 @@ describe('numSort / textSort (Buefy custom-sort contract)', () => {
     const rs = [{ s: 'b' }, { s: null }, { s: 'a' }];
     const asc = [...rs].sort((a, b) => textSort(r => r.s)(a, b, true));
     expect(asc.map(r => r.s)).toEqual(['a', 'b', null]);
+  });
+});
+
+// ── stats-108: pricing filters on the My providers tab ────────────────
+// The filter subject is the PROVIDER-side price (ownPrice on matched rows,
+// the raw published price on unlisted rows) — arena reference prices never
+// gate a row here. The predicate reuses passesPricing: free rows survive
+// any cap, unpriced rows hide while a cap is on.
+describe('mineRowPricing / passesMinePricing (stats-108)', () => {
+  it('matched rows: free twin (ownPrice 0/0) is free and survives any cap', () => {
+    const row = { key: 'claude-opus-4.6:free', free: true, ownPrice: { in: 0, out: 0, blend: 0 } };
+    expect(mineRowPricing(row)).toMatchObject({ free: true });
+    expect(passesMinePricing(row, { freeOnly: true, maxPrice: null })).toBe(true);
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: 0.5 })).toBe(true);
+  });
+  it('matched rows: the PROVIDER price is the subject, not the arena reference', () => {
+    // arena lists it at $30 (price.blend) but the gateway itself publishes $1/$4
+    const row = { key: 'gpt-5.6-luna', free: false, price: { blend: 30 },
+      ownPrice: { in: 1, out: 4, blend: (3 * 1 + 4) / 4 } };
+    expect(mineRowPricing(row).blend).toBeCloseTo(1.75);
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: 2 })).toBe(true);
+    expect(passesMinePricing(row, { freeOnly: true, maxPrice: null })).toBe(false);
+  });
+  it('matched rows: no ownPrice → unpriced → hides under a cap or free-only, survives with none', () => {
+    const row = { key: 'thinking-route', free: false, price: { blend: 12 }, ownPrice: null };
+    expect(mineRowPricing(row)).toMatchObject({ free: false, blend: null });
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: null })).toBe(true);
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: 5 })).toBe(false);
+    expect(passesMinePricing(row, { freeOnly: true, maxPrice: null })).toBe(false);
+  });
+  it('matched rows: a 0/0 provider price counts as free even without the :free flag', () => {
+    const row = { key: 'zero-priced', free: false, ownPrice: { in: 0, out: 0, blend: 0 } };
+    expect(mineRowPricing(row).free).toBe(true);
+    expect(passesMinePricing(row, { freeOnly: true, maxPrice: null })).toBe(true);
+  });
+  it('unlisted rows: the raw published price gates, blended 3:1 in:out', () => {
+    const row = { key: 'reseller-only-9b', free: false, price: { in: 0.5, out: 1.5 } };
+    expect(mineRowPricing(row).blend).toBeCloseTo((3 * 0.5 + 1.5) / 4);
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: 0.8 })).toBe(true);
+    expect(passesMinePricing(row, { freeOnly: false, maxPrice: 0.7 })).toBe(false);
+  });
+  it('unlisted rows: the :free flag keeps the row alive under any cap', () => {
+    const row = { key: 'aggregator-special-9b:free', free: true, price: { in: 0, out: 0 } };
+    expect(passesMinePricing(row, { freeOnly: true, maxPrice: 0 })).toBe(true);
   });
 });

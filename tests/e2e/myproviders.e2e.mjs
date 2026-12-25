@@ -10,8 +10,12 @@
 // tooltip / toggle persistence), persistence across reload, clear-all, the
 // stats-107 toolbar integration (per-card folds driven by Expand/Collapse
 // all with a header-stats one-line index, search force-expand, and the
-// Refresh all bulk re-sync that reports paste-mode skips honestly), and
-// a clean console.
+// Refresh all bulk re-sync that reports paste-mode skips honestly), the
+// stats-108 upgrades (My providers tab promotes to FIRST position while
+// gateways exist and demotes when empty, header refresh reachable without
+// unfolding, manual top/up/down card ordering, and the shared pricing
+// filters evaluated against the gateway's OWN prices with honest notes),
+// and a clean console.
 // Runs under tests/run-e2e.mjs (vite preview on 4173, base /benchmark_arena/).
 import { chromium } from 'playwright';
 import { loadSnapshot, makeMirror, scoreForModel } from '../helpers/snapshot.mjs';
@@ -91,6 +95,12 @@ const SOL_FIXTURE = JSON.stringify({
   if (page.url().includes('view=mine')) ok('tab click activates the panel and writes the ?view=mine deep link');
   else fail('tab click did not update the URL: ' + page.url());
 
+  // stats-108: with zero gateways the My providers tab stays LAST
+  const freshTabs = (await page.locator('.tabs li').allInnerTexts()).map(s => s.trim());
+  if (freshTabs[freshTabs.length - 1].includes('My providers'))
+    ok('stats-108: fresh browser — My providers is the last tab (nothing to promote)');
+  else fail(`fresh tab order wrong: ${freshTabs.join('|')}`);
+
   // ── 2. add via paste mode ──
   await page.click('[aria-label="Add provider"]');
   await page.waitForSelector('.mp-modal', { timeout: 5000 });
@@ -101,6 +111,12 @@ const SOL_FIXTURE = JSON.stringify({
   await page.fill('[aria-label="Paste listing"]', FIXTURE);
   await page.click('[aria-label="Save provider"]');
   await page.waitForSelector('.mp-banner', { timeout: 10000 });
+
+  // stats-108: with a gateway stored, My providers promotes to the FIRST tab
+  const promoted = (await page.locator('.tabs li').allInnerTexts()).map(s => s.trim());
+  if (promoted[0].includes('My providers'))
+    ok('stats-108: My providers promotes to the FIRST tab once a gateway exists');
+  else fail(`tab promotion wrong: ${promoted.join('|')}`);
 
   // ── 3. banner + matched/unlisted split ──
   const banner = (await page.locator('.mp-banner').innerText()).replace(/\s+/g, ' ').trim();
@@ -474,6 +490,95 @@ const SOL_FIXTURE = JSON.stringify({
   if (refreshMsg.includes('paste-mode')) ok('Refresh all reports the paste-mode skip: ' + refreshMsg.slice(0, 90) + '…');
   else fail('bulk refresh note unexpected: ' + refreshMsg);
 
+  // ── 8g. stats-108: header refresh without unfolding + manual ordering
+  //        + the pricing filters on this tab ────────────────────────────
+  // Refresh moved UP to the card header (next to View all): fold a card
+  // and the refresh is still reachable — in paste mode it opens the paste
+  // dialog (the honest manual path; the key never enters the app unless
+  // pasted).
+  const unoCard2 = page.locator('.mp-card', { hasText: 'UnoRouter Example' });
+  await unoCard2.locator('.mp-fold-head').click();
+  await page.waitForTimeout(250);
+  const headRefresh = unoCard2.locator('[aria-label="Refresh listing for UnoRouter Example"]');
+  if (await headRefresh.isVisible())
+    ok('stats-108: refresh lives on the card header — reachable while folded');
+  else fail('header refresh missing while the card is folded');
+  await headRefresh.click();
+  await page.waitForSelector('.mp-modal', { timeout: 5000 });
+  ok('paste-mode header refresh opens the paste dialog without unfolding');
+  await page.click('.mp-modal-foot button:has-text("Cancel")');
+  await page.waitForSelector('.mp-modal', { state: 'detached', timeout: 5000 });
+  await unoCard2.locator('.mp-fold-head').click(); // unfold back
+  await page.waitForTimeout(250);
+
+  // manual ordering — the store array IS the card order (and the Compare
+  // mine-chip order): Sol to the top, then back down.
+  const cardOrder = async () => (await page.locator('.mp-card .mp-name').allInnerTexts()).map(s => s.trim());
+  let cardOrd = await cardOrder();
+  if (cardOrd[0] === 'UnoRouter Example' && cardOrd[1] === 'Sol Gateway')
+    ok(`baseline card order: ${cardOrd.join(' → ')}`);
+  else fail(`baseline order unexpected: ${cardOrd.join('|')}`);
+  await page.click('[aria-label="Move Sol Gateway to the top"]');
+  await page.waitForTimeout(250);
+  cardOrd = await cardOrder();
+  if (cardOrd[0] === 'Sol Gateway' && cardOrd[1] === 'UnoRouter Example')
+    ok(`move-to-top reorders the cards: ${cardOrd.join(' → ')}`);
+  else fail(`move-to-top wrong: ${cardOrd.join('|')}`);
+  await page.click('[aria-label="Move Sol Gateway down"]');
+  await page.waitForTimeout(250);
+  cardOrd = await cardOrder();
+  if (cardOrd[0] === 'UnoRouter Example' && cardOrd[1] === 'Sol Gateway')
+    ok(`move-down restores the order: ${cardOrd.join(' → ')}`);
+  else fail(`move-down wrong: ${cardOrd.join('|')}`);
+
+  // the pricing filters join this tab (the SAME shared widget as the
+  // catalog tabs) — the subject is the gateway's OWN published price.
+  // FIXTURE: opus paid 2/10 (blend 4), luna 1/4 (blend 1.75), the :free
+  // twin 0/0; unlisted: private + image (unpriced), aggregator:free.
+  await page.locator('.mp-filters label.switch', { hasText: 'free only' }).click();
+  await page.waitForTimeout(400);
+  const freeMatched = await page.locator('.mp-matched .model-link').count();
+  if (freeMatched === 1)
+    ok('free-only keeps just the :free SKU in the matched table');
+  else fail(`free-only matched rows: ${freeMatched} (expected 1)`);
+  const freeUnlisted = await page.locator('.mp-unlisted-table tbody tr').count();
+  if (freeUnlisted === 1)
+    ok('free-only keeps the :free unlisted SKU (unpriced rows hide)');
+  else fail(`free-only unlisted rows: ${freeUnlisted} (expected 1)`);
+  const solNote = page.locator('.mp-card', { hasText: 'Sol Gateway' }).locator('.mp-filter-note');
+  if (await solNote.count())
+    ok('a gateway with no free listings says so honestly (no silent blank)');
+  else fail('pricing-hidden note missing on the Sol card');
+
+  // free-only off — the full view returns before the cap test (5 matched
+  // rows across BOTH gateways: UnoRouter's 4 + Sol's 1)
+  await page.locator('.mp-filters label.switch', { hasText: 'free only' }).click();
+  await page.waitForTimeout(300);
+  const offMatched = await page.locator('.mp-matched .model-link').count();
+  if (offMatched === 5)
+    ok('free-only off restores every matched row (4 UnoRouter + 1 Sol)');
+  else fail(`free-only off restore: ${offMatched} (expected 5)`);
+
+  // max-price slider: Buefy's slider is a DIV thumb (no native input) —
+  // Home = $0 cap (only free SKUs survive — free counts as $0), End =
+  // "any price" (everything back).
+  const thumb = page.locator('.mp-filters [role="slider"]');
+  await thumb.focus();
+  await thumb.press('Home');
+  await page.waitForTimeout(400);
+  const zeroLabel = (await page.locator('.mp-filters .pm-price-label').innerText()).trim();
+  const zeroMatched = await page.locator('.mp-matched .model-link').count();
+  if (zeroMatched === 1 && zeroLabel.includes('$0'))
+    ok(`max-price cap $0 keeps only the free SKUs (${zeroLabel})`);
+  else fail(`cap $0 wrong: label="${zeroLabel}" rows=${zeroMatched} (expected 1)`);
+  await thumb.press('End');
+  await page.waitForTimeout(400);
+  const backLabel = (await page.locator('.mp-filters .pm-price-label').innerText()).trim();
+  const backMatched = await page.locator('.mp-matched .model-link').count();
+  if (backMatched === 5 && backLabel.includes('any price'))
+    ok('slider End ("any price") restores every matched row');
+  else fail(`slider-off restore: ${backMatched} rows, label "${backLabel}" (expected 5)`);
+
   // ── 9. persistence across reload ──
   await page.reload({ waitUntil: 'networkidle' });
   await page.waitForSelector('.mp-card', { timeout: 10000 });
@@ -489,6 +594,13 @@ const SOL_FIXTURE = JSON.stringify({
   await page.click('button:has-text("Really clear everything?")');
   await page.waitForSelector('.mp-empty', { timeout: 5000 });
   ok('clear-all (two-step) returns to the empty state');
+
+  // stats-108: empty again — the tab demotes back to LAST
+  await page.waitForTimeout(300);
+  const demoted = (await page.locator('.tabs li').allInnerTexts()).map(s => s.trim());
+  if (demoted[demoted.length - 1].includes('My providers'))
+    ok('stats-108: empty again — My providers demotes back to the last tab');
+  else fail(`tab demotion wrong: ${demoted.join('|')}`);
 
   // ── 10b. clear-all also dissolves the overlay (v2) ──
   await page.click('.tabs li a:has-text("Compare")');

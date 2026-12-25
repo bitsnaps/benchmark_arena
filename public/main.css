@@ -663,6 +663,21 @@ a.hbar:hover .name { color: var(--teal); }
 .prov-card-head .cell-sub { margin-left: auto; white-space: nowrap; }
 .prov-card-head:focus-visible { outline: 1px solid rgba(139, 156, 255, 0.55); }
 .prov-card.is-folded { padding: .55rem 1.15rem; }
+/* stats-108: pinned providers — per-card pin/reorder tools at the right
+   edge of the card header (OUTSIDE the fold toggle: the buttons stop
+   propagation, so a pin never folds the card) */
+.prov-card-tools { margin-left: .35rem; display: flex; align-items: center; gap: .1rem; }
+.prov-toolbtn {
+  border: none; background: none; cursor: pointer;
+  color: var(--faint); opacity: .55;
+  padding: .16rem .38rem; border-radius: 6px; font-size: .8rem; line-height: 1;
+}
+.prov-toolbtn:hover:not(:disabled) { opacity: 1; background: rgba(139, 156, 255, 0.14); color: var(--text); }
+.prov-toolbtn:disabled { opacity: .18; cursor: default; }
+.prov-toolbtn.is-on { color: var(--teal); opacity: .9; }
+/* the pinned section itself — a subtle teal accent so the shortlist reads
+   as "yours", not as a taxonomy group */
+.prov-pin-ic { color: var(--teal); font-size: .78rem; }
 .prov-card-body { margin-top: .5rem; }
 /* stats-106: the page intro moved to a bottom disclosure — the top stays
    lean (title + prices-as-of only) and the tables start one row lower */

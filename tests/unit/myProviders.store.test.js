@@ -190,4 +190,47 @@ describe('myProviders store', () => {
     expect(mem.has(s.MINE_FOLDS_KEY)).toBe(true);
     expect(mem.get(s.MINE_FOLDS_KEY)).toBe(JSON.stringify([p.id]));
   });
+
+  // ── stats-108: manual card ordering — the providers ARRAY order IS the
+  // card order, so reorder mutates + persists it; boundary moves are no-ops
+  it('moveProviderToTop moves a provider to the front and persists the order', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const a = s.addProvider({ label: 'A' });
+    const b = s.addProvider({ label: 'B' });
+    const c = s.addProvider({ label: 'C' });
+    s.moveProviderToTop(c.id);
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['C', 'A', 'B']);
+    const doc = JSON.parse(mem.get(s.STORAGE_KEY));
+    expect(doc.providers.map(p => p.label)).toEqual(['C', 'A', 'B']);
+    // already-first and unknown ids are no-ops
+    s.moveProviderToTop(c.id);
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['C', 'A', 'B']);
+    s.moveProviderToTop('nope');
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['C', 'A', 'B']);
+    expect(b.id).toBeTruthy(); // ids stable through reorders
+    expect(a.id).toBeTruthy();
+  });
+
+  it('moveProvider swaps neighbors both ways and refuses boundary moves', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const a = s.addProvider({ label: 'A' });
+    const b = s.addProvider({ label: 'B' });
+    const c = s.addProvider({ label: 'C' });
+    s.moveProvider(b.id, -1);
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['B', 'A', 'C']);
+    s.moveProvider(b.id, +1); // B sits at the top now — one down puts it back between A and C
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['A', 'B', 'C']);
+    // boundaries: moving the first up or the last down changes nothing
+    s.moveProvider(a.id, -1);
+    s.moveProvider(c.id, +1);
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['A', 'B', 'C']);
+    s.moveProvider('nope', +1);
+    expect(s.useMyProviders().providers.value.map(p => p.label)).toEqual(['A', 'B', 'C']);
+    // the order survives the module round-trip (a fresh browser reads it)
+    const s2 = await freshStore();
+    await s2.ensureMyProvidersLoaded();
+    expect(s2.useMyProviders().providers.value.map(p => p.label)).toEqual(['A', 'B', 'C']);
+  });
 });

@@ -32,12 +32,18 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { parseModelListing, buildCatalogIndex, matchListing, normalizePriceKeys, previewPricingKeys } from '../lib/myProviders.js';
 import { routedFetch } from '../lib/apiBackend.js';
-import { buildMatchedRows, buildUnlistedRows, sortMatchedRows, numSort, textSort } from '../lib/myProviderRows.js';
+import { buildMatchedRows, buildUnlistedRows, sortMatchedRows, numSort, textSort, passesMinePricing } from '../lib/myProviderRows.js';
 import { fmtScore, fmtCtx, fmtUsd, scoreColor } from '../lib/format.js';
 import { useData } from '../stores/data.js';
 import {
   useMyProviders,
 } from '../stores/myProviders.js';
+// stats-108: the pricing filters join this tab — the SAME reusable widget
+// and shared singleton state the two catalog tabs use (one state, all
+// three tabs agree); the filter SUBJECT here is the gateway's own
+// published price (lib/myProviderRows.js passesMinePricing).
+import PriceFilterControls from './PriceFilterControls.vue';
+import { usePriceFilter } from '../lib/priceFilter.js';
 
 // Shared search from the Providers page toolbar (spans all three tabs).
 const props = defineProps({
@@ -48,6 +54,7 @@ const {
   providers, ensureMyProvidersLoaded,
   addProvider, updateProvider, removeProvider, clearAll,
   setModels, setError, exportPayload, importPayload, hasAnyKey,
+  moveProviderToTop, moveProvider, // stats-108: manual card ordering
   // stats-107: the shared fold state + bulk-sync flag (the page toolbar's
   // Expand/Collapse all and Refresh all drive this panel through them)
   mineFolded, toggleMineCard, mineSyncingAll, mineResyncSeq,
@@ -358,24 +365,45 @@ function unlistedRows(p) {
 // surviving rows drop off the tab; with no term everything renders as-is.
 const lo = (s) => String(s || '').toLowerCase();
 const searchTerm = computed(() => lo(props.search).trim());
+// stats-108: the pricing filters join this tab — the SAME shared widget
+// and singleton state the two catalog tabs use (one state, all three tabs
+// agree). The filter SUBJECT here is the gateway's OWN published price
+// (passesMinePricing), and a pricing-filtered card never drops off the
+// tab: the user's gateways are data, not catalog rows — a card whose rows
+// all hide stays visible with an honest note, so "free only" can never
+// blank the tab confusingly (the original stats-37 concern, now answered
+// instead of avoided).
+const { freeOnly, maxPrice } = usePriceFilter();
+const pricingArgs = computed(() => ({ freeOnly: freeOnly.value, maxPrice: maxPrice.value }));
+const filtersActive = computed(() => freeOnly.value || maxPrice.value != null);
+const pricingHidesAll = (rows) => filtersActive.value && rows.length > 0;
 const cards = computed(() => {
   const term = searchTerm.value;
-  return (providers.value || [])
-    .map(p => {
-      const matched = matchedRows(p);
-      const unlisted = unlistedRows(p);
-      // stats-107: header stats — the folded one-line index still carries
-      // the match ratio (the same numbers the match banner shows unfolded)
-      const stats = catalogIndex.value ? matchOf(p).stats : null;
-      const nonChat = nonChatCount(p);
-      if (!term) return { p, matched, unlisted, stats, nonChat, browse: false };
-      const browse = lo(p.label).includes(term) || lo(p.baseUrl).includes(term);
+  const pricing = pricingArgs.value;
+  const list = providers.value || [];
+  return list
+    .map((p, idx) => {
+      // search scope first (stats-37 contract), pricing filter on top
+      const browse = !!term && (lo(p.label).includes(term) || lo(p.baseUrl).includes(term));
+      const sfM = (!term || browse)
+        ? matchedRows(p)
+        : matchedRows(p).filter(r => lo(r.name).includes(term) || lo(r.key).includes(term));
+      const sfU = (!term || browse)
+        ? unlistedRows(p)
+        : unlistedRows(p).filter(r => lo(r.key).includes(term));
       return {
         p,
-        matched: browse ? matched : matched.filter(r => lo(r.name).includes(term) || lo(r.key).includes(term)),
-        unlisted: browse ? unlisted : unlisted.filter(r => lo(r.key).includes(term)),
-        stats,
-        nonChat,
+        idx,
+        first: idx === 0,
+        last: idx === list.length - 1,
+        matched: sfM.filter(r => passesMinePricing(r, pricing)),
+        matchedAll: sfM,
+        unlisted: sfU.filter(r => passesMinePricing(r, pricing)),
+        unlistedAll: sfU,
+        // stats-107: header stats — the folded one-line index still carries
+        // the match ratio (the same numbers the match banner shows unfolded)
+        stats: catalogIndex.value ? matchOf(p).stats : null,
+        nonChat: nonChatCount(p),
         browse,
       };
     })
@@ -488,6 +516,15 @@ function fmtSync(ts) {
       </b-button>
     </div>
 
+    <!-- stats-108: the pricing filters join this tab — the SAME widget and
+         shared state the two catalog tabs use (one state, all three tabs
+         agree). The subject here is the gateway's own published price:
+         unpriced rows hide while a cap is on, free rows always survive,
+         and a fully-hidden card says so honestly instead of vanishing. -->
+    <div class="mp-filters" role="group" aria-label="Pricing filters">
+      <PriceFilterControls />
+    </div>
+
     <p v-if="msg" class="mp-msg" role="status">{{ msg }}</p>
 
     <div v-if="!loading && providers && !providers.length" class="panel-lab mp-empty">
@@ -528,6 +565,14 @@ function fmtSync(ts) {
           </div>
         </div>
         <div class="mp-actions-row">
+          <!-- stats-108: refresh lives at the TOP of the card now (next to
+               View all) — reachable without unfolding the listing. Fetch
+               mode re-pours GET /models in place; paste mode reopens the
+               paste dialog (the key never enters the app unless pasted). -->
+          <b-button size="is-small" icon-left="rotate" :disabled="busy" :loading="busy"
+            :aria-label="'Refresh listing for ' + c.p.label" @click="resync(c.p)">
+            {{ c.p.mode === 'paste' ? 'Paste fresh' : 'Refresh' }}
+          </b-button>
           <!-- stats-66: full page for this provider — one sortable table with
                every listed model, paginated with the shared page size -->
           <b-button tag="router-link" size="is-small" type="is-primary"
@@ -535,6 +580,22 @@ function fmtSync(ts) {
             :aria-label="'View all ' + (c.p.models || []).length + ' listed models for ' + c.p.label">
             View all {{ (c.p.models || []).length }}
           </b-button>
+          <!-- stats-108: manual ordering — top / up / down (Ibrahim: place
+               the interesting gateways at the top so scrolling disappears);
+               the providers array order IS the card order, persisted by the
+               store, preserved by export/import. -->
+          <b-button size="is-small" icon-left="angles-up" :disabled="c.first"
+            :aria-label="'Move ' + c.p.label + ' to the top'"
+            title="Move to the top of the list"
+            @click="moveProviderToTop(c.p.id)" />
+          <b-button size="is-small" icon-left="angle-up" :disabled="c.first"
+            :aria-label="'Move ' + c.p.label + ' up'"
+            title="Move up one position"
+            @click="moveProvider(c.p.id, -1)" />
+          <b-button size="is-small" icon-left="angle-down" :disabled="c.last"
+            :aria-label="'Move ' + c.p.label + ' down'"
+            title="Move down one position"
+            @click="moveProvider(c.p.id, +1)" />
           <b-button size="is-small" :aria-label="'Edit ' + c.p.label" @click="openEdit(c.p)">Edit</b-button>
           <b-button size="is-small" type="is-danger" :outlined="armedDelete !== c.p.id"
             :aria-label="'Delete ' + c.p.label" @click="deleteClicked(c.p)">
@@ -568,19 +629,15 @@ function fmtSync(ts) {
               · {{ c.nonChat }} non-chat (image / embedding) models tagged in the Unlisted table
             </template>
           </p>
-          <!-- stats-66: the refresh lives ON the data — one request re-pours
-               both tables. Fetch mode re-reads GET /models from the provider;
-               paste mode reopens the paste dialog (the key never enters the
-               app unless you paste it). -->
-          <b-button size="is-small" icon-left="rotate" :disabled="busy" :loading="busy"
-            :aria-label="'Refresh listing for ' + c.p.label" @click="resync(c.p)">
-            {{ c.p.mode === 'paste' ? 'Paste fresh' : 'Refresh' }}
-          </b-button>
+          <!-- stats-108: the per-card refresh moved UP to the header actions
+               row (next to View all) — one click without unfolding; the
+               banner row carries the sync-truth only. -->
         </div>
 
-        <h3 class="mp-sec">On the arena <span class="chip chip-quiet">{{ c.matched.length }}</span></h3>
-        <b-table class="mp-table mp-matched" :data="c.matched" :hoverable="true" :paginated="c.matched.length > 12" per-page="12"
-          :custom-is-checked="undefined">
+        <template v-if="c.matched.length">
+          <h3 class="mp-sec">On the arena <span class="chip chip-quiet">{{ c.matched.length }}</span></h3>
+          <b-table class="mp-table mp-matched" :data="c.matched" :hoverable="true" :paginated="c.matched.length > 12" per-page="12"
+            :custom-is-checked="undefined">
           <!-- stats-67: ONE model column — arena name is primary, the exact
                listing id rides as a tag beneath it (Ibrahim: two columns for
                the same info wasted half the card). CL dropped (not useful
@@ -621,6 +678,13 @@ function fmtSync(ts) {
             </template>
           </b-table-column>
         </b-table>
+        </template>
+        <!-- stats-108: honest note when the pricing filters hide every
+             matched row — the card stays, the filter stays reachable, and
+             nothing blanks silently -->
+        <p v-else-if="pricingHidesAll(c.matchedAll)" class="mp-filter-note" role="note">
+          The pricing filters above hide all {{ c.matchedAll.length }} matched row{{ c.matchedAll.length === 1 ? '' : 's' }} — this gateway publishes no free listing within the cap. Relax the filters to see them again.
+        </p>
         <p v-if="c.browse && !c.matched.length && !c.unlisted.length" class="mp-msg">
           This provider is named in the search — showing its full listing.
         </p>
@@ -667,6 +731,10 @@ function fmtSync(ts) {
             </b-table-column>
           </b-table>
         </b-collapse>
+        <!-- stats-108: same honest accounting for the unlisted table -->
+        <p v-else-if="pricingHidesAll(c.unlistedAll)" class="mp-filter-note" role="note">
+          The pricing filters above hide all {{ c.unlistedAll.length }} unlisted row{{ c.unlistedAll.length === 1 ? '' : 's' }} — none is free and none publishes a price within the cap.
+        </p>
       </template>
       </div>
     </div>
@@ -787,6 +855,9 @@ function fmtSync(ts) {
 .mp-fold-head .prov-chevron { margin-top: .35em; }
 .mp-id-main { min-width: 0; }
 .mp-card.is-folded { padding: .6rem 1.2rem; }
+/* stats-108: the pricing-filter row + honest hidden-by-filters notes */
+.mp-filters { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.mp-filter-note { margin: 0; padding: 8px 10px; border-radius: 8px; background: rgba(127, 127, 127, 0.08); color: var(--ink-2, #556); font-size: 0.9em; }
 /* stats-107: the body keeps the card's old flex rhythm (one 12px gap
    between siblings) so unfolding renders exactly as before the fold */
 .mp-card-body { display: flex; flex-direction: column; gap: 12px; }

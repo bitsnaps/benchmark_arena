@@ -98,6 +98,30 @@ export function removeProvider(id) {
   commit();
 }
 
+// ── stats-108: manual card ordering (Ibrahim: "re-order list (move to
+// top/down) … being able to place them at the top eliminates the scroll")
+// — the providers ARRAY order IS the card order (and the Compare mine-chip
+// order), so reordering mutates the array itself: persisted by the same
+// storage commit, preserved by export/import, no new payload field.
+// Boundary moves are no-ops (already first/last, unknown id).
+export function moveProviderToTop(id) {
+  const list = providers.value || [];
+  const i = list.findIndex(p => p.id === id);
+  if (i <= 0) return;
+  providers.value = [list[i], ...list.slice(0, i), ...list.slice(i + 1)];
+  commit();
+}
+
+export function moveProvider(id, delta) {
+  const list = [...(providers.value || [])];
+  const i = list.findIndex(p => p.id === id);
+  const j = i + delta;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  providers.value = list;
+  commit();
+}
+
 export function clearAll() {
   providers.value = [];
   commit();
@@ -232,6 +256,7 @@ export function useMyProviders() {
     providers, hasAny, hasAnyKey, ensureMyProvidersLoaded,
     addProvider, updateProvider, removeProvider, clearAll,
     setModels, setError, exportPayload, importPayload,
+    moveProviderToTop, moveProvider, // stats-108: manual card ordering
     mineFolded, toggleMineCard, foldAllMineCards, unfoldAllMineCards,
     mineSyncingAll, mineResyncSeq,
   };

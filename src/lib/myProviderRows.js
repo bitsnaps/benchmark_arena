@@ -16,6 +16,7 @@
 
 import { extractPricingFor, matchListing } from './myProviders.js';
 import { priceBlend, slugify } from './format.js';
+import { passesPricing } from './priceFilter.js';
 
 // stats-39: preview/route/thinksearch added; combo passes ('route+dated')
 // render as 'route tag + dated snapshot' via the segment join.
@@ -118,6 +119,33 @@ export function buildUnlistedRows(p, { catalogIndex, includeNonChat = false }) {
     }
   }
   return rows.sort((a, b) => a.key.localeCompare(b.key));
+}
+
+// ── stats-108: pricing filters on the My providers tab ────────────────
+// The SAME predicate the catalog tabs use (passesPricing — free rows
+// survive any cap, unpriced rows hide while a cap is on), but the filter's
+// SUBJECT differs by design: here it is the PROVIDER-side price — what the
+// user's own gateway publishes (matched rows: ownPrice, the render-time
+// custom-keys lens; unlisted rows: the raw published price) — because this
+// tab is about what YOUR gateways charge. Arena reference prices never
+// gate a row: a matched row the arena prices at $30 stays visible under a
+// $10 cap when the gateway itself lists it cheap. A row is free when the
+// listing flags it (:free twin) or its provider price is 0/0. Unpriced
+// rows are never "free" — they hide under both filters and come back when
+// the filters relax (honest, never guessed).
+export function mineRowPricing(row) {
+  const own = row.ownPrice || null;
+  const pub = own || ((row.price && (row.price.in != null || row.price.out != null))
+    ? { in: row.price.in ?? null, out: row.price.out ?? null,
+        blend: priceBlend({ input: row.price.in ?? undefined, output: row.price.out ?? undefined }) }
+    : null);
+  const free = !!row.free || !!(pub && pub.in === 0 && (pub.out ?? 0) === 0);
+  return { blend: pub ? (pub.blend ?? null) : null, free };
+}
+
+export function passesMinePricing(row, pricing) {
+  const { blend, free } = mineRowPricing(row);
+  return passesPricing(row, { blend, free }, pricing);
 }
 
 // Card-table order (unchanged stats-37 contract): the provider's focus

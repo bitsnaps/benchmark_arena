@@ -988,6 +988,87 @@ const run = async () => {
     await page.click('.tabs li >> text=By provider');
     await page.waitForSelector('.prov-card', { timeout: 10000 });
 
+    // ── 5g. stats-108: pinned providers + per-tab fold controls ────────
+    // The Compare tab has NO fold levels — a pivot table has no cards —
+    // so the Expand/Collapse all pair hides there (Ibrahim) while Refresh
+    // all stays on every tab.
+    await page.click('.tabs li >> text=Compare');
+    await page.waitForSelector('.pm-table', { timeout: 10000 });
+    const cmpExpand = await page.locator('button:has-text("Expand all")').count();
+    const cmpRefresh = await page.locator('button:has-text("Refresh all")').count();
+    if (!cmpExpand && cmpRefresh)
+      ok('stats-108: Expand/Collapse all hidden on Compare (nothing to fold), Refresh all stays');
+    else fail(`Compare toolbar wrong: expand=${cmpExpand} refresh=${cmpRefresh}`);
+
+    // back to tab 1: the fold pair is visible again
+    await page.click('.tabs li >> text=By provider');
+    await page.waitForSelector('.prov-card', { timeout: 10000 });
+    if (await page.locator('button:has-text("Expand all")').count())
+      ok('fold controls return on the By provider tab');
+    else fail('fold controls missing on By provider');
+
+    // pin = move a seller to the top of the PAGE: a synthetic "Pinned"
+    // section renders first and the card LEAVES its kind group — no
+    // duplicates, so every section count stays honest.
+    const second = [...catalog.providers].sort((a, b) => b.models.length - a.models.length)[1];
+    await page.locator(`[aria-label="Pin ${biggest.name} to the top"]`).click();
+    await page.waitForTimeout(250);
+    const pinTitles = (await page.locator('.prov-super-title').allInnerTexts()).map(s => s.trim());
+    if (pinTitles[0] === 'Pinned')
+      ok('the Pinned section renders first (above Providers/Labs)');
+    else fail(`pinned section missing: "${pinTitles.join('|')}"`);
+    const pinnedSection = page.locator('.prov-super', { has: page.locator('.prov-super-title', { hasText: 'Pinned' }) });
+    const pinnedNames = (await pinnedSection.locator('.prov-name').allInnerTexts()).map(s => s.trim());
+    if (pinnedNames.includes(biggest.name))
+      ok(`"${biggest.name}" moved into the pinned section`);
+    else fail(`pinned card missing: "${pinnedNames.join('|')}"`);
+    // the card left its kind group — the group counts subtract it
+    const biggestIsLab = biggest.kind === 'first-party';
+    const expProvAfter = provCount - (biggestIsLab ? 0 : 1);
+    const expLabAfter = labCount - (biggestIsLab ? 1 : 0);
+    const provAfter = await provSection.locator('.prov-card').count();
+    const labAfter = await labSection.locator('.prov-card').count();
+    if (provAfter === expProvAfter && labAfter === expLabAfter)
+      ok(`pinned card left its group (Providers ${provAfter}/${expProvAfter}, Labs ${labAfter}/${expLabAfter})`);
+    else fail(`counts wrong after pin: prov=${provAfter}/${expProvAfter} lab=${labAfter}/${expLabAfter}`);
+
+    // a second pin lands ABOVE the first (newest first); move-down reorders
+    await page.locator(`[aria-label="Pin ${second.name} to the top"]`).click();
+    await page.waitForTimeout(250);
+    let pinOrder = (await pinnedSection.locator('.prov-name').allInnerTexts()).map(s => s.trim());
+    if (pinOrder[0] === second.name && pinOrder[1] === biggest.name)
+      ok(`newest pin first: ${pinOrder.join(' → ')}`);
+    else fail(`pin order wrong: ${pinOrder.join('|')}`);
+    await page.locator(`[aria-label="Move ${second.name} down among the pinned providers"]`).click();
+    await page.waitForTimeout(250);
+    pinOrder = (await pinnedSection.locator('.prov-name').allInnerTexts()).map(s => s.trim());
+    if (pinOrder[0] === biggest.name && pinOrder[1] === second.name)
+      ok(`move-down reorders the shortlist: ${pinOrder.join(' → ')}`);
+    else fail(`move-down wrong: ${pinOrder.join('|')}`);
+
+    // the pin survives a reload (own localStorage key)
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.prov-card', { timeout: 10000 });
+    const persistedPin = (await page.locator('.prov-super-title').allInnerTexts()).map(s => s.trim());
+    if (persistedPin[0] === 'Pinned')
+      ok('pin state persists across reload');
+    else fail(`pin lost after reload: "${persistedPin.join('|')}"`);
+
+    // unpin both — the taxonomy dissolves back to Providers/Labs
+    await page.locator(`[aria-label="Unpin ${biggest.name}"]`).click();
+    await page.waitForTimeout(200);
+    await page.locator(`[aria-label="Unpin ${second.name}"]`).click();
+    await page.waitForTimeout(250);
+    const restoredTitles = (await page.locator('.prov-super-title').allInnerTexts()).map(s => s.trim());
+    if (!restoredTitles.includes('Pinned') && restoredTitles.join('|') === 'Providers|Labs')
+      ok('unpin dissolves the Pinned section and restores the taxonomy');
+    else fail(`unpin restore wrong: "${restoredTitles.join('|')}"`);
+    const provRestored = await provSection.locator('.prov-card').count();
+    const labRestored = await labSection.locator('.prov-card').count();
+    if (provRestored === provCount && labRestored === labCount)
+      ok(`section counts fully restored (${provRestored}/${provCount} providers, ${labRestored}/${labCount} labs)`);
+    else fail(`restore counts wrong: ${provRestored}/${provCount} ${labRestored}/${labCount}`);
+
     // ── 6. Console cleanliness ──────────────────────────────────────
     const real = consoleErrors.filter(e => !/favicon|Download the Vue Devtools/i.test(e));
     if (!real.length) ok('zero console errors on the providers page');

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "kinds": [
     "first-party",
     "cloud",
@@ -2017,7 +2017,7 @@
           "in": 0.1,
           "out": 0.1,
           "cache": 0.01,
-          "ctx": 262144,
+          "ctx": 131072,
           "name": "Mistral: Ministral 3 3B 2512"
         },
         {
@@ -2025,7 +2025,7 @@
           "in": 0.1,
           "out": 0.1,
           "cache": 0.01,
-          "ctx": 262144
+          "ctx": 131072
         },
         {
           "id": "mistral/ministral-3-8b-2512",
@@ -2191,7 +2191,7 @@
           "in": 0.3,
           "out": 0.9,
           "cache": 0.03,
-          "ctx": 128000,
+          "ctx": 256000,
           "name": "Mistral: Codestral 2508"
         },
         {
@@ -2199,21 +2199,21 @@
           "in": 0.3,
           "out": 0.9,
           "cache": 0.03,
-          "ctx": 128000
+          "ctx": 256000
         },
         {
           "id": "mistral/mistral-code-fim-latest",
           "in": 0.3,
           "out": 0.9,
           "cache": 0.03,
-          "ctx": 128000
+          "ctx": 256000
         },
         {
           "id": "mistral/mistral-code-latest",
           "in": 0.3,
           "out": 0.9,
           "cache": 0.03,
-          "ctx": 128000
+          "ctx": 256000
         },
         {
           "id": "mistral/deepseek-v4-1-flash-1017",
@@ -2222,13 +2222,6 @@
           "cache": 0.007,
           "ctx": 1048576,
           "name": "DeepSeek: DeepSeek V4.1 Flash 1017"
-        },
-        {
-          "id": "mistral/deepseek-v4-1-flash-1214",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.007,
-          "ctx": 1048576
         },
         {
           "id": "mistral/mistral-large-2512",
@@ -16742,13 +16735,6 @@
           "ctx": 163840
         },
         {
-          "id": "fireworks_ai/accounts/fireworks/models/deepseek-v4p1-flash-1017-us",
-          "in": 0.45,
-          "out": 1.8,
-          "cache": 0.009,
-          "ctx": 1048576
-        },
-        {
           "id": "fireworks_ai/accounts/fireworks/models/qwen3-coder-480b-a35b-instruct",
           "in": 0.45,
           "out": 1.8,
@@ -17052,6 +17038,13 @@
         },
         {
           "id": "fireworks_ai/accounts/fireworks/models/glm-5p3",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1048576
+        },
+        {
+          "id": "fireworks_ai/accounts/fireworks/models/glm-5p4",
           "in": 1.4,
           "out": 4.4,
           "cache": 0.26,
@@ -17934,8 +17927,7 @@
           "in": 0.45,
           "out": 1.2,
           "cache": 0.1,
-          "ctx": 524288,
-          "name": "Thinking Machines: Inkling Small"
+          "ctx": 524288
         },
         {
           "id": "deepinfra/Sao10K/L3.1-70B-Euryale-v2.2",
@@ -21831,8 +21823,7 @@
           "in": 0.5,
           "out": 1.2,
           "cache": 0.1,
-          "ctx": 1048576,
-          "name": "Thinking Machines: Inkling Small"
+          "ctx": 1048576
         },
         {
           "id": "baseten/deepseek-ai/DeepSeek-V3.1",
@@ -24323,6 +24314,13 @@
           "ctx": 131072
         },
         {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "name": "Meta: Llama 3.1 8B Instruct",
+          "in": 0.02,
+          "out": 0.04,
+          "ctx": 131072
+        },
+        {
           "id": "sao10k/l3-lunaris-8b",
           "name": "Sao10K: Llama 3 8B Lunaris",
           "in": 0.04,
@@ -24354,12 +24352,12 @@
           "ctx": 262144
         },
         {
-          "id": "meta-llama/llama-3.1-8b-instruct",
-          "name": "Meta: Llama 3.1 8B Instruct",
-          "in": 0.05,
-          "out": 0.08,
-          "cache": 0.025,
-          "ctx": 131072
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+          "in": 0.01,
+          "out": 0.12,
+          "cache": 0.09,
+          "ctx": 1048576
         },
         {
           "id": "mistralai/mistral-small-24b-instruct-2501",
@@ -24369,19 +24367,11 @@
           "ctx": 32768
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1214",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "in": 0.012,
-          "out": 0.12,
-          "cache": 0.01,
-          "ctx": 1048576
-        },
-        {
           "id": "~deepseek/deepseek-flash-latest",
           "name": "DeepSeek: DeepSeek Flash Latest",
-          "in": 0.012,
+          "in": 0.01,
           "out": 0.12,
-          "cache": 0.01,
+          "cache": 0.09,
           "ctx": 1048576
         },
         {
@@ -24454,14 +24444,6 @@
           "ctx": 131072
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-          "in": 0.035,
-          "out": 0.133,
-          "cache": 0.001,
-          "ctx": 1048576
-        },
-        {
           "id": "qwen/qwen4-35b-a3b",
           "name": "Qwen: Qwen4 35B A3B",
           "in": 0.02,
@@ -24469,11 +24451,35 @@
           "ctx": 500000
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+          "in": 0.025,
+          "out": 0.15,
+          "cache": 0.001,
+          "ctx": 1048576
+        },
+        {
           "id": "amazon/nova-micro-v1",
           "name": "Amazon: Nova Micro 1.0",
           "in": 0.035,
           "out": 0.14,
           "ctx": 128000
+        },
+        {
+          "id": "tencent/hy4-flash",
+          "name": "Tencent: Hy4 flash",
+          "in": 0.035,
+          "out": 0.1405,
+          "cache": 0.0015,
+          "ctx": 524288
+        },
+        {
+          "id": "tencent/hy4.1-flash",
+          "name": "Tencent: Hy4.1 flash",
+          "in": 0.035,
+          "out": 0.1405,
+          "cache": 0.0015,
+          "ctx": 1048576
         },
         {
           "id": "inference-net/schematron-v2-turbo",
@@ -24766,14 +24772,6 @@
           "in": 0.075,
           "out": 0.25,
           "cache": 0.015,
-          "ctx": 1048576
-        },
-        {
-          "id": "tencent/hy4-flash",
-          "name": "Tencent: Hy4 flash",
-          "in": 0.07,
-          "out": 0.281,
-          "cache": 0.003,
           "ctx": 1048576
         },
         {
@@ -25689,6 +25687,14 @@
           "ctx": 262144
         },
         {
+          "id": "nvidia/nemotron-3-ultra-550b-a55b",
+          "name": "NVIDIA: Nemotron 3 Ultra",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.06,
+          "ctx": 262144
+        },
+        {
           "id": "xiaomi/mimo-v2.6-flash-mopd",
           "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
           "in": 0.5,
@@ -25729,14 +25735,6 @@
           "ctx": 1048576
         },
         {
-          "id": "z-ai/glm-5.3",
-          "name": "Z.ai: GLM 5.3",
-          "in": 0.0774,
-          "out": 1.554,
-          "cache": 0.0765,
-          "ctx": 1048576
-        },
-        {
           "id": "perceptron/perceptron-mk1",
           "name": "Perceptron: Perceptron Mk1",
           "in": 0.15,
@@ -25749,14 +25747,6 @@
           "in": 0.15,
           "out": 1.5,
           "ctx": 36864
-        },
-        {
-          "id": "thinkingmachines/inkling-small",
-          "name": "Thinking Machines: Inkling Small",
-          "in": 0.45,
-          "out": 1.2,
-          "cache": 0.1,
-          "ctx": 524288
         },
         {
           "id": "qwen/qwen-2.5-coder-32b-instruct",
@@ -25829,8 +25819,8 @@
         {
           "id": "amazon/ergo-1.0:batch",
           "name": "Amazon Ergo (batch)",
-          "in": 0.485,
-          "out": 1.466,
+          "in": 0.5,
+          "out": 1.366,
           "cache": 0.015,
           "ctx": 1048576
         },
@@ -25966,14 +25956,6 @@
           "ctx": 1048576
         },
         {
-          "id": "nvidia/nemotron-3-ultra-550b-a55b",
-          "name": "NVIDIA: Nemotron 3 Ultra",
-          "in": 0.25,
-          "out": 2.0,
-          "cache": 0.1,
-          "ctx": 262144
-        },
-        {
           "id": "openai/gpt-5-mini",
           "name": "OpenAI: GPT-5 Mini",
           "in": 0.25,
@@ -26007,7 +25989,7 @@
           "id": "deepseek/deepseek-v4-pro",
           "name": "DeepSeek: DeepSeek V4 Pro 0423",
           "in": 0.89,
-          "out": 1.5016,
+          "out": 1.5069,
           "cache": 0.2,
           "ctx": 1048576
         },
@@ -26032,6 +26014,14 @@
           "in": 0.8,
           "out": 1.6,
           "ctx": 32768
+        },
+        {
+          "id": "z-ai/glm-5.3",
+          "name": "Z.ai: GLM 5.3",
+          "in": 0.45,
+          "out": 2.0,
+          "cache": 0.0,
+          "ctx": 1048576
         },
         {
           "id": "z-ai/glm-4.6",
@@ -26296,7 +26286,7 @@
           "in": 0.8,
           "out": 3.1,
           "cache": 0.05,
-          "ctx": 1048576
+          "ctx": 1000000
         },
         {
           "id": "amazon/ergo-1.0",
@@ -27027,22 +27017,6 @@
           "ctx": 400000
         },
         {
-          "id": "moonshotai/kimi-k3:tee",
-          "name": "MoonshotAI: Kimi K3 (TEE)",
-          "in": 1.85,
-          "out": 9.5,
-          "cache": 0.14,
-          "ctx": 1048576
-        },
-        {
-          "id": "~moonshotai/kimi-latest:tee",
-          "name": "MoonshotAI: Kimi Latest (TEE)",
-          "in": 1.85,
-          "out": 9.5,
-          "cache": 0.14,
-          "ctx": 1048576
-        },
-        {
           "id": "anthropic/claude-opus-5.5:batch",
           "name": "Anthropic: Claude Opus 5.5 (batch)",
           "in": 2.0,
@@ -27270,6 +27244,22 @@
           "out": 12.0,
           "cache": 0.2,
           "ctx": 1050000
+        },
+        {
+          "id": "moonshotai/kimi-k3:tee",
+          "name": "MoonshotAI: Kimi K3 (TEE)",
+          "in": 2.3,
+          "out": 12.0,
+          "cache": 0.1741,
+          "ctx": 1048576
+        },
+        {
+          "id": "~moonshotai/kimi-latest:tee",
+          "name": "MoonshotAI: Kimi Latest (TEE)",
+          "in": 2.3,
+          "out": 12.0,
+          "cache": 0.1741,
+          "ctx": 1048576
         },
         {
           "id": "anthropic/claude-opus-4.5:batch",
@@ -29424,7 +29414,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 492
+      "edge_rtt_ms": 496
     },
     {
       "id": "opencode-zen",
@@ -30081,7 +30071,7 @@
         },
         {
           "id": "hy4-flash-free",
-          "name": "Hy4 flash Free",
+          "name": "Hy4.1 flash Free",
           "in": null,
           "out": null,
           "ctx": null,
@@ -30465,7 +30455,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 574
+      "edge_rtt_ms": 686
     },
     {
       "id": "poe",
@@ -31306,7 +31296,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 273
+      "edge_rtt_ms": 383
     },
     {
       "id": "vercel-ai-gateway",

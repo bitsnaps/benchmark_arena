@@ -1,0 +1,116 @@
+name: Daily data refresh
+
+# stats-109 (2026-12-27): the daily scrape + bake + guard + gate + push
+# pipeline moved off the local sandbox onto GitHub Actions.
+#   Why: the sandbox egress IP spent 24h+ on huggingface.co's CloudFront
+#   WAF blocklist (instant 429s) after the scraper's HF verification burst
+#   tripped it mid-scrape (2026-12-26 run died at the guard's models_meta
+#   floor: 634 vs 648). Runners get fresh Azure egress IPs per run, jobs
+#   run up to 6h (no more 10-min window convergence), and public-repo
+#   minutes are free.
+#   Schedule: 01:00 UTC (09:00 +08) — 90 min BEFORE the 10:30 +08 local
+#   sandbox cron, so on success days that cron short-circuits as
+#   "already fresh". workflow_dispatch stays for manual runs.
+#   The data push itself cannot re-trigger deploy.yml (GITHUB_TOKEN push
+#   events never spawn workflow runs), so the last step dispatches it
+#   explicitly — workflow_dispatch IS a sanctioned GITHUB_TOKEN exception
+#   — which re-runs the full gate and redeploys the GH Pages mirror.
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # 01:00 UTC = 09:00 +08 daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # full history: bake_archived_scores re-derives archived_scores
+          # idempotently from shipped git history
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # pnpm version is read from the "packageManager" field in package.json
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+
+      # ── data lanes (same order as the sandbox runbook; abort on first failure) ──
+      - name: Scrape 14 stations + providers
+        timeout-minutes: 45
+        run: |
+          python3 scripts/bench_scraper.py || {
+            echo "scrape window 1 failed — retrying with banked station caches"
+            BENCH_CACHE_TTL=3600 python3 scripts/bench_scraper.py
+          }
+
+      - name: Merge fresh cells
+        run: python3 scripts/merge_full_scrape_into_public.py
+
+      - name: Bake poe_available_at
+        run: python3 scripts/bake_poe_available_at.py
+
+      - name: Bake census (stats-93)
+        run: python3 scripts/bake_census.py --apply
+
+      - name: Bake vendor scores (stats-91/96)
+        timeout-minutes: 60
+        run: python3 scripts/bake_vendor_scores.py --apply
+
+      - name: Bake archived scores (stats-104)
+        run: python3 scripts/bake_archived_scores.py --apply
+
+      - name: Daily guard (never push unverified data)
+        run: |
+          set -o pipefail
+          python3 scripts/daily_guard.py 2>&1 | tee /tmp/guard.out
+          grep -E '^GUARD OK' /tmp/guard.out >> "$GITHUB_STEP_SUMMARY" || true
+
+      # ── gate: mirrors deploy.yml (unit + leak + build + e2e) on the FRESH data ──
+      - run: pnpm exec playwright install --with-deps chromium
+
+      - name: Prepush gate
+        timeout-minutes: 60
+        run: bash scripts/prepush.sh
+
+      # ── ship ──
+      - name: Commit + push (skips cleanly when nothing changed)
+        run: |
+          chmod 644 public/*.json
+          git config core.fileMode false
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/benchmark_results.json public/providers.json
+          if git diff --cached --quiet; then
+            echo "no upstream changes today" >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "daily data refresh $(date -u +%F)"
+            git push origin main
+            echo "pushed $(git rev-parse --short HEAD) — CF Pages deploys atomically from the push" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Fire deploy.yml (gate + GH Pages mirror redeploy)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run deploy.yml --ref main \
+            || echo "deploy dispatch failed — CF still deploys from the push; the GH Pages mirror stays stale until the next push" \
+               >> "$GITHUB_STEP_SUMMARY"

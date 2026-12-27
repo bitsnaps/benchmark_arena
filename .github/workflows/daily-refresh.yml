@@ -53,6 +53,22 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
 
+      # stats-109 CI fix (2026-12-27): the scraper fetches the leaderboards
+      # through agent-browser (headless Chrome CLI, npm package) — without it
+      # every station lane errors ([Errno 2] 'agent-browser') and the guard
+      # floors trip on the shrunken census. Runners don't ship it, so install
+      # + pre-warm here: `agent-browser install` fetches its pinned Chrome,
+      # --with-deps lays down the system libs the e2e gate's chromium needs,
+      # and the goto/close probe fails early and clearly if anything's off.
+      - name: Install agent-browser (scraper fetch engine) + chromium
+        timeout-minutes: 15
+        run: |
+          npm install -g agent-browser@0.45.1
+          agent-browser --version
+          pnpm exec playwright install --with-deps chromium
+          agent-browser install
+          agent-browser goto about:blank && agent-browser close
+
       # ── data lanes (same order as the sandbox runbook; abort on first failure) ──
       - name: Scrape 14 stations + providers
         timeout-minutes: 45
@@ -83,9 +99,10 @@ jobs:
           set -o pipefail
           python3 scripts/daily_guard.py 2>&1 | tee /tmp/guard.out
           grep -E '^GUARD OK' /tmp/guard.out >> "$GITHUB_STEP_SUMMARY" || true
+          grep -E '^GUARD FAIL' /tmp/guard.out >> "$GITHUB_STEP_SUMMARY" || true
 
       # ── gate: mirrors deploy.yml (unit + leak + build + e2e) on the FRESH data ──
-      - run: pnpm exec playwright install --with-deps chromium
+      # (chromium + system libs installed in the agent-browser step above)
 
       - name: Prepush gate
         timeout-minutes: 60

@@ -1,6 +1,13 @@
-name: Test and deploy to GitHub Pages
+name: CI gate (unit + leak + e2e)
 
-# Pull requests run the full test gate only; Pages deploys only from main.
+# stats-111: the GitHub Pages mirror is retired — Cloudflare Pages is the
+# production host and deploys atomically from every push to main. This
+# workflow is now a pure test gate: unit + leak + e2e on every qualifying
+# push and PR, and the daily-refresh workflow still dispatches it after each
+# data push so the fresh snapshot runs the full gate. No Pages deployment
+# happens here anymore.
+
+# PRs run the full test gate; there is no deploy step anymore.
 on:
   push:
     branches: [main]
@@ -33,10 +40,10 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  gate:
     runs-on: ubuntu-latest
     concurrency:
-      group: test-${{ github.ref }}
+      group: gate-${{ github.ref }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +55,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      # ── test gate: nothing deploys unless every layer passes ──
+      # ── test gate: unit + leak + e2e must pass on every qualifying push ──
       # 1) unit tests: store freshness/ranking logic against the real snapshot
       - run: pnpm run test
       # 2) data leak guard: committed JSON must not contain visible
@@ -59,24 +66,3 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run build
       - run: pnpm run test:e2e
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "kinds": [
     "first-party",
     "cloud",
@@ -22250,7 +22250,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 36
+      "edge_rtt_ms": 31
     },
     {
       "id": "cloudflare-workers-ai",
@@ -24375,14 +24375,6 @@
           "ctx": 1048576
         },
         {
-          "id": "nvidia/nemotron-3.5-lightning",
-          "name": "NVIDIA: Nemotron 3.5 Lightning",
-          "in": 0.025,
-          "out": 0.1,
-          "cache": 0.005,
-          "ctx": 262144
-        },
-        {
           "id": "mistralai/mistral-small-24b-instruct-2501",
           "name": "Mistral: Mistral Small 3",
           "in": 0.05,
@@ -24395,14 +24387,6 @@
           "in": 0.024,
           "out": 0.112,
           "ctx": 131072
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-          "in": 0.02,
-          "out": 0.119,
-          "cache": 0.001,
-          "ctx": 1048576
         },
         {
           "id": "google/gemma-4-26b-a4b-it:tee",
@@ -24436,6 +24420,14 @@
           "ctx": 131072
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+          "in": 0.023,
+          "out": 0.135,
+          "cache": 0.001,
+          "ctx": 1048576
+        },
+        {
           "id": "openai/gpt-oss-20b",
           "name": "OpenAI: gpt-oss-20b",
           "in": 0.03,
@@ -24465,13 +24457,6 @@
           "in": 0.0296,
           "out": 0.136,
           "ctx": 131072
-        },
-        {
-          "id": "qwen/qwen4-35b-a3b",
-          "name": "Qwen: Qwen4 35B A3B",
-          "in": 0.02,
-          "out": 0.15,
-          "ctx": 500000
         },
         {
           "id": "amazon/nova-micro-v1",
@@ -24596,6 +24581,14 @@
           "ctx": 16384
         },
         {
+          "id": "nvidia/nemotron-3.5-lightning",
+          "name": "NVIDIA: Nemotron 3.5 Lightning",
+          "in": 0.05,
+          "out": 0.16,
+          "cache": 0.01,
+          "ctx": 262144
+        },
+        {
           "id": "prism-ml/ternary-bonsai-2-9b",
           "name": "PrismML: Ternary Bonsai 2 9B",
           "in": 0.08,
@@ -24612,19 +24605,19 @@
           "ctx": 262144
         },
         {
+          "id": "google/gemma-4-31b-it",
+          "name": "Google: Gemma 4 31B",
+          "in": 0.079,
+          "out": 0.132,
+          "cache": 0.04,
+          "ctx": 262144
+        },
+        {
           "id": "tencent/hy-mt2-1.8b",
           "name": "Tencent: Hy-MT2-1.8B",
           "in": 0.044,
           "out": 0.177,
           "ctx": 8192
-        },
-        {
-          "id": "google/gemma-4-26b-a4b-it",
-          "name": "Google: Gemma 4 26B A4B ",
-          "in": 0.0562,
-          "out": 0.1688,
-          "cache": 0.0281,
-          "ctx": 262144
         },
         {
           "id": "deepseek/deepseek-v4-flash-0731",
@@ -24697,12 +24690,12 @@
           "ctx": 1000000
         },
         {
-          "id": "inclusionai/ling-3.1-flash",
-          "name": "inclusionAI: Ling 3.1 Flash",
+          "id": "google/gemma-4-26b-a4b-it",
+          "name": "Google: Gemma 4 26B A4B ",
           "in": 0.075,
           "out": 0.225,
-          "cache": 0.015,
-          "ctx": 1048576
+          "cache": 0.0375,
+          "ctx": 262144
         },
         {
           "id": "mistralai/ministral-8b-2512",
@@ -24791,14 +24784,6 @@
           "ctx": 1048576
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1017",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-          "in": 0.04,
-          "out": 0.3,
-          "cache": 0.0111,
-          "ctx": 1048576
-        },
-        {
           "id": "meta-llama/llama-guard-4-12b",
           "name": "Meta: Llama Guard 4 12B",
           "in": 0.18,
@@ -24871,6 +24856,14 @@
           "ctx": 262144
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1017",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+          "in": 0.098,
+          "out": 0.294,
+          "cache": 0.0029,
+          "ctx": 1048576
+        },
+        {
           "id": "meta-llama/llama-4-scout",
           "name": "Meta: Llama 4 Scout",
           "in": 0.1,
@@ -24899,6 +24892,14 @@
           "in": 0.07,
           "out": 0.35,
           "cache": 0.002,
+          "ctx": 1048576
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen: Qwen4 35B A3B",
+          "in": 0.06,
+          "out": 0.36,
+          "cache": 0.003,
           "ctx": 1048576
         },
         {
@@ -25018,13 +25019,6 @@
           "ctx": 131072
         },
         {
-          "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
-          "name": "Venice: Uncensored",
-          "in": 0.1,
-          "out": 0.45,
-          "ctx": 128000
-        },
-        {
           "id": "particle-ai/particle-1",
           "name": "Particle AI: Particle-1",
           "in": 0.07,
@@ -25111,13 +25105,6 @@
           "out": 0.5,
           "cache": 0.01,
           "ctx": 1050000
-        },
-        {
-          "id": "google/gemma-4-31b-it",
-          "name": "Google: Gemma 4 31B",
-          "in": 0.2,
-          "out": 0.4,
-          "ctx": 262144
         },
         {
           "id": "nvidia/nemotron-3.5-super-vl",
@@ -25413,6 +25400,13 @@
           "out": 0.78,
           "cache": 0.052,
           "ctx": 1000000
+        },
+        {
+          "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+          "name": "Venice: Uncensored",
+          "in": 0.2,
+          "out": 0.9,
+          "ctx": 128000
         },
         {
           "id": "minimax/minimax-m3:batch",
@@ -25775,6 +25769,14 @@
           "ctx": 1048575
         },
         {
+          "id": "inclusionai/ling-3.1-flash",
+          "name": "inclusionAI: Ling 3.1 Flash",
+          "in": 0.4,
+          "out": 1.2,
+          "cache": 0.08,
+          "ctx": 1048576
+        },
+        {
           "id": "qwen/qwen3.7-plus",
           "name": "Qwen: Qwen3.7 Plus",
           "in": 0.32,
@@ -25883,8 +25885,8 @@
         {
           "id": "amazon/ergo-1.0:batch",
           "name": "Amazon Ergo (batch)",
-          "in": 0.485,
-          "out": 1.466,
+          "in": 0.5,
+          "out": 1.337,
           "cache": 0.015,
           "ctx": 1048576
         },
@@ -25916,6 +25918,14 @@
           "in": 1.0,
           "out": 1.0,
           "ctx": 127072
+        },
+        {
+          "id": "qwen/qwen3.8-27b",
+          "name": "Qwen: Qwen3.8 27B",
+          "in": 0.06,
+          "out": 1.96,
+          "cache": 0.059,
+          "ctx": 262144
         },
         {
           "id": "aion-labs/aion-3.0-mini",
@@ -26040,14 +26050,6 @@
           "name": "Qwen: Qwen3.5-122B-A10B",
           "in": 0.26,
           "out": 2.08,
-          "ctx": 262144
-        },
-        {
-          "id": "qwen/qwen3.8-27b",
-          "name": "Qwen: Qwen3.8 27B",
-          "in": 0.04,
-          "out": 2.3,
-          "cache": 0.02,
           "ctx": 262144
         },
         {
@@ -26554,7 +26556,7 @@
           "in": 1.25,
           "out": 4.25,
           "cache": 0.15,
-          "ctx": 1000000
+          "ctx": 1048576
         },
         {
           "id": "openai/gpt-5.1:batch",
@@ -29493,7 +29495,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 137
+      "edge_rtt_ms": 106
     },
     {
       "id": "opencode-zen",
@@ -30534,7 +30536,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 29
+      "edge_rtt_ms": 283
     },
     {
       "id": "poe",
@@ -30983,13 +30985,6 @@
           "ctx": 400000
         },
         {
-          "id": "kimi-k2.6",
-          "name": "MoonshotAI: Kimi K2.6",
-          "in": 0.9596,
-          "out": 4.0404,
-          "ctx": 262000
-        },
-        {
           "id": "claude-haiku-4.5",
           "name": "Anthropic: Claude Haiku 4.5",
           "in": 0.8586,
@@ -31375,7 +31370,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 49
+      "edge_rtt_ms": 143
     },
     {
       "id": "vercel-ai-gateway",

@@ -557,6 +557,12 @@ function fmtSync(ts) {
             <div class="mp-meta">
               <span v-if="c.p.baseUrl" class="mp-url">{{ c.p.baseUrl }}</span>
               <span class="chip chip-quiet">{{ (c.p.models || []).length }} models</span>
+              <!-- stats-112: one-word auth chip — what a refresh sends. The
+                   explanation lives in the tooltip, not the card. -->
+              <span v-if="c.p.mode === 'fetch' && c.p.key" class="chip chip-key" data-test="mp-key-chip"
+                :title="'Refresh and Playground calls send your API key (Authorization: Bearer) to ' + c.p.baseUrl">key</span>
+              <span v-else-if="c.p.mode === 'fetch' && !c.p.key" class="chip chip-quiet" data-test="mp-anon-chip"
+                :title="'Refresh calls ' + c.p.baseUrl + ' WITHOUT a key (public listing). On providers like OpenCode Zen anonymous calls count against your IP budget'">anon</span>
               <span v-if="c.stats" class="chip chip-quiet"
                 :title="'Chat models matched the arena catalog — read-only mirror; the same numbers the match banner carries'">{{ c.stats.matched }}/{{ c.stats.total }} matched</span>
               <span class="chip chip-quiet">{{ fmtSync(c.p.lastSyncAt) }}</span>
@@ -570,7 +576,13 @@ function fmtSync(ts) {
                mode re-pours GET /models in place; paste mode reopens the
                paste dialog (the key never enters the app unless pasted). -->
           <b-button size="is-small" icon-left="rotate" :disabled="busy" :loading="busy"
-            :aria-label="'Refresh listing for ' + c.p.label" @click="resync(c.p)">
+            :aria-label="'Refresh listing for ' + c.p.label"
+            :title="c.p.mode === 'paste'
+              ? 'Paste mode — reopens the paste dialog; nothing is sent to the provider'
+              : c.p.key
+                ? 'GET ' + c.p.baseUrl + '/models with your key (Authorization: Bearer)'
+                : 'GET ' + c.p.baseUrl + '/models without a key — public listing; anonymous calls count against your IP on some providers'"
+            @click="resync(c.p)">
             {{ c.p.mode === 'paste' ? 'Paste fresh' : 'Refresh' }}
           </b-button>
           <!-- stats-66: full page for this provider — one sortable table with
@@ -881,6 +893,8 @@ function fmtSync(ts) {
 .mp-sku { font-family: ui-monospace, monospace; font-size: 0.86em; background: rgba(127, 127, 127, 0.12); border-radius: 5px; padding: 1px 5px; margin-right: 4px; }
 .chip-match { border: 1px dashed currentColor; opacity: 0.85; }
 .chip-quiet { opacity: 0.75; }
+/* stats-112: the auth chip — keyed cards stand out from keyless ones */
+.chip-key { border: 1px dashed var(--teal); color: var(--teal); opacity: 0.9; }
 .mp-dash { opacity: 0.5; }
 .model-sub { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
 .model-sub .mp-sku { font-size: 0.8em; }

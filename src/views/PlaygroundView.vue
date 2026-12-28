@@ -17,7 +17,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useData } from '../stores/data.js';
-import { useMyProviders, addProvider, setModels } from '../stores/myProviders.js';
+import { useMyProviders, addProvider, updateProvider, findSetupTarget, setModels } from '../stores/myProviders.js';
 import { useProviders } from '../stores/providers.js';
 import { usePlayground } from '../stores/playground.js';
 import { buildCatalogIndex } from '../lib/myProviders.js';
@@ -225,11 +225,73 @@ const setupOpen = computed({
     if (!v) {
       if (setup.value) setupDismissed.add(setup.value.catalogId);
       setup.value = null;
+      closeSetupCompare();
     }
   },
 });
+
+// ── stats-112: re-setup over an existing gateway (merge vs keep-both) ──
+// Saving a catalog setup used to ALWAYS spawn a fresh My Providers entry
+// (saveSetup → addProvider, no lookup), so the same gateway could end up
+// on two cards — a linked one and, say, an earlier manual one — and
+// "Refresh all" would live-call both (on IP-tracked providers like
+// OpenCode Zen the keyless twin burns the shared IP budget). Now the
+// modal detects the existing destination (findSetupTarget: catalogId or
+// normalized baseUrl), shows BOTH live /v1/models counts side by side
+// (the lists can differ — keyed vs anonymous tiers) and asks: update the
+// existing card (recommended default) or add a separate one. No match →
+// exactly the old flow.
+const cmpOld = ref(null); // frozen snapshot of the existing entry: { baseUrl, key, count, err, loading }
+const cmpNew = ref(null); // the form's live values: { count, err, loading }
+let cmpSeq = 0;
+let cmpTimer = null;
+
+function closeSetupCompare() {
+  clearTimeout(cmpTimer);
+  cmpSeq++;
+  cmpOld.value = null;
+  cmpNew.value = null;
+}
+
+function cmpCountText(cmp) {
+  if (!cmp) return '—';
+  if (cmp.loading) return '…';
+  if (cmp.err) return 'unreachable';
+  return cmp.count + (cmp.count === 1 ? ' model' : ' models');
+}
+const cmpDiffers = computed(() =>
+  !!cmpOld.value && !!cmpNew.value && !cmpOld.value.loading && !cmpNew.value.loading
+  && !cmpOld.value.err && !cmpNew.value.err
+  && cmpOld.value.count !== cmpNew.value.count);
+
+async function fetchCmpOld() {
+  const o = cmpOld.value;
+  if (!o) return;
+  const r = await testConnection({ baseUrl: o.baseUrl, key: o.key, fetchImpl: routedFetch });
+  if (!cmpOld.value || cmpOld.value !== o || !setup.value) return; // closed/reset mid-flight
+  cmpOld.value = r.ok && Array.isArray(r.models)
+    ? { ...o, loading: false, count: r.models.length, err: '' }
+    : { ...o, loading: false, count: null, err: r.message };
+}
+
+// The form side re-fetches whenever the key or base URL changes (debounced
+// — a live count for the values about to be saved); runTest feeds the
+// same slot from its own request, so both paths agree.
+async function fetchCmpNew() {
+  const s = setup.value;
+  if (!s || !s.existingId) return;
+  const seq = ++cmpSeq;
+  cmpNew.value = { count: cmpNew.value?.count ?? null, err: '', loading: true };
+  const r = await testConnection({ baseUrl: s.baseUrl, key: s.key, fetchImpl: routedFetch });
+  if (seq !== cmpSeq || !setup.value) return; // a newer fetch superseded this one
+  cmpNew.value = r.ok && Array.isArray(r.models)
+    ? { count: r.models.length, err: '', loading: false }
+    : { count: null, err: r.message, loading: false };
+}
+
 function openSetup(opt) {
   if (!opt?.catalogId) return;
+  const target = findSetupTarget(opt.catalogId, KNOWN_ENDPOINTS[opt.catalogId] || '');
   setup.value = {
     catalogId: opt.catalogId,
     label: opt.providerLabel,
@@ -240,9 +302,58 @@ function openSetup(opt) {
     // bare id; aggregators keep the prefix (it IS the API id there). The
     // Test button verifies the guess against the provider's own list.
     strip: opt.kind === 'first-party' && opt.modelId.includes('/'),
+    existingId: target ? target.id : '',
+    existingLabel: target ? target.label : '',
+    choice: 'update', // recommended default: merge into the existing card
   };
   testState.value = null;
+  if (target) {
+    cmpOld.value = { baseUrl: target.baseUrl, key: target.key, count: null, err: '', loading: true };
+    cmpNew.value = { count: null, err: '', loading: true };
+    fetchCmpOld();
+  } else {
+    closeSetupCompare();
+  }
 }
+
+// Typing the key (or editing the URL) re-runs the form-side count —
+// debounced so a paste-then-type burst fires once, with the FINAL values.
+watch(() => (setup.value ? setup.value.key + '\u0000' + setup.value.baseUrl : null), (v, was) => {
+  if (!setup.value?.existingId || v === was) return;
+  clearTimeout(cmpTimer);
+  cmpTimer = setTimeout(fetchCmpNew, 600);
+});
+
+// stats-112: the destination check must follow the FORM, not just the
+// prefill. Catalog providers outside KNOWN_ENDPOINTS open with an EMPTY
+// base URL, so the existing card (matched by the URL the user is about to
+// type) surfaces the moment the URL matches one — and dissolves when it
+// stops matching. Cheap localStorage lookups only; the live counts ride
+// the other watchers.
+let setupMatchTimer = null;
+watch(() => (setup.value ? setup.value.baseUrl : null), () => {
+  if (!setup.value) return;
+  clearTimeout(setupMatchTimer);
+  setupMatchTimer = setTimeout(() => {
+    const s = setup.value;
+    if (!s) return;
+    const target = findSetupTarget(s.catalogId, s.baseUrl);
+    if (target && target.id !== s.existingId) {
+      s.existingId = target.id;
+      s.existingLabel = target.label;
+      s.choice = 'update';
+      cmpOld.value = { baseUrl: target.baseUrl, key: target.key, count: null, err: '', loading: true };
+      cmpNew.value = { count: null, err: '', loading: true };
+      fetchCmpOld();
+      clearTimeout(cmpTimer);
+      cmpTimer = setTimeout(fetchCmpNew, 600);
+    } else if (!target && s.existingId) {
+      s.existingId = '';
+      s.existingLabel = '';
+      closeSetupCompare();
+    }
+  }, 350);
+});
 
 // What Save will actually send and persist: the checkbox rewrites the whole
 // seeded listing, so the picked id gets the same treatment.
@@ -262,6 +373,14 @@ async function runTest() {
   testState.value = { busy: true, ok: false, msg: '' };
   const r = await testConnection({ baseUrl: s.baseUrl, key: s.key, fetchImpl: routedFetch });
   if (setup.value !== s) return; // modal closed while testing
+  // stats-112: the same request feeds the comparison slot (key + URL as
+  // typed right now), so the Test result and the counts always agree.
+  if (s.existingId) {
+    cmpSeq++;
+    cmpNew.value = r.ok && Array.isArray(r.models)
+      ? { count: r.models.length, err: '', loading: false }
+      : { count: null, err: r.message, loading: false };
+  }
   if (r.ok && Array.isArray(r.models)) {
     const send = setupWillSend.value;
     const listed = r.models.some(m => m === send);
@@ -288,12 +407,26 @@ function saveSetup() {
   // models so the whole group stays chat-ready after one setup. The strip
   // option rewrites EVERY seeded id (Ibrahim: "for all models") — what the
   // picker shows is exactly what the request sends.
-  const entry = addProvider({ label: s.label, baseUrl: s.baseUrl.trim(), key: s.key.trim(), mode: 'catalog', catalogId: s.catalogId });
+  // stats-112: when the modal matched an existing card for the same
+  // gateway and the user kept the default, merge INTO it — id, label and
+  // card order survive, the key/baseUrl/catalog link move over, and the
+  // seeded listing re-pours onto the SAME card. "Separate" keeps the old
+  // add-a-new-card behavior (two keys / keyless-vs-keyed comparison).
+  const target = s.existingId ? (providers.value || []).find(p => p.id === s.existingId) : null;
+  let entryId;
+  if (target && s.choice === 'update') {
+    updateProvider(target.id, {
+      baseUrl: s.baseUrl.trim(), key: s.key.trim(), mode: 'catalog', catalogId: s.catalogId,
+    });
+    entryId = target.id;
+  } else {
+    entryId = addProvider({ label: s.label, baseUrl: s.baseUrl.trim(), key: s.key.trim(), mode: 'catalog', catalogId: s.catalogId }).id;
+  }
   const prov = catalogProviders.value.find(p => p.id === s.catalogId);
   let listing = catalogProviderEntry(prov || { id: s.catalogId, name: s.label, models: [] }).models;
   if (s.strip) listing = stripCatalogPrefix(listing);
-  setModels(entry.id, listing);
-  setSettings({ providerId: entry.id, modelId });
+  setModels(entryId, listing);
+  setSettings({ providerId: entryId, modelId });
   setup.value = null;
   nextTick(() => composerEl.value?.focus());
 }
@@ -988,6 +1121,26 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
         <b-checkbox v-model="setup.strip" size="is-small" data-test="pg-setup-strip">
           Strip the catalog prefix from model IDs — applies to every model of this provider
         </b-checkbox>
+        <!-- stats-112: this gateway already has a card — choose merge or
+             keep-both, with BOTH live /v1/models counts side by side -->
+        <div v-if="setup.existingId" class="pg-setup-existing" data-test="pg-setup-existing">
+          <p class="pg-exist-title">
+            Already in My providers: <b>{{ setup.existingLabel }}</b>
+          </p>
+          <div class="pg-exist-counts" role="status" data-test="pg-setup-counts">
+            <span class="pg-exist-count">existing: <b data-test="pg-setup-count-old">{{ cmpCountText(cmpOld) }}</b></span>
+            <span class="pg-exist-count">this setup: <b data-test="pg-setup-count-new">{{ cmpCountText(cmpNew) }}</b></span>
+            <span v-if="cmpDiffers" class="chip chip-quiet" data-test="pg-setup-diff">lists differ</span>
+          </div>
+          <label class="pg-radio">
+            <input v-model="setup.choice" type="radio" value="update" data-test="pg-setup-choice-update" />
+            Update my existing provider (recommended)
+          </label>
+          <label class="pg-radio">
+            <input v-model="setup.choice" type="radio" value="separate" data-test="pg-setup-choice-separate" />
+            Add as a separate provider
+          </label>
+        </div>
         <p class="pg-fine">
           The key stays in this browser and is sent only to this base URL. Model IDs not in the provider's list are
           sent exactly as typed, so brand-new or unlisted models work without updating anything.
@@ -1116,6 +1269,12 @@ const costTitle = (m) => (m.meta?.priceSource === 'provider'
 .pg-setup-test { font-size: .8rem; margin: 0; }
 .pg-setup-test.is-ok { color: var(--teal); }
 .pg-setup-test.is-err { color: var(--rose); }
+/* stats-112: merge-vs-keep-both choice + live counts from both endpoints */
+.pg-setup-existing { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .55rem; display: flex; flex-direction: column; gap: .35rem; }
+.pg-exist-title { margin: 0; font-size: .82rem; }
+.pg-exist-counts { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; font-size: .8rem; color: var(--muted); }
+.pg-exist-count b { color: var(--text); font-variant-numeric: tabular-nums; }
+.pg-radio { display: flex; align-items: center; gap: .4rem; font-size: .82rem; cursor: pointer; }
 .pg-modal-actions { display: flex; gap: .5rem; justify-content: flex-end; margin-top: .3rem; flex-wrap: wrap; }
 
 .pg-card { border: 1px solid var(--line); border-radius: 12px; padding: .7rem .8rem; background: var(--surface-2); }

@@ -675,6 +675,10 @@ a.hbar:hover .name { color: var(--teal); }
 .prov-toolbtn:hover:not(:disabled) { opacity: 1; background: rgba(139, 156, 255, 0.14); color: var(--text); }
 .prov-toolbtn:disabled { opacity: .18; cursor: default; }
 .prov-toolbtn.is-on { color: var(--teal); opacity: .9; }
+/* stats-112: the one-word 'mine' chip on catalog card heads — this preset
+   backs a card in My providers; the tooltip carries the explanation and
+   the click jumps to that card's tab. Chip base classes are global. */
+.prov-minebtn { font-size: .68rem; font-weight: 700; letter-spacing: .02em; padding: .14rem .42rem; }
 /* the pinned section itself — a subtle teal accent so the shortlist reads
    as "yours", not as a taxonomy group */
 .prov-pin-ic { color: var(--teal); font-size: .78rem; }

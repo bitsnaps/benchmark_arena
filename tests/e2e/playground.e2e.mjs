@@ -577,6 +577,101 @@ const FIXBASE = 'https://api.fixlab.test/v1';
     else fail('mobile head-button pick: ' + mname);
     await mctx.close();
 
+    // ── 7g. stats-112: re-setup over an existing gateway — merge vs keep-both ──
+    // The manual card below has NO catalogId, so the fixlab catalog group
+    // stays visible and a catalog pick opens the setup modal, which now
+    // finds the existing card by base URL and asks instead of silently
+    // spawning a duplicate. BOTH /v1/models endpoints are hit live and the
+    // counts show BEFORE the choice (Ibrahim: the lists may differ — keyed
+    // vs anonymous tiers — so show both numbers at decision time).
+    const manualStore = JSON.stringify({ version: 1, providers: [{
+      id: 'manualfix', label: 'Fixlab manual', baseUrl: FIXBASE, key: 'sk-manual-1', mode: 'fetch', intent: '',
+      priceKeys: null, catalogId: '', addedAt: '2026-01-02T00:00:00Z', lastSyncAt: null, lastError: null,
+      models: parseModelListing(JSON.stringify({ data: [{ id: 'fix-mini' }] })).models,
+    }] });
+    // auth-aware mock: the setup key sees 3 models, everything else 1 —
+    // so the counts really differ once the key lands
+    await page.route(FIXBASE + '/models', (route) => {
+      const auth = route.request().headers()['authorization'] || '';
+      const ids = auth.endsWith('sk-fixlab-1') ? ['fix-mini', 'fix-large', 'fix-pro'] : ['fix-mini'];
+      return route.fulfill({ status: 200, headers: CORS, body: JSON.stringify({ data: ids.map(id => ({ id })) }) });
+    });
+    // the CATALOG group is the LAST Fixlab row in the picker (user entries
+    // render first); picking a catalog model with no bound provider opens
+    // the setup modal right away
+    const openCatalogSetup = async (want) => {
+      await page.locator('[data-test="pg-model-open"]').click();
+      const mod = page.locator('[data-test="pg-picker-modal"]');
+      await mod.waitFor({ timeout: 5000 });
+      await mod.locator('[data-test="pg-prov-row"]', { hasText: 'Fixlab' }).last().click();
+      await mod.locator('[data-test="pg-model-row"]', { hasText: want }).first().click();
+      await page.locator('[data-test="pg-picker-confirm"]').click();
+      await mod.waitFor({ state: 'hidden', timeout: 5000 });
+    };
+    // register the manual seed as an INIT SCRIPT (not a bare evaluate):
+    // the earlier sections' init scripts re-run on every reload and would
+    // overwrite a plain write — init scripts run in registration order, so
+    // this one lands last and wins.
+    const resetToManual = async () => {
+      await page.addInitScript((s) => {
+        localStorage.setItem('ba.myproviders.v1', s);
+        localStorage.removeItem('ba.playground.v1'); // drop the bound provider + settings
+      }, manualStore);
+      await page.reload();
+      await page.locator('[data-test="pg-model-open"]').waitFor({ timeout: 15000 });
+    };
+    await resetToManual();
+    await openCatalogSetup('org/fix-mini');
+    // fixlab is NOT a known endpoint, so the modal opens with an empty URL —
+    // the destination check follows the form: typing the URL that matches
+    // the manual card surfaces the choice block
+    await page.locator('[data-test="pg-setup-url"]').fill(FIXBASE);
+    const existBox = page.locator('[data-test="pg-setup-existing"]');
+    await existBox.waitFor({ timeout: 5000 });
+    if ((await existBox.locator('.pg-exist-title').innerText()).includes('Fixlab manual'))
+      ok('stats-112: re-setup detects the existing card by base URL and names it');
+    else fail('existing card not detected in setup modal');
+    await page.waitForFunction(() => {
+      const n = document.querySelector('[data-test="pg-setup-count-new"]');
+      return n && /^(\d+ models?|unreachable)$/.test(n.textContent.trim());
+    }, null, { timeout: 10000 });
+    const oldC = (await page.locator('[data-test="pg-setup-count-old"]').innerText()).trim();
+    const newC = (await page.locator('[data-test="pg-setup-count-new"]').innerText()).trim();
+    if (oldC === '1 model' && newC === '1 model')
+      ok('both /v1/models hit live once the URL matches: existing (keyed) 1, this setup (keyless) 1');
+    else fail(`comparison counts wrong: old="${oldC}" new="${newC}"`);
+    // typing the key re-counts the NEW endpoint live: 3 vs 1 → the chip
+    await page.locator('[data-test="pg-setup-key"]').fill('sk-fixlab-1');
+    await page.waitForFunction(() => document.querySelector('[data-test="pg-setup-diff"]'), null, { timeout: 10000 });
+    if ((await page.locator('[data-test="pg-setup-count-new"]').innerText()).trim() === '3 models')
+      ok('key entry re-counts the new endpoint live: 3 vs 1 → "lists differ" shows');
+    else fail('diff path wrong: ' + await page.locator('[data-test="pg-setup-count-new"]').innerText());
+    if (await page.locator('[data-test="pg-setup-choice-update"]').isChecked())
+      ok('Update is the preselected default');
+    else fail('Update should be the default choice');
+    await page.locator('[data-test="pg-setup-save"]').click();
+    await page.locator('[data-test="pg-setup-modal"]').waitFor({ state: 'hidden', timeout: 5000 });
+    const after = JSON.parse(await page.evaluate(() => localStorage.getItem('ba.myproviders.v1')));
+    const merged = (after.providers || [])[0];
+    if (after.providers?.length === 1 && merged.id === 'manualfix' && merged.label === 'Fixlab manual'
+      && merged.key === 'sk-fixlab-1' && merged.catalogId === 'fixlab' && merged.baseUrl === FIXBASE
+      && (merged.models || []).some(m => m.id === 'fix-mini') && !(merged.models || []).some(m => m.id.startsWith('org/')))
+      ok('merge keeps ONE card: id + label survive, key + catalog link move over, listing re-seeded');
+    else fail('merge wrong: ' + JSON.stringify(after.providers));
+    // keep-both is one radio away — same starting state, explicit opt-in
+    await resetToManual();
+    await openCatalogSetup('org/fix-mini');
+    await page.locator('[data-test="pg-setup-url"]').fill(FIXBASE);
+    await page.locator('[data-test="pg-setup-existing"]').waitFor({ timeout: 5000 });
+    await page.locator('[data-test="pg-setup-choice-separate"]').check();
+    await page.locator('[data-test="pg-setup-save"]').click();
+    await page.locator('[data-test="pg-setup-modal"]').waitFor({ state: 'hidden', timeout: 5000 });
+    const after2 = JSON.parse(await page.evaluate(() => localStorage.getItem('ba.myproviders.v1')));
+    const labels2 = (after2.providers || []).map(p => p.label).sort();
+    if (after2.providers?.length === 2 && labels2.join('|') === 'Fixlab|Fixlab manual')
+      ok('keep-both stores two cards (manual untouched + the linked setup)');
+    else fail('separate wrong: ' + JSON.stringify(labels2));
+
     if (errors.length) fail('console errors:\n  ' + errors.join('\n  '));
     else ok('clean console');
   } catch (e) {

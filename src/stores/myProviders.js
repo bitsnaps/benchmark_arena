@@ -93,6 +93,26 @@ export function updateProvider(id, patch) {
   commit();
 }
 
+// ── stats-112: setup-target resolution (merge vs keep-both) ───────────
+// The Playground setup modal calls this before saving a catalog setup.
+// The SAME gateway can already live in My providers two ways: as a
+// previous setup's entry (catalogId match) or as a manually-added card
+// whose base URL is the same endpoint (baseUrl match after light
+// normalization — trailing slashes, a /models or /chat/completions
+// suffix, case). Either way the modal offers updating THAT entry in
+// place instead of silently spawning a duplicate card (Ibrahim: the
+// user decides; updating is the recommended default). null = no match,
+// save creates a fresh entry exactly as before.
+export function findSetupTarget(catalogId, baseUrl) {
+  const list = providers.value || [];
+  const hit = list.find(p => p.catalogId && p.catalogId === String(catalogId || ''));
+  if (hit) return hit;
+  const norm = (u) => String(u || '').trim().replace(/\/+$/, '')
+    .replace(/\/(models|chat\/completions)$/i, '').toLowerCase();
+  const want = norm(baseUrl);
+  return want ? (list.find(p => norm(p.baseUrl) === want) || null) : null;
+}
+
 export function removeProvider(id) {
   providers.value = (providers.value || []).filter(p => p.id !== id);
   commit();

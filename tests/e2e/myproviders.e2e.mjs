@@ -609,6 +609,56 @@ const SOL_FIXTURE = JSON.stringify({
     ok('with zero gateways the my-gateways switch disappears entirely');
   } else fail('my-gateways switch should hide when no gateway is connected');
 
+  // ── 10c. stats-112: the one-word auth chips (key / anon) ──────────────
+  // A fetch-mode card states WHAT a refresh sends right on the card — one
+  // word, explanation on hover. Keyed vs keyless readable at a glance:
+  // that was the whole "which API was called?" complaint.
+  await page.click('.tabs li a:has-text("My providers")'); // 10b left the Compare tab active
+  await page.waitForSelector('[aria-label="Add provider"]', { timeout: 10000 });
+  const CHIP_CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
+  await page.route('https://chipgw.test/v1/models', (route) => route.fulfill({ status: 200, headers: CHIP_CORS, body: JSON.stringify({ data: [{ id: 'a-model' }, { id: 'b-model' }] }) }));
+  await page.route('https://chipopen.test/v1/models', (route) => route.fulfill({ status: 200, headers: CHIP_CORS, body: JSON.stringify({ data: [{ id: 'c-model' }] }) }));
+  await page.click('[aria-label="Add provider"]');
+  await page.waitForSelector('.mp-modal', { timeout: 5000 });
+  await page.fill('[aria-label="Provider label"]', 'Keyed Gateway');
+  await page.fill('[aria-label="Provider base URL"]', 'https://chipgw.test/v1');
+  await page.fill('[aria-label="API key optional"]', 'sk-chip-1');
+  await page.click('[aria-label="Save provider"]');
+  await page.waitForSelector('.mp-card', { timeout: 10000 });
+  await page.click('[aria-label="Add provider"]');
+  await page.waitForSelector('.mp-modal', { timeout: 5000 });
+  await page.fill('[aria-label="Provider label"]', 'Open Gateway');
+  await page.fill('[aria-label="Provider base URL"]', 'https://chipopen.test/v1');
+  await page.click('[aria-label="Save provider"]');
+  await page.waitForFunction(() => document.querySelectorAll('.mp-card').length >= 2, null, { timeout: 10000 });
+  const keyedCard = page.locator('.mp-card', { hasText: 'Keyed Gateway' });
+  const keyChip = keyedCard.locator('[data-test="mp-key-chip"]');
+  if ((await keyChip.count()) === 1 && (await keyChip.innerText()).trim() === 'key')
+    ok("stats-112: keyed card carries the one-word 'key' chip");
+  else fail('key chip missing/wrong on the keyed card');
+  if (/your API key/.test(await keyChip.getAttribute('title') || ''))
+    ok('key chip tooltip names the bearer call target');
+  else fail('key chip tooltip wrong: ' + await keyChip.getAttribute('title'));
+  const openCard = page.locator('.mp-card', { hasText: 'Open Gateway' });
+  const anonChip = openCard.locator('[data-test="mp-anon-chip"]');
+  if ((await anonChip.count()) === 1 && (await anonChip.innerText()).trim() === 'anon')
+    ok("stats-112: keyless fetch card shows 'anon'");
+  else fail('anon chip missing on the keyless card');
+  if (/WITHOUT a key/.test(await anonChip.getAttribute('title') || ''))
+    ok('anon chip tooltip says the call is keyless (IP-budget caveat)');
+  else fail('anon chip tooltip wrong');
+  // paste cards carry no auth chip — the Paste fresh button already says it
+  const pasteChip = page.locator('.mp-card', { hasText: 'UnoRouter Example' })
+    .locator('[data-test="mp-key-chip"], [data-test="mp-anon-chip"]');
+  if (!(await pasteChip.count())) ok('paste-mode card carries no auth chip');
+  else fail('paste card should have no auth chip');
+  if (/with your key/.test(await keyedCard.locator('button:has-text("Refresh")').getAttribute('title') || ''))
+    ok('refresh tooltip states target + auth for keyed cards');
+  else fail('refresh tooltip missing on keyed card');
+  if (/without a key/.test(await openCard.locator('button:has-text("Refresh")').getAttribute('title') || ''))
+    ok('refresh tooltip states the anonymous call for keyless cards');
+  else fail('refresh tooltip missing on keyless card');
+
   // ── 11. console clean ──
   if (errors.length) fail('console/page errors: ' + errors.slice(0, 3).join(' || '));
   else ok('console clean');

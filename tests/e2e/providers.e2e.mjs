@@ -1069,6 +1069,31 @@ const run = async () => {
       ok(`section counts fully restored (${provRestored}/${provCount} providers, ${labRestored}/${labCount} labs)`);
     else fail(`restore counts wrong: ${provRestored}/${provCount} ${labRestored}/${labCount}`);
 
+    // ── 5c. stats-112: the 'mine' chip on catalog cards ────────────────
+    // A preset that backs a My providers card (catalogId link) carries a
+    // one-word chip on its head; the explanation lives on hover and the
+    // click jumps to the user's card tab.
+    await page.addInitScript((s) => localStorage.setItem('ba.myproviders.v1', s), JSON.stringify({ version: 1, providers: [{
+      id: 'e2emine', label: 'OpenAI mine', baseUrl: 'https://api.openai.com/v1', key: 'sk-mine', mode: 'catalog',
+      catalogId: 'openai', intent: '', priceKeys: null, addedAt: '2026-01-01T00:00:00Z', lastSyncAt: null, lastError: null, models: [],
+    }] }));
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForSelector('.prov-card', { timeout: 15000 });
+    const mineChips = page.locator('[data-test="prov-mine-chip"]');
+    await mineChips.waitFor({ timeout: 10000 });
+    if ((await mineChips.count()) === 1) ok("stats-112: exactly one 'mine' chip on the catalog tab (only the linked preset)");
+    else fail('mine chip count wrong: ' + await mineChips.count());
+    const mineCardName = await mineChips.locator('xpath=ancestor::div[contains(@class,"prov-card")][1]').locator('.prov-name').first().innerText();
+    if (mineCardName.trim() === 'OpenAI') ok('the chip sits on the OpenAI card — the preset backing the seeded card');
+    else fail('mine chip on the wrong card: ' + mineCardName);
+    if (/My providers/.test(await mineChips.getAttribute('title') || '')) ok('mine chip tooltip explains the link');
+    else fail('mine chip tooltip wrong: ' + await mineChips.getAttribute('title'));
+    await mineChips.click();
+    await page.waitForTimeout(300);
+    if (page.url().includes('view=mine') && await page.locator('.mp-card', { hasText: 'OpenAI mine' }).isVisible())
+      ok('clicking the chip jumps to the My providers tab and lands on the user card');
+    else fail('mine chip jump failed: ' + page.url());
+
     // ── 6. Console cleanliness ──────────────────────────────────────
     const real = consoleErrors.filter(e => !/favicon|Download the Vue Devtools/i.test(e));
     if (!real.length) ok('zero console errors on the providers page');

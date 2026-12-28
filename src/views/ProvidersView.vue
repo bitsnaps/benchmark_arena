@@ -112,6 +112,17 @@ watch(tab, (t) => {
 });
 watch(() => route.query.view, (v) => { tab.value = VIEW_TO_TAB[v] ?? 'catalog'; });
 
+// ── stats-112: catalog presets that back a My providers card ───────
+// The one-word 'mine' chip on the catalog card head is the visible link
+// between the preset (arena snapshot data) and the user's own card —
+// clicking it jumps to the My providers tab (the ?view= sync rides the
+// existing tab watcher). Only catalogId-linked entries count: manual
+// cards carry no catalogId, so a preset with no linked entry stays
+// chip-free and the catalog row's meaning is untouched.
+const linkedMineIds = computed(() =>
+  new Set((myProviders.value || []).map(p => p.catalogId).filter(Boolean)));
+function goMine() { tab.value = 'mine'; }
+
 // ── Pricing filters (stats-23): one shared state for both tabs ────────
 // The free-only toggle and the max-price slider are the SAME widget on
 // both tabs (PriceFilterControls → lib/priceFilter.js singleton), so a
@@ -921,9 +932,12 @@ const pickerTitle = (p) =>
            fetch-mode gateway listing in place (paste-mode gateways stay
            manual — the panel reports the skip), so one button refreshes the
            whole page on any tab. -->
-      <b-button size="is-small" icon-left="rotate"
-        :loading="refreshing || loading || mineSyncingAll"
-        aria-label="Refresh all data" @click="refreshAll">Refresh all</b-button>
+      <b-tooltip multilined type="is-dark" :delay="100"
+        label="Re-fetches the shipped catalog + benchmark snapshot from the repo, and on the My providers tab also live-calls every fetch-mode gateway — with its stored key where set (the 'key' chip), anonymously for keyless ones ('anon' — on providers like OpenCode Zen anonymous calls count against your IP budget)">
+        <b-button size="is-small" icon-left="rotate"
+          :loading="refreshing || loading || mineSyncingAll"
+          aria-label="Refresh all data" @click="refreshAll">Refresh all</b-button>
+      </b-tooltip>
       <!-- stats-106 → stats-107/108: Expand/Collapse all live in the page toolbar
            — visible without scrolling and on every tab that HAS foldable
            content — and drive ALL fold levels: the two super-sections, every
@@ -1035,6 +1049,14 @@ const pickerTitle = (p) =>
                          + unpin. The tools sit OUTSIDE the fold toggle — click.stop
                          keeps a pin from folding the card. -->
                     <span class="prov-card-tools">
+                      <!-- stats-112: this preset backs a card in My providers
+                           — one word on the card, the explanation on hover;
+                           click.stop keeps it from folding the card -->
+                      <button v-if="linkedMineIds.has(p.id)" type="button" class="chip prov-minebtn"
+                        data-test="prov-mine-chip"
+                        :aria-label="'Open your own card for ' + p.name + ' in My providers'"
+                        :title="'You have your own card for ' + p.name + ' under My providers — click to open it'"
+                        @click.stop="goMine" @keydown.enter.stop>mine</button>
                       <template v-if="isPinned(p.id)">
                         <button type="button" class="prov-toolbtn" :disabled="pinnedIndex(p.id) === 0"
                           :aria-label="'Move ' + p.name + ' up among the pinned providers'"

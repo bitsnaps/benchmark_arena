@@ -234,3 +234,41 @@ describe('myProviders store', () => {
     expect(s2.useMyProviders().providers.value.map(p => p.label)).toEqual(['A', 'B', 'C']);
   });
 });
+
+describe('stats-112 setup target resolution', () => {
+  it('findSetupTarget matches by catalogId first, then by normalized baseUrl', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const linked = s.addProvider({ label: 'OpenRouter linked', baseUrl: 'https://openrouter.ai/api/v1', mode: 'catalog', catalogId: 'openrouter' });
+    const manual = s.addProvider({ label: 'OR manual', baseUrl: 'https://api.manual.test/v1', mode: 'fetch' });
+    // catalogId wins over any baseUrl match
+    expect(s.findSetupTarget('openrouter', 'https://openrouter.ai/api/v1')?.id).toBe(linked.id);
+    // baseUrl match survives trailing slash, case and pasted endpoint suffixes
+    expect(s.findSetupTarget('other', 'https://API.MANUAL.test/v1/')?.id).toBe(manual.id);
+    expect(s.findSetupTarget('other', 'https://api.manual.test/v1/models')?.id).toBe(manual.id);
+    expect(s.findSetupTarget('other', 'https://api.manual.test/v1/chat/completions')?.id).toBe(manual.id);
+    // no false positives — a different gateway or nothing typed at all
+    expect(s.findSetupTarget('other', 'https://api.other.test/v1')).toBeNull();
+    expect(s.findSetupTarget('other', '')).toBeNull();
+  });
+
+  it('the update path reuses the entry identity: id, label and order survive a merge', async () => {
+    const s = await freshStore();
+    await s.ensureMyProvidersLoaded();
+    const first = s.addProvider({ label: 'Mine', baseUrl: 'https://old.test/v1', key: '', mode: 'fetch' });
+    const second = s.addProvider({ label: 'Other', baseUrl: 'https://other.test/v1' });
+    // exactly what saveSetup's update branch does before re-seeding models
+    s.updateProvider(first.id, { baseUrl: 'https://new.test/v1/', key: 'sk-new', mode: 'catalog', catalogId: 'fixlab' });
+    s.setModels(first.id, [{ id: 'fix-mini', chat: true }]);
+    const list = s.useMyProviders().providers.value;
+    expect(list.map(p => p.id)).toEqual([first.id, second.id]); // card order untouched
+    expect(list[0]).toMatchObject({ label: 'Mine', key: 'sk-new', mode: 'catalog', catalogId: 'fixlab' });
+    expect(list[0].models).toHaveLength(1);
+    // round-trip: a fresh browser keeps the merged card
+    const s2 = await freshStore();
+    await s2.ensureMyProvidersLoaded();
+    expect(s2.useMyProviders().providers.value[0]).toMatchObject({ label: 'Mine', catalogId: 'fixlab', key: 'sk-new' });
+    // and the merged card is now the setup target for that catalog id
+    expect(s2.findSetupTarget('fixlab', 'https://new.test/v1')?.id).toBe(first.id);
+  });
+});

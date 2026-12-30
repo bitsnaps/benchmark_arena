@@ -8,9 +8,15 @@ name: Daily data refresh
 #   floor: 634 vs 648). Runners get fresh Azure egress IPs per run, jobs
 #   run up to 6h (no more 10-min window convergence), and public-repo
 #   minutes are free.
-#   Schedule: 01:00 UTC (09:00 +08) — 90 min BEFORE the 10:30 +08 local
-#   sandbox cron, so on success days that cron short-circuits as
-#   "already fresh". workflow_dispatch stays for manual runs.
+#   Schedule (stats-113, 2026-12-30): 22:40 UTC daily. The 01:00 UTC slot
+#   sat in GitHub's peak schedule queue: three days running (12-28/29/30)
+#   the commit landed 07:53-08:09 UTC, ~6-7h after the scheduled fire —
+#   data went live mid-morning instead of before it. The quiet evening
+#   slot targets "data ready before the morning": best case live ~23:10
+#   UTC the same evening, worst case (same queue lag) ~04:40-05:40 UTC.
+#   workflow_dispatch stays for manual runs; no PAT involved.
+#   Companion change outside this repo: the sandbox cron moved 02:30 ->
+#   09:30 UTC and became a silent verifier + true fallback.
 #   The data push itself cannot re-trigger deploy.yml (GITHUB_TOKEN push
 #   events never spawn workflow runs), so the last step dispatches it
 #   explicitly — workflow_dispatch IS a sanctioned GITHUB_TOKEN exception
@@ -18,7 +24,7 @@ name: Daily data refresh
 
 on:
   schedule:
-    - cron: '0 1 * * *' # 01:00 UTC = 09:00 +08 daily
+    - cron: '40 22 * * *' # 22:40 UTC daily (stats-113: off-peak slot — data live before the morning)
   workflow_dispatch:
 
 permissions:

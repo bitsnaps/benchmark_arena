@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "kinds": [
     "first-party",
     "cloud",
@@ -2191,8 +2191,7 @@
           "in": 0.3,
           "out": 0.9,
           "cache": 0.03,
-          "ctx": 256000,
-          "name": "Mistral: Codestral 2508"
+          "ctx": 256000
         },
         {
           "id": "mistral/codestral-latest",
@@ -11178,63 +11177,11 @@
           "name": "OpenAI: GPT-4o (2024-05-13)"
         },
         {
-          "id": "azure/gpt-5.6",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 922000
-        },
-        {
-          "id": "azure/gpt-5.6-sol",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 922000,
-          "name": "OpenAI: GPT-5.6 Sol"
-        },
-        {
-          "id": "azure/gpt-5.6-sol-2026-07-09",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 922000
-        },
-        {
           "id": "azure/us-gov/gpt-4o-2024-05-13",
           "in": 6.25,
           "out": 18.75,
           "ctx": 128000,
           "name": "OpenAI: GPT-4o (2024-05-13)"
-        },
-        {
-          "id": "azure/eu/gpt-5.6",
-          "in": 4.4,
-          "out": 22.0,
-          "cache": 0.44,
-          "ctx": 922000
-        },
-        {
-          "id": "azure/eu/gpt-5.6-sol",
-          "in": 4.4,
-          "out": 22.0,
-          "cache": 0.44,
-          "ctx": 922000,
-          "name": "OpenAI: GPT-5.6 Sol"
-        },
-        {
-          "id": "azure/us/gpt-5.6",
-          "in": 4.4,
-          "out": 22.0,
-          "cache": 0.44,
-          "ctx": 922000
-        },
-        {
-          "id": "azure/us/gpt-5.6-sol",
-          "in": 4.4,
-          "out": 22.0,
-          "cache": 0.44,
-          "ctx": 922000,
-          "name": "OpenAI: GPT-5.6 Sol"
         },
         {
           "id": "azure/mistral-large-2402",
@@ -11247,14 +11194,6 @@
           "in": 8.0,
           "out": 24.0,
           "ctx": 32000
-        },
-        {
-          "id": "azure/us-gov/gpt-5.6-sol",
-          "in": 5.5,
-          "out": 27.5,
-          "cache": 0.55,
-          "ctx": 922000,
-          "name": "OpenAI: GPT-5.6 Sol"
         },
         {
           "id": "azure/chat-latest",
@@ -11280,6 +11219,28 @@
         },
         {
           "id": "azure/gpt-5.5-2026-04-24",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000
+        },
+        {
+          "id": "azure/gpt-5.6",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000
+        },
+        {
+          "id": "azure/gpt-5.6-sol",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-5.6 Sol"
+        },
+        {
+          "id": "azure/gpt-5.6-sol-2026-07-09",
           "in": 5.0,
           "out": 30.0,
           "cache": 0.5,
@@ -11316,6 +11277,21 @@
           "ctx": 922000
         },
         {
+          "id": "azure/eu/gpt-5.6",
+          "in": 5.5,
+          "out": 33.0,
+          "cache": 0.55,
+          "ctx": 922000
+        },
+        {
+          "id": "azure/eu/gpt-5.6-sol",
+          "in": 5.5,
+          "out": 33.0,
+          "cache": 0.55,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-5.6 Sol"
+        },
+        {
           "id": "azure/us/gpt-5.5",
           "in": 5.5,
           "out": 33.0,
@@ -11336,6 +11312,21 @@
           "out": 33.0,
           "cache": 0.55,
           "ctx": 922000
+        },
+        {
+          "id": "azure/us/gpt-5.6",
+          "in": 5.5,
+          "out": 33.0,
+          "cache": 0.55,
+          "ctx": 922000
+        },
+        {
+          "id": "azure/us/gpt-5.6-sol",
+          "in": 5.5,
+          "out": 33.0,
+          "cache": 0.55,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-5.6 Sol"
         },
         {
           "id": "azure/us/gpt-chat-latest",
@@ -11391,6 +11382,14 @@
           "cache": 0.4,
           "ctx": 922000,
           "name": "OpenAI: GPT-6.3 Astra"
+        },
+        {
+          "id": "azure/us-gov/gpt-5.6-sol",
+          "in": 6.875,
+          "out": 41.25,
+          "cache": 0.6875,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-5.6 Sol"
         },
         {
           "id": "azure/us-gov/gpt-4-turbo",
@@ -11532,6 +11531,1028 @@
           "in": 16.5,
           "out": 66.0,
           "cache": 8.25,
+          "ctx": 200000
+        }
+      ]
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "kind": "cloud",
+      "models": [
+        {
+          "id": "databricks/system.ai.amazon-ergo-1-0",
+          "in": 0.0,
+          "out": 0.0,
+          "cache": 0.0,
+          "ctx": 868928
+        },
+        {
+          "id": "databricks/databricks-gpt-oss-20b",
+          "in": 0.07,
+          "out": 0.3,
+          "cache": 0.07,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/system.ai.gpt-oss-20b",
+          "in": 0.07,
+          "out": 0.3,
+          "cache": 0.07,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-flash-0731",
+          "in": 0.14,
+          "out": 0.28,
+          "cache": 0.028,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-gpt-5-nano",
+          "in": 0.05,
+          "out": 0.4,
+          "cache": 0.005,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-claude-haiku-5-5",
+          "in": 0.1,
+          "out": 0.5,
+          "cache": 0.01,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-meta-llama-3-1-8b-instruct",
+          "in": 0.15,
+          "out": 0.45,
+          "cache": 0.15,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/system.ai.claude-haiku-5-5",
+          "in": 0.1,
+          "out": 0.5,
+          "cache": 0.01,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.meta-llama-3-1-8b-instruct",
+          "in": 0.15,
+          "out": 0.45,
+          "cache": 0.15,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/databricks-gemini-2-5-flash-lite",
+          "in": 0.125,
+          "out": 0.5,
+          "cache": 0.0125,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemma-3-12b",
+          "in": 0.15,
+          "out": 0.5,
+          "cache": 0.15,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/databricks-glm-5-3-flash",
+          "in": 0.15,
+          "out": 0.5,
+          "cache": 0.03,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemma-3-12b",
+          "in": 0.15,
+          "out": 0.5,
+          "cache": 0.15,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/system.ai.glm-5-3-flash",
+          "in": 0.15,
+          "out": 0.5,
+          "cache": 0.03,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gpt-oss-120b",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.15,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/system.ai.gpt-oss-120b",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.15,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1214",
+          "in": 0.25,
+          "out": 1.0,
+          "cache": 0.005,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.deepseek-v4-1-flash-1214",
+          "in": 0.25,
+          "out": 1.0,
+          "cache": 0.005,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-qwen3-next-80b-a3b-instruct",
+          "in": 0.15,
+          "out": 1.2,
+          "cache": 0.15,
+          "ctx": null
+        },
+        {
+          "id": "databricks/system.ai.qwen3-next-80b-a3b-instruct",
+          "in": 0.15,
+          "out": 1.2,
+          "cache": 0.15,
+          "ctx": null
+        },
+        {
+          "id": "databricks/databricks-gpt-5-6-luna",
+          "in": 0.2,
+          "out": 1.2,
+          "cache": 0.02,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-6-luna",
+          "in": 0.2,
+          "out": 1.2,
+          "cache": 0.02,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-gpt-5-4-nano",
+          "in": 0.2,
+          "out": 1.25,
+          "cache": 0.02,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-4-nano",
+          "in": 0.2,
+          "out": 1.25,
+          "cache": 0.02,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.03,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1017",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.007,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.deepseek-v4-1-flash-1017",
+          "in": 0.3,
+          "out": 1.2,
+          "cache": 0.007,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-llama-4-maverick",
+          "in": 0.5,
+          "out": 1.5,
+          "cache": 0.5,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/databricks-meta-llama-3-3-70b-instruct",
+          "in": 0.5,
+          "out": 1.5,
+          "cache": 0.5,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/system.ai.llama-4-maverick",
+          "in": 0.5,
+          "out": 1.5,
+          "cache": 0.5,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/system.ai.meta-llama-3-3-70b-instruct",
+          "in": 0.5,
+          "out": 1.5,
+          "cache": 0.5,
+          "ctx": 128000
+        },
+        {
+          "id": "databricks/databricks-gemini-3-1-flash-lite",
+          "in": 0.3125,
+          "out": 1.875,
+          "cache": 0.0312,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-1-flash-lite-image",
+          "in": 0.3125,
+          "out": 1.875,
+          "cache": 0.3125,
+          "ctx": 65536
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-1-flash-lite",
+          "in": 0.3125,
+          "out": 1.875,
+          "cache": 0.0312,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gpt-5-mini",
+          "in": 0.25,
+          "out": 2.0,
+          "cache": 0.025,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-qwen35-122b-a10b",
+          "in": 0.22,
+          "out": 2.2,
+          "cache": 0.22,
+          "ctx": 262144
+        },
+        {
+          "id": "databricks/system.ai.qwen35-122b-a10b",
+          "in": 0.22,
+          "out": 2.2,
+          "cache": 0.22,
+          "ctx": 262144
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1214-fast",
+          "in": 0.5,
+          "out": 2.0,
+          "cache": 0.01,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.deepseek-v4-1-flash-1214-fast",
+          "in": 0.5,
+          "out": 2.0,
+          "cache": 0.01,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-2-5-flash",
+          "in": 0.3,
+          "out": 2.5,
+          "cache": 0.03,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-1-flash-1017-fast",
+          "in": 0.6,
+          "out": 2.4,
+          "cache": 0.014,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.deepseek-v4-1-flash-1017-fast",
+          "in": 0.6,
+          "out": 2.4,
+          "cache": 0.014,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-5-flash-lite",
+          "in": 0.375,
+          "out": 3.125,
+          "cache": 0.0375,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-5-flash-lite",
+          "in": 0.375,
+          "out": 3.125,
+          "cache": 0.0375,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-1-flash-image",
+          "in": 0.625,
+          "out": 3.75,
+          "cache": 0.625,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/databricks-gemini-3-flash",
+          "in": 0.625,
+          "out": 3.75,
+          "cache": 0.0625,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.databricks-gemini-3-1-flash-image",
+          "in": 0.625,
+          "out": 3.75,
+          "cache": 0.625,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-flash",
+          "in": 0.625,
+          "out": 3.75,
+          "cache": 0.0625,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-6-flash",
+          "in": 0.75,
+          "out": 3.75,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-kimi-k2-7",
+          "in": 0.95,
+          "out": 4.0,
+          "cache": 0.19,
+          "ctx": 262144
+        },
+        {
+          "id": "databricks/databricks-inkling",
+          "in": 1.0,
+          "out": 4.05,
+          "cache": 0.17,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-gpt-5-4-mini",
+          "in": 0.75,
+          "out": 4.5,
+          "cache": 0.075,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-4-mini",
+          "in": 0.75,
+          "out": 4.5,
+          "cache": 0.075,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-deepseek-v4-pro-0813",
+          "in": 1.32,
+          "out": 3.96,
+          "cache": 0.132,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-glm-5-2",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-glm-5-3",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-glm-5-4",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.glm-5-2",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.glm-5-3",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.glm-5-4",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-claude-haiku-4-5",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.1,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-gpt-6-1-terra",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.05,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.claude-haiku-4-5",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.1,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/system.ai.gpt-6-1-terra",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.05,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-grok-4-6",
+          "in": 2.0,
+          "out": 6.0,
+          "cache": 0.5,
+          "ctx": 500000
+        },
+        {
+          "id": "databricks/databricks-grok-4-7",
+          "in": 2.0,
+          "out": 6.0,
+          "cache": 0.5,
+          "ctx": 500000
+        },
+        {
+          "id": "databricks/system.ai.grok-4-6",
+          "in": 2.0,
+          "out": 6.0,
+          "cache": 0.5,
+          "ctx": 500000
+        },
+        {
+          "id": "databricks/system.ai.grok-4-7",
+          "in": 2.0,
+          "out": 6.0,
+          "cache": 0.5,
+          "ctx": 500000
+        },
+        {
+          "id": "databricks/databricks-gemini-3-7-flash",
+          "in": 1.5,
+          "out": 7.4999,
+          "cache": 0.1499,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-8-flash",
+          "in": 1.5,
+          "out": 7.4999,
+          "cache": 0.1499,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-7-flash",
+          "in": 1.5,
+          "out": 7.4999,
+          "cache": 0.1499,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-8-flash",
+          "in": 1.5,
+          "out": 7.4999,
+          "cache": 0.1499,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-helium",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-2-5-pro",
+          "in": 1.25,
+          "out": 10.0,
+          "cache": 0.125,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-nano-banana-2-1",
+          "in": 1.875,
+          "out": 9.375,
+          "cache": 0.1875,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/databricks-gpt-5",
+          "in": 1.25,
+          "out": 10.0,
+          "cache": 0.125,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-gpt-5-1",
+          "in": 1.25,
+          "out": 10.0,
+          "cache": 0.125,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/system.ai.databricks-gemini-nano-banana-2-1",
+          "in": 1.875,
+          "out": 9.375,
+          "cache": 0.1875,
+          "ctx": 131072
+        },
+        {
+          "id": "databricks/system.ai.gemini-4-hydrogen",
+          "in": 1.875,
+          "out": 9.375,
+          "cache": 0.0937,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-1",
+          "in": 1.25,
+          "out": 10.0,
+          "cache": 0.125,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-5",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-5-5",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-kimi-k3-1-pro",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.2,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-5",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-5-5",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-5-6",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.1,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.kimi-k3-1-pro",
+          "in": 2.0,
+          "out": 10.0,
+          "cache": 0.2,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-5-flash",
+          "in": 1.875,
+          "out": 11.25,
+          "cache": 0.1875,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-5-flash",
+          "in": 1.875,
+          "out": 11.25,
+          "cache": 0.1875,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gpt-5-6-terra",
+          "in": 2.0,
+          "out": 12.0,
+          "cache": 0.2,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-6-terra",
+          "in": 2.0,
+          "out": 12.0,
+          "cache": 0.2,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-gpt-5-2",
+          "in": 1.75,
+          "out": 14.0,
+          "cache": 0.175,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-2",
+          "in": 1.75,
+          "out": 14.0,
+          "cache": 0.175,
+          "ctx": 272000
+        },
+        {
+          "id": "databricks/databricks-gemini-3-1-pro",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-pro",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-3-pro-image",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 2.5,
+          "ctx": 65536
+        },
+        {
+          "id": "databricks/databricks-gpt-5-4",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 0.25,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.databricks-gemini-3-pro-image",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 2.5,
+          "ctx": 65536
+        },
+        {
+          "id": "databricks/system.ai.gemini-3-1-pro",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-4",
+          "in": 2.5,
+          "out": 15.0,
+          "cache": 0.25,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-4",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-4-1",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-4-5",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-claude-sonnet-4-6",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-kimi-k3",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-4-5",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/system.ai.claude-sonnet-4-6",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.kimi-k3",
+          "in": 3.0,
+          "out": 15.0,
+          "cache": 0.3,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-4-neon",
+          "in": 3.75,
+          "out": 18.75,
+          "cache": 0.1875,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-claude-opus-5-5",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-kimi-k3-1-pro-fast",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.4,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-5-5",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-5-6",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.kimi-k3-1-pro-fast",
+          "in": 4.0,
+          "out": 20.0,
+          "cache": 0.4,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4-5",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4-6",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4-7",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4-8",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-5",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-gemini-4-argon",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gemini-4-carbon",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-4-5",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-4-6",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-4-7",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-4-8",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-5",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.5,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.databricks-gemini-4-argon",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/system.ai.gemini-4-carbon",
+          "in": 5.0,
+          "out": 25.0,
+          "cache": 0.25,
+          "ctx": 1048576
+        },
+        {
+          "id": "databricks/databricks-gpt-5-6-sol",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.gpt-5-6-sol",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-claude-fable-5-2",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-fable-5-2",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-fable-5-2-pre-efs-zdr",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.2,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.gpt-6-2-astra",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.4,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.gpt-6-3-astra",
+          "in": 8.0,
+          "out": 40.0,
+          "cache": 0.4,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-claude-fable-5",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 1.0,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-claude-fable-5-1",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 0.25,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/databricks-gpt-6-astra",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 1.0,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/system.ai.claude-fable-5",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 1.0,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-fable-5-1",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 0.25,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.claude-fable-5-1-pre-efs-zdr",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 0.25,
+          "ctx": 1000000
+        },
+        {
+          "id": "databricks/system.ai.gpt-6-astra",
+          "in": 10.0,
+          "out": 50.0,
+          "cache": 1.0,
+          "ctx": 922000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4",
+          "in": 15.0,
+          "out": 75.0,
+          "cache": 1.5,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/databricks-claude-opus-4-1",
+          "in": 15.0,
+          "out": 75.0,
+          "cache": 1.5,
+          "ctx": 200000
+        },
+        {
+          "id": "databricks/system.ai.claude-opus-4-1",
+          "in": 15.0,
+          "out": 75.0,
+          "cache": 1.5,
           "ctx": 200000
         }
       ]
@@ -12561,8 +13582,7 @@
           "id": "azure_ai/Phi-4",
           "in": 0.125,
           "out": 0.5,
-          "ctx": 16384,
-          "name": "Microsoft: Phi 4"
+          "ctx": 16384
         },
         {
           "id": "azure_ai/Phi-4-reasoning",
@@ -13200,21 +14220,6 @@
           "name": "Anthropic: Claude Opus 5.6"
         },
         {
-          "id": "azure_ai/gpt-5.6-sol",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 922000,
-          "name": "OpenAI: GPT-5.6 Sol"
-        },
-        {
-          "id": "azure_ai/gpt-5.6-sol-2026-07-09",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 922000
-        },
-        {
           "id": "azure_ai/claude-opus-4-5",
           "in": 5.0,
           "out": 25.0,
@@ -13271,6 +14276,21 @@
         },
         {
           "id": "azure_ai/gpt-5.5-2026-04-24",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000
+        },
+        {
+          "id": "azure_ai/gpt-5.6-sol",
+          "in": 5.0,
+          "out": 30.0,
+          "cache": 0.5,
+          "ctx": 922000,
+          "name": "OpenAI: GPT-5.6 Sol"
+        },
+        {
+          "id": "azure_ai/gpt-5.6-sol-2026-07-09",
           "in": 5.0,
           "out": 30.0,
           "cache": 0.5,
@@ -13360,636 +14380,6 @@
           "out": 80.0,
           "cache": 0.4,
           "ctx": 1000000
-        }
-      ]
-    },
-    {
-      "id": "databricks",
-      "name": "Databricks",
-      "kind": "cloud",
-      "models": [
-        {
-          "id": "databricks/system.ai.amazon-ergo-1-0",
-          "in": 0.0,
-          "out": 0.0,
-          "cache": 0.0,
-          "ctx": 868928
-        },
-        {
-          "id": "databricks/databricks-gpt-oss-20b",
-          "in": 0.07,
-          "out": 0.3,
-          "cache": 0.07,
-          "ctx": 131072
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-flash-0731",
-          "in": 0.14,
-          "out": 0.28,
-          "cache": 0.028,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-gpt-5-nano",
-          "in": 0.05,
-          "out": 0.4,
-          "cache": 0.005,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-claude-haiku-5-5",
-          "in": 0.1,
-          "out": 0.5,
-          "cache": 0.01,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-meta-llama-3-1-8b-instruct",
-          "in": 0.15,
-          "out": 0.45,
-          "cache": 0.15,
-          "ctx": 128000
-        },
-        {
-          "id": "databricks/databricks-gemini-2-5-flash-lite",
-          "in": 0.125,
-          "out": 0.5,
-          "cache": 0.0125,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemma-3-12b",
-          "in": 0.15,
-          "out": 0.5,
-          "cache": 0.15,
-          "ctx": 128000
-        },
-        {
-          "id": "databricks/databricks-glm-5-3-flash",
-          "in": 0.15,
-          "out": 0.5,
-          "cache": 0.03,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gpt-oss-120b",
-          "in": 0.15,
-          "out": 0.6,
-          "cache": 0.15,
-          "ctx": 131072
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash-1214",
-          "in": 0.25,
-          "out": 1.0,
-          "cache": 0.005,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-qwen3-next-80b-a3b-instruct",
-          "in": 0.15,
-          "out": 1.2,
-          "cache": 0.15,
-          "ctx": null
-        },
-        {
-          "id": "databricks/databricks-gpt-5-6-luna",
-          "in": 0.2,
-          "out": 1.2,
-          "cache": 0.02,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-gpt-5-4-nano",
-          "in": 0.2,
-          "out": 1.25,
-          "cache": 0.02,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.03,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash-1017",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.007,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-llama-4-maverick",
-          "in": 0.5,
-          "out": 1.5,
-          "cache": 0.5,
-          "ctx": 128000
-        },
-        {
-          "id": "databricks/databricks-meta-llama-3-3-70b-instruct",
-          "in": 0.5,
-          "out": 1.5,
-          "cache": 0.5,
-          "ctx": 128000
-        },
-        {
-          "id": "databricks/databricks-gemini-3-1-flash-lite",
-          "in": 0.3125,
-          "out": 1.875,
-          "cache": 0.0312,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-1-flash-lite-image",
-          "in": 0.3125,
-          "out": 1.875,
-          "cache": 0.3125,
-          "ctx": 65536
-        },
-        {
-          "id": "databricks/databricks-gpt-5-mini",
-          "in": 0.25,
-          "out": 2.0,
-          "cache": 0.025,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-qwen35-122b-a10b",
-          "in": 0.22,
-          "out": 2.2,
-          "cache": 0.22,
-          "ctx": 262144
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash-1214-fast",
-          "in": 0.5,
-          "out": 2.0,
-          "cache": 0.01,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-2-5-flash",
-          "in": 0.3,
-          "out": 2.5,
-          "cache": 0.03,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-1-flash-1017-fast",
-          "in": 0.6,
-          "out": 2.4,
-          "cache": 0.014,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-5-flash-lite",
-          "in": 0.375,
-          "out": 3.125,
-          "cache": 0.0375,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-1-flash-image",
-          "in": 0.625,
-          "out": 3.75,
-          "cache": 0.625,
-          "ctx": 131072
-        },
-        {
-          "id": "databricks/databricks-gemini-3-flash",
-          "in": 0.625,
-          "out": 3.75,
-          "cache": 0.0625,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-6-flash",
-          "in": 0.75,
-          "out": 3.75,
-          "cache": 0.075,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-7-flash",
-          "in": 0.75,
-          "out": 3.75,
-          "cache": 0.075,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-8-flash",
-          "in": 0.75,
-          "out": 3.75,
-          "cache": 0.075,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-kimi-k2-7",
-          "in": 0.95,
-          "out": 4.0,
-          "cache": 0.19,
-          "ctx": 262144
-        },
-        {
-          "id": "databricks/databricks-inkling",
-          "in": 1.0,
-          "out": 4.05,
-          "cache": 0.17,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-gpt-5-4-mini",
-          "in": 0.75,
-          "out": 4.5,
-          "cache": 0.075,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-deepseek-v4-pro-0813",
-          "in": 1.32,
-          "out": 3.96,
-          "cache": 0.132,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-glm-5-2",
-          "in": 1.4,
-          "out": 4.4,
-          "cache": 0.26,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-glm-5-3",
-          "in": 1.4,
-          "out": 4.4,
-          "cache": 0.26,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-glm-5-4",
-          "in": 1.4,
-          "out": 4.4,
-          "cache": 0.26,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-claude-haiku-4-5",
-          "in": 1.0,
-          "out": 5.0,
-          "cache": 0.1,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-gpt-6-1-terra",
-          "in": 1.0,
-          "out": 5.0,
-          "cache": 0.05,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-grok-4-6",
-          "in": 2.0,
-          "out": 6.0,
-          "cache": 0.5,
-          "ctx": 500000
-        },
-        {
-          "id": "databricks/databricks-grok-4-7",
-          "in": 2.0,
-          "out": 6.0,
-          "cache": 0.5,
-          "ctx": 500000
-        },
-        {
-          "id": "databricks/system.ai.gemini-helium",
-          "in": 1.5,
-          "out": 7.5,
-          "cache": 0.075,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-2-5-pro",
-          "in": 1.25,
-          "out": 10.0,
-          "cache": 0.125,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-nano-banana-2-1",
-          "in": 1.875,
-          "out": 9.375,
-          "cache": 0.1875,
-          "ctx": 131072
-        },
-        {
-          "id": "databricks/databricks-gpt-5",
-          "in": 1.25,
-          "out": 10.0,
-          "cache": 0.125,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-gpt-5-1",
-          "in": 1.25,
-          "out": 10.0,
-          "cache": 0.125,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/system.ai.gemini-4-hydrogen",
-          "in": 1.875,
-          "out": 9.375,
-          "cache": 0.0937,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-5",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-5-5",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-kimi-k3-1-pro",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.2,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/system.ai.claude-sonnet-5-6",
-          "in": 2.0,
-          "out": 10.0,
-          "cache": 0.1,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-gemini-3-5-flash",
-          "in": 1.875,
-          "out": 11.25,
-          "cache": 0.1875,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gpt-5-6-terra",
-          "in": 2.0,
-          "out": 12.0,
-          "cache": 0.2,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-gpt-5-2",
-          "in": 1.75,
-          "out": 14.0,
-          "cache": 0.175,
-          "ctx": 272000
-        },
-        {
-          "id": "databricks/databricks-gemini-3-1-pro",
-          "in": 2.5,
-          "out": 15.0,
-          "cache": 0.25,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-pro",
-          "in": 2.5,
-          "out": 15.0,
-          "cache": 0.25,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-3-pro-image",
-          "in": 2.5,
-          "out": 15.0,
-          "cache": 2.5,
-          "ctx": 65536
-        },
-        {
-          "id": "databricks/databricks-gpt-5-4",
-          "in": 2.5,
-          "out": 15.0,
-          "cache": 0.25,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-4",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-4-1",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-4-5",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-claude-sonnet-4-6",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-kimi-k3",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/system.ai.kimi-k3",
-          "in": 3.0,
-          "out": 15.0,
-          "cache": 0.3,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/system.ai.gemini-4-neon",
-          "in": 3.75,
-          "out": 18.75,
-          "cache": 0.1875,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-kimi-k3-1-pro-fast",
-          "in": 3.9999,
-          "out": 20.0,
-          "cache": 0.4,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-claude-opus-5-5",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/system.ai.claude-opus-5-6",
-          "in": 4.0,
-          "out": 20.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4-5",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.5,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4-6",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.5,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4-7",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.5,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4-8",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.5,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-5",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.5,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-gemini-4-argon",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.25,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gemini-4-carbon",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.25,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/system.ai.gemini-4-carbon",
-          "in": 5.0,
-          "out": 25.0,
-          "cache": 0.25,
-          "ctx": 1048576
-        },
-        {
-          "id": "databricks/databricks-gpt-5-6-sol",
-          "in": 5.0,
-          "out": 30.0,
-          "cache": 0.5,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-claude-fable-5-2",
-          "in": 8.0,
-          "out": 40.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/system.ai.claude-fable-5-2",
-          "in": 8.0,
-          "out": 40.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/system.ai.claude-fable-5-2-pre-efs-zdr",
-          "in": 8.0,
-          "out": 40.0,
-          "cache": 0.2,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/system.ai.gpt-6-2-astra",
-          "in": 8.0,
-          "out": 40.0,
-          "cache": 0.4,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/system.ai.gpt-6-3-astra",
-          "in": 8.0,
-          "out": 40.0,
-          "cache": 0.4,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/databricks-claude-fable-5",
-          "in": 10.0,
-          "out": 50.0,
-          "cache": 1.0,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-fable-5-1",
-          "in": 10.0,
-          "out": 50.0,
-          "cache": 0.25,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-gpt-6-astra",
-          "in": 10.0,
-          "out": 50.0,
-          "cache": 1.0,
-          "ctx": 922000
-        },
-        {
-          "id": "databricks/system.ai.claude-fable-5-1-pre-efs-zdr",
-          "in": 10.0,
-          "out": 50.0,
-          "cache": 0.25,
-          "ctx": 1000000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4",
-          "in": 15.0,
-          "out": 75.0001,
-          "cache": 1.5,
-          "ctx": 200000
-        },
-        {
-          "id": "databricks/databricks-claude-opus-4-1",
-          "in": 15.0,
-          "out": 75.0001,
-          "cache": 1.5,
-          "ctx": 200000
         }
       ]
     },
@@ -16035,6 +16425,20 @@
           "ctx": 1048576
         },
         {
+          "id": "fireworks_ai/accounts/fireworks/routers/kimi-k3p2-flash-flex",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.0,
+          "ctx": 1048576
+        },
+        {
+          "id": "fireworks_ai/accounts/fireworks/routers/kimi-k3p2-flash-spot",
+          "in": 0.15,
+          "out": 0.6,
+          "cache": 0.003,
+          "ctx": 1048576
+        },
+        {
           "id": "fireworks_ai/gpt-oss-120b",
           "in": 0.15,
           "out": 0.6,
@@ -17163,6 +17567,13 @@
           "ctx": 1048576
         },
         {
+          "id": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-flex",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.1,
+          "ctx": 1048576
+        },
+        {
           "id": "fireworks_ai/accounts/fireworks/routers/kimi-k3p1-pro-spot",
           "in": 1.0,
           "out": 5.0,
@@ -17544,8 +17955,7 @@
           "id": "deepinfra/microsoft/phi-4",
           "in": 0.07,
           "out": 0.14,
-          "ctx": 16384,
-          "name": "Microsoft: Phi 4"
+          "ctx": 16384
         },
         {
           "id": "deepinfra/nvidia/NVIDIA-Nemotron-3.5-Lightning",
@@ -20831,13 +21241,6 @@
           "ctx": 131072
         },
         {
-          "id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
-          "in": 0.075,
-          "out": 0.3,
-          "cache": 0.0015,
-          "ctx": 1048576
-        },
-        {
           "id": "together_ai/mistralai/Ministral-3-14B-Instruct-2512",
           "in": 0.2,
           "out": 0.2,
@@ -20870,6 +21273,13 @@
           "cache": 0.03,
           "ctx": 1048576,
           "name": "DeepSeek: DeepSeek V4 Flash 0731"
+        },
+        {
+          "id": "together_ai/deepseek-ai/DeepSeek-V4.1-Flash-1214-spot",
+          "in": 0.09,
+          "out": 0.36,
+          "cache": 0.0015,
+          "ctx": 1048576
         },
         {
           "id": "together_ai/Qwen/Qwen2.5-7B-Instruct-Turbo",
@@ -21274,6 +21684,13 @@
           "cache": 0.075,
           "ctx": 1000000,
           "name": "Qwen: Qwen4 Max"
+        },
+        {
+          "id": "together_ai/moonshotai/Kimi-K3.1-Pro-spot",
+          "in": 1.0,
+          "out": 5.0,
+          "cache": 0.1,
+          "ctx": 1048576
         },
         {
           "id": "together_ai/meta-llama/Llama-3.1-405B-Instruct",
@@ -22312,7 +22729,7 @@
         }
       ],
       "free_tier": true,
-      "edge_rtt_ms": 129
+      "edge_rtt_ms": 172
     },
     {
       "id": "cloudflare-workers-ai",
@@ -24383,13 +24800,6 @@
           "ctx": 131072
         },
         {
-          "id": "meta-llama/llama-3.1-8b-instruct",
-          "name": "Meta: Llama 3.1 8B Instruct",
-          "in": 0.02,
-          "out": 0.04,
-          "ctx": 131072
-        },
-        {
           "id": "mistralai/mistral-nemo:tee",
           "name": "Mistral: Mistral Nemo (TEE)",
           "in": 0.03,
@@ -24429,6 +24839,14 @@
           "ctx": 1048576
         },
         {
+          "id": "meta-llama/llama-3.1-8b-instruct",
+          "name": "Meta: Llama 3.1 8B Instruct",
+          "in": 0.05,
+          "out": 0.08,
+          "cache": 0.025,
+          "ctx": 131072
+        },
+        {
           "id": "mistralai/mistral-small-24b-instruct-2501",
           "name": "Mistral: Mistral Small 3",
           "in": 0.05,
@@ -24452,6 +24870,14 @@
           "ctx": 262144
         },
         {
+          "id": "deepseek/deepseek-v4.1-flash-1214",
+          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+          "in": 0.03,
+          "out": 0.12,
+          "cache": 0.0006,
+          "ctx": 1048576
+        },
+        {
           "id": "mistralai/ministral-8b-2512:batch",
           "name": "Mistral: Ministral 3 8B 2512 (batch)",
           "in": 0.075,
@@ -24466,6 +24892,22 @@
           "out": 0.12,
           "cache": 0.003,
           "ctx": 524288
+        },
+        {
+          "id": "~deepseek/deepseek-flash-latest",
+          "name": "DeepSeek: DeepSeek Flash Latest",
+          "in": 0.03,
+          "out": 0.12,
+          "cache": 0.0006,
+          "ctx": 1048576
+        },
+        {
+          "id": "google/gemma-4-31b-it",
+          "name": "Google: Gemma 4 31B",
+          "in": 0.059,
+          "out": 0.098,
+          "cache": 0.029,
+          "ctx": 262144
         },
         {
           "id": "openai/gpt-oss-20b",
@@ -24598,14 +25040,6 @@
           "ctx": 16384
         },
         {
-          "id": "google/gemma-4-31b-it",
-          "name": "Google: Gemma 4 31B",
-          "in": 0.076,
-          "out": 0.127,
-          "cache": 0.038,
-          "ctx": 262144
-        },
-        {
           "id": "qwen/qwen4-35b-a3b:tee",
           "name": "Qwen: Qwen4 35B A3B (TEE)",
           "in": 0.029,
@@ -24628,13 +25062,6 @@
           "out": 0.18,
           "cache": 0.002,
           "ctx": 1048576
-        },
-        {
-          "id": "microsoft/phi-4",
-          "name": "Microsoft: Phi 4",
-          "in": 0.07,
-          "out": 0.14,
-          "ctx": 16384
         },
         {
           "id": "nvidia/nemotron-3.5-lightning",
@@ -24708,6 +25135,13 @@
           "ctx": 1048576
         },
         {
+          "id": "openai/gpt-oss-safeguard-20b",
+          "name": "OpenAI: gpt-oss-safeguard-20b",
+          "in": 0.07,
+          "out": 0.2,
+          "ctx": 131072
+        },
+        {
           "id": "mistralai/mistral-small-3.2-24b-instruct",
           "name": "Mistral: Mistral Small 3.2 24B",
           "in": 0.075,
@@ -24729,14 +25163,6 @@
           "out": 0.2,
           "cache": 0.02,
           "ctx": 262144
-        },
-        {
-          "id": "deepseek/deepseek-v4.1-flash",
-          "name": "DeepSeek: DeepSeek V4.1 Flash",
-          "in": 0.05,
-          "out": 0.24,
-          "cache": 0.024,
-          "ctx": 1048576
         },
         {
           "id": "amazon/nova-lite-v1",
@@ -25051,27 +25477,11 @@
           "ctx": 1048576
         },
         {
-          "id": "reflection/beam-1.0-501b-a23b",
-          "name": "Reflection: Beam 1.0 501B A23B",
-          "in": 0.125,
-          "out": 0.4,
-          "cache": 0.015,
-          "ctx": 1048576
-        },
-        {
           "id": "google/gemma-3-27b-it",
           "name": "Google: Gemma 3 27B",
           "in": 0.08,
           "out": 0.45,
           "cache": 0.04,
-          "ctx": 131072
-        },
-        {
-          "id": "openai/gpt-oss-safeguard-20b",
-          "name": "OpenAI: gpt-oss-safeguard-20b",
-          "in": 0.17,
-          "out": 0.36,
-          "cache": 0.09,
           "ctx": 131072
         },
         {
@@ -25128,14 +25538,6 @@
           "out": 0.5,
           "cache": 0.004,
           "ctx": 1048576
-        },
-        {
-          "id": "mistralai/codestral-2508:batch",
-          "name": "Mistral: Codestral 2508 (batch)",
-          "in": 0.15,
-          "out": 0.45,
-          "cache": 0.015,
-          "ctx": 256000
         },
         {
           "id": "openai/gpt-6-luna",
@@ -25245,6 +25647,14 @@
           "out": 0.6,
           "cache": 0.01,
           "ctx": 1050000
+        },
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek: DeepSeek V4.1 Flash",
+          "in": 0.13,
+          "out": 0.59,
+          "cache": 0.002,
+          "ctx": 1048576
         },
         {
           "id": "openai/gpt-5.4-nano:batch",
@@ -25511,14 +25921,6 @@
           "ctx": 131072
         },
         {
-          "id": "mistralai/codestral-2508",
-          "name": "Mistral: Codestral 2508",
-          "in": 0.3,
-          "out": 0.9,
-          "cache": 0.03,
-          "ctx": 256000
-        },
-        {
           "id": "z-ai/glm-4.6v",
           "name": "Z.ai: GLM 4.6V",
           "in": 0.3,
@@ -25532,6 +25934,14 @@
           "in": 0.25,
           "out": 1.0,
           "ctx": 163840
+        },
+        {
+          "id": "reflection/beam-1.0-501b-a23b",
+          "name": "Reflection: Beam 1.0 501B A23B",
+          "in": 0.26,
+          "out": 1.0,
+          "cache": 0.04,
+          "ctx": 1048576
         },
         {
           "id": "deepseek/deepseek-v3.1-terminus",
@@ -25721,14 +26131,6 @@
           "ctx": 1048576
         },
         {
-          "id": "deepseek/deepseek-v4.1-flash-1214",
-          "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.006,
-          "ctx": 1048576
-        },
-        {
           "id": "inclusionai/ling-3.2-air",
           "name": "inclusionAI: Ling 3.2 Air",
           "in": 0.5,
@@ -25809,14 +26211,6 @@
           "ctx": 1048576
         },
         {
-          "id": "~deepseek/deepseek-flash-latest",
-          "name": "DeepSeek: DeepSeek Flash Latest",
-          "in": 0.3,
-          "out": 1.2,
-          "cache": 0.006,
-          "ctx": 1048576
-        },
-        {
           "id": "z-ai/glm-5.3:batch",
           "name": "Z.ai: GLM 5.3 (batch)",
           "in": 0.28,
@@ -25870,6 +26264,14 @@
           "in": 0.0774,
           "out": 1.554,
           "cache": 0.0765,
+          "ctx": 1048576
+        },
+        {
+          "id": "amazon/ergo-1.0:batch",
+          "name": "Amazon Ergo (batch)",
+          "in": 0.409,
+          "out": 1.226,
+          "cache": 0.015,
           "ctx": 1048576
         },
         {
@@ -25931,6 +26333,13 @@
           "ctx": 65536
         },
         {
+          "id": "qwen/qwen3.5-27b",
+          "name": "Qwen: Qwen3.5-27B",
+          "in": 0.195,
+          "out": 1.56,
+          "ctx": 262144
+        },
+        {
           "id": "cohere/command-a-plus",
           "name": "Cohere: Command A+",
           "in": 0.3,
@@ -25952,14 +26361,6 @@
           "in": 0.26,
           "out": 1.56,
           "ctx": 1000000
-        },
-        {
-          "id": "amazon/ergo-1.0:batch",
-          "name": "Amazon Ergo (batch)",
-          "in": 0.5,
-          "out": 1.498,
-          "cache": 0.015,
-          "ctx": 1048576
         },
         {
           "id": "mistralai/mistral-large-2512",
@@ -26059,30 +26460,6 @@
           "in": 0.25,
           "out": 2.0,
           "ctx": 262144
-        },
-        {
-          "id": "google/gemini-3.6-flash:batch",
-          "name": "Google: Gemini 3.6 Flash (batch)",
-          "in": 0.375,
-          "out": 1.875,
-          "cache": 0.0375,
-          "ctx": 1048576
-        },
-        {
-          "id": "google/gemini-3.7-flash:batch",
-          "name": "Google: Gemini 3.7 Flash (batch)",
-          "in": 0.375,
-          "out": 1.875,
-          "cache": 0.0375,
-          "ctx": 1048576
-        },
-        {
-          "id": "google/gemini-3.8-flash:batch",
-          "name": "Google: Gemini 3.8 Flash (batch)",
-          "in": 0.375,
-          "out": 1.875,
-          "cache": 0.0375,
-          "ctx": 1048576
         },
         {
           "id": "openai/gpt-5-mini",
@@ -26209,13 +26586,6 @@
           "ctx": 262144
         },
         {
-          "id": "qwen/qwen3.5-27b",
-          "name": "Qwen: Qwen3.5-27B",
-          "in": 0.26,
-          "out": 2.6,
-          "ctx": 262144
-        },
-        {
           "id": "anthropic/claude-haiku-4.5:batch",
           "name": "Anthropic: Claude Haiku 4.5 (batch)",
           "in": 0.5,
@@ -26308,6 +26678,13 @@
           "ctx": 65536
         },
         {
+          "id": "qwen/qwen3.6-27b",
+          "name": "Qwen: Qwen3.6 27B",
+          "in": 0.32,
+          "out": 3.2,
+          "ctx": 262144
+        },
+        {
           "id": "elorian/glimpse",
           "name": "Elorian: Glimpse",
           "in": 0.6,
@@ -26330,14 +26707,6 @@
           "out": 2.625,
           "cache": 0.02,
           "ctx": 131072
-        },
-        {
-          "id": "qwen/qwen3.6-27b",
-          "name": "Qwen: Qwen3.6 27B",
-          "in": 0.45,
-          "out": 3.2,
-          "cache": 0.1,
-          "ctx": 262144
         },
         {
           "id": "stepfun/step-5",
@@ -26434,16 +26803,24 @@
           "ctx": 262144
         },
         {
-          "id": "google/gemini-3.6-flash",
-          "name": "Google: Gemini 3.6 Flash",
+          "id": "google/gemini-3.6-flash:batch",
+          "name": "Google: Gemini 3.6 Flash (batch)",
           "in": 0.75,
           "out": 3.75,
           "cache": 0.075,
           "ctx": 1048576
         },
         {
-          "id": "google/gemini-3.7-flash",
-          "name": "Google: Gemini 3.7 Flash",
+          "id": "google/gemini-3.7-flash:batch",
+          "name": "Google: Gemini 3.7 Flash (batch)",
+          "in": 0.75,
+          "out": 3.75,
+          "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
+          "id": "google/gemini-3.8-flash:batch",
+          "name": "Google: Gemini 3.8 Flash (batch)",
           "in": 0.75,
           "out": 3.75,
           "cache": 0.075,
@@ -26494,14 +26871,6 @@
           "in": 1.15,
           "out": 3.45,
           "ctx": 262144
-        },
-        {
-          "id": "google/gemini-3.8-flash",
-          "name": "Google: Gemini 3.8 Flash",
-          "in": 0.825,
-          "out": 4.125,
-          "cache": 0.0825,
-          "ctx": 1048576
         },
         {
           "id": "openai/gpt-4.1:batch",
@@ -26631,12 +27000,28 @@
           "ctx": 1048576
         },
         {
+          "id": "z-ai/glm-5.4:tee",
+          "name": "Z.ai: GLM 5.4 (TEE)",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 262144
+        },
+        {
           "id": "~z-ai/glm-latest",
           "name": "Z.ai: GLM Latest",
           "in": 1.4,
           "out": 4.4,
           "cache": 0.26,
           "ctx": 1048576
+        },
+        {
+          "id": "~z-ai/glm-latest:tee",
+          "name": "Z.ai: GLM Latest (TEE)",
+          "in": 1.4,
+          "out": 4.4,
+          "cache": 0.26,
+          "ctx": 262144
         },
         {
           "id": "qwen/qwen3.7-max",
@@ -26852,14 +27237,6 @@
           "ctx": 1048576
         },
         {
-          "id": "~z-ai/glm-latest:tee",
-          "name": "Z.ai: GLM Latest (TEE)",
-          "in": 1.8,
-          "out": 5.75,
-          "cache": 0.45,
-          "ctx": 1048576
-        },
-        {
           "id": "openai/gpt-5.2:batch",
           "name": "OpenAI: GPT-5.2 (batch)",
           "in": 0.875,
@@ -27003,6 +27380,22 @@
           "ctx": 1000000
         },
         {
+          "id": "google/gemini-3.6-flash",
+          "name": "Google: Gemini 3.6 Flash",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.15,
+          "ctx": 1048576
+        },
+        {
+          "id": "google/gemini-3.7-flash",
+          "name": "Google: Gemini 3.7 Flash",
+          "in": 1.5,
+          "out": 7.5,
+          "cache": 0.15,
+          "ctx": 1048576
+        },
+        {
           "id": "google/gemini-4-hydrogen",
           "name": "Google: Gemini 4 Hydrogen",
           "in": 1.5,
@@ -27061,6 +27454,14 @@
           "in": 1.5,
           "out": 7.5,
           "cache": 0.075,
+          "ctx": 1048576
+        },
+        {
+          "id": "google/gemini-3.8-flash",
+          "name": "Google: Gemini 3.8 Flash",
+          "in": 1.65,
+          "out": 8.25,
+          "cache": 0.165,
           "ctx": 1048576
         },
         {
@@ -29519,7 +29920,7 @@
           "base": "z-ai/glm-5.3-flash"
         }
       ],
-      "edge_rtt_ms": 173
+      "edge_rtt_ms": 484
     },
     {
       "id": "opencode-zen",
@@ -30555,7 +30956,7 @@
           "ctx": null
         }
       ],
-      "edge_rtt_ms": 252
+      "edge_rtt_ms": 707
     },
     {
       "id": "poe",
@@ -31382,7 +31783,7 @@
           "ctx": 1050000
         }
       ],
-      "edge_rtt_ms": 155
+      "edge_rtt_ms": 305
     },
     {
       "id": "vercel-ai-gateway",

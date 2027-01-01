@@ -5611,6 +5611,11 @@ SUPERSEDE_OVERRIDES = {
     #     GPT-6.3 Astra today, auto-bumps with the lineup).
     #     (key is hyphenated: the lowercased DISPLAY row name is 'gpt-5.5')
     "gpt-5.5": "GPT-6*",
+    # 2027-01-01 refresh: xAI shipped Grok 5 (rows 'Grok 5' + 'Grok 5 Beta'
+    # re-admitted the established Grok 4.7 row as a visible old generation —
+    # leak detector same-line rule 'grok/-' v(4,7) vs v(5,)). The auto passes
+    # can't order the pair yet (no usable Grok 5 or_id date in the snapshot).
+    "grok 4.7": "Grok 5",
 }
 
 # Models released this many months before the newest release in the snapshot
